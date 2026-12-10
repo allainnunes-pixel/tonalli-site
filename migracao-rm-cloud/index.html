@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Allain Nunes Consultoria · Migração RM Cloud — acesso restrito</title><meta name="robots" content="noindex,nofollow,noarchive">
 <style>
-:root{--bg:#050d24;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#eef3ff;--mut:#9aa8c7;--c1:#ff4a1c;--c2:#ff7a52;--c3:#ffd97a;--ok:#22e3a1;--warn:#ffb547}
+:root{--bg:#050d24;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#eef3ff;--mut:#9aa8c7;--c1:#E65C3D;--c2:#EE8A68;--c3:#EBCB8A;--ok:#22e3a1;--warn:#E9A85C}
 *{box-sizing:border-box}html,body{margin:0}body{font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh;overflow-x:hidden}
 .bgfx{position:fixed;inset:0;z-index:-2;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
@@ -17,19 +17,19 @@ a{color:var(--c1);text-decoration:none}a:hover{text-decoration:underline}
 /* lock */
 #lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
 .lk{width:420px;max-width:100%;padding:34px 32px;text-align:center}
-.logo{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:#0a1b3d;border:1px solid rgba(255,74,28,.45);box-shadow:0 8px 30px rgba(255,74,28,.45)}
+.logo{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:#0a1b3d;border:1px solid rgba(230,92,61,.45);box-shadow:0 8px 30px rgba(230,92,61,.45)}
 .lk h1{margin:0 0 6px;font-size:24px}.lk p{color:var(--mut);font-size:13px;margin:0 0 20px}
 .fld{text-align:left;margin-bottom:14px}.fld span{font-size:12px;color:var(--mut);display:block;margin-bottom:6px}
 .fld select,.fld input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--tx);font-size:15px;outline:none}
-.fld select:focus,.fld input:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(255,74,28,.2)}
+.fld select:focus,.fld input:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(230,92,61,.2)}
 .fld option{background:#0d1530}
-.btn{width:100%;padding:13px;border:0;border-radius:12px;font-size:15px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--c2),var(--c1));box-shadow:0 8px 24px rgba(255,74,28,.35);transition:transform .15s}.btn:hover{transform:translateY(-1px)}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-size:15px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--c2),var(--c1));box-shadow:0 8px 24px rgba(230,92,61,.35);transition:transform .15s}.btn:hover{transform:translateY(-1px)}
 .lnk{background:none;border:0;color:var(--mut);font-size:12px;margin-top:14px;cursor:pointer;text-decoration:underline}
 .err{color:#ff6b8b;font-size:13px;min-height:18px;margin-top:10px}
 /* app */
 .wrap{max-width:1280px;margin:0 auto;padding:28px 24px 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c1);border:1px solid rgba(255,74,28,.45);padding:5px 10px;border-radius:99px;margin-bottom:10px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c1);border:1px solid rgba(230,92,61,.45);padding:5px 10px;border-radius:99px;margin-bottom:10px}
 .top h1{font-size:36px;margin:0;line-height:1.1}.top .sub{color:var(--mut);margin-top:8px}
 .who{display:flex;align-items:center;gap:12px}.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--c3),var(--c2))}
 .ghost{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);cursor:pointer}
@@ -65,7 +65,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:40px}
 #tip{position:fixed;pointer-events:none;z-index:20;background:#0d1530;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--tx);max-width:300px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
 .refs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px}.refs a{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.03)}
 svg .hit{cursor:default}
-.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 72%,#22d3ee 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 44%,#ff7a52 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 36%,#c7d2e8 50%,transparent 51%),radial-gradient(1px 1px at 6% 62%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 67% 88%,#22d3ee 50%,transparent 51%)}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 72%,#22d3ee 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 44%,#EE8A68 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 36%,#c7d2e8 50%,transparent 51%),radial-gradient(1px 1px at 6% 62%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 67% 88%,#22d3ee 50%,transparent 51%)}
 .brand{display:flex;align-items:center;gap:14px}.brand svg{width:46px;height:46px;flex:none}.brand .bn{font-weight:800;letter-spacing:.14em;font-size:17px;line-height:1.1}.brand .bs{color:var(--mut);font-size:11px;letter-spacing:.22em;margin-top:3px}
 .logo svg{width:40px;height:40px}.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}.resumo div{padding:16px 18px}.resumo b{display:block;font-size:15px;margin-bottom:5px}.resumo span{color:var(--mut);font-size:13px;line-height:1.45}
 body.resumido .detalhe{display:none!important}svg a .hit{cursor:pointer}
@@ -75,12 +75,12 @@ body.resumido .detalhe{display:none!important}svg a .hit{cursor:pointer}
 @keyframes shoot{0%{opacity:0;translate:0 0}8%{opacity:.9}22%{opacity:0;translate:-420px 260px}100%{opacity:0;translate:-420px 260px}}
 .nav{position:sticky;top:12px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px;margin:18px 0}
 .nav a{color:var(--tx);border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:13px;background:rgba(255,255,255,.04);transition:.2s}
-.nav a:hover{border-color:var(--c1);box-shadow:0 0 18px rgba(255,74,28,.45);text-decoration:none;transform:translateY(-1px)}
+.nav a:hover{border-color:var(--c1);box-shadow:0 0 18px rgba(230,92,61,.45);text-decoration:none;transform:translateY(-1px)}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{padding:22px;cursor:pointer;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:rgba(255,74,28,.6);box-shadow:0 16px 44px rgba(255,74,28,.25)}
+.card:hover{transform:translateY(-5px);border-color:rgba(230,92,61,.6);box-shadow:0 16px 44px rgba(230,92,61,.25)}
 .card .ic{font-size:30px;margin-bottom:10px}.card h3{margin:0 0 8px;font-size:17px}
 .card p{color:var(--mut);font-size:14px;line-height:1.55;margin:0}
 .card .more{display:none;margin-top:12px;color:#d6e2f5;font-size:14px;line-height:1.55;border-top:1px solid var(--line);padding-top:12px}
@@ -89,7 +89,7 @@ body.resumido .detalhe{display:none!important}svg a .hit{cursor:pointer}
 .jbtn{flex:1;min-width:140px;padding:16px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);cursor:pointer;text-align:left;transition:.25s;font-size:14px}
 .jbtn b{display:block;font-size:22px;color:var(--c1);margin-bottom:4px}
 .jbtn:hover{transform:translateY(-3px)}
-.jbtn.on{background:linear-gradient(135deg,rgba(255,74,28,.35),rgba(30,107,255,.25));border-color:var(--c1);box-shadow:0 12px 34px rgba(255,74,28,.35)}
+.jbtn.on{background:linear-gradient(135deg,rgba(230,92,61,.35),rgba(30,107,255,.25));border-color:var(--c1);box-shadow:0 12px 34px rgba(230,92,61,.35)}
 .jpanel{padding:28px;min-height:210px}
 .jpanel h3{font-size:24px;margin:0 0 10px}.jpanel p{color:#d6e2f5;line-height:1.65;font-size:15.5px;max-width:820px}
 .jpanel ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:0;list-style:none;margin:16px 0 0}
@@ -113,36 +113,36 @@ body.resumido .detalhe{display:none!important}svg a .hit{cursor:pointer}
 /* v3 — links futuristas, tudo clicável */
 html{scroll-behavior:smooth}
 a{position:relative;transition:.22s}
-.nav a,.refs a,.rk a,.gd a,.cta a,.flink{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:13.5px;background:linear-gradient(135deg,rgba(255,74,28,.22),rgba(30,107,255,.14));border:1px solid rgba(255,122,82,.55);box-shadow:0 0 0 rgba(255,74,28,0),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.nav a,.refs a,.rk a,.gd a,.cta a,.flink{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:13.5px;background:linear-gradient(135deg,rgba(230,92,61,.22),rgba(30,107,255,.14));border:1px solid rgba(238,138,104,.55);box-shadow:0 0 0 rgba(230,92,61,0),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px)}
 .nav a::after,.refs a::after,.rk a::after,.flink::after{content:"↗";color:var(--c3);font-size:12px;transition:.22s}
-.nav a:hover,.refs a:hover,.rk a:hover,.gd a:hover,.cta a:hover,.flink:hover{transform:translateY(-2px);border-color:var(--c1);box-shadow:0 10px 30px rgba(255,74,28,.38),0 0 22px rgba(255,74,28,.35);background:linear-gradient(135deg,rgba(255,74,28,.42),rgba(255,122,82,.2))}
+.nav a:hover,.refs a:hover,.rk a:hover,.gd a:hover,.cta a:hover,.flink:hover{transform:translateY(-2px);border-color:var(--c1);box-shadow:0 10px 30px rgba(230,92,61,.38),0 0 22px rgba(230,92,61,.35);background:linear-gradient(135deg,rgba(230,92,61,.42),rgba(238,138,104,.2))}
 .nav a:hover::after,.refs a:hover::after,.rk a:hover::after,.flink:hover::after{transform:translate(2px,-2px)}
 a:focus-visible,button:focus-visible,summary:focus-visible,.card:focus-visible,.stat:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
 .refs{display:flex;flex-wrap:wrap;gap:10px;padding:18px}
-.rk{cursor:pointer;transition:.25s}.rk:hover{transform:translateY(-4px);border-color:rgba(255,74,28,.65);box-shadow:0 16px 44px rgba(255,74,28,.25)}
+.rk{cursor:pointer;transition:.25s}.rk:hover{transform:translateY(-4px);border-color:rgba(230,92,61,.65);box-shadow:0 16px 44px rgba(230,92,61,.25)}
 .rk .fix{display:none;margin:10px 0;line-height:1.55;color:var(--mut)}
 .rk.open .fix{display:block;animation:fadein .35s ease}
 .rk .hint{color:var(--c3);font-size:12px;margin-top:8px}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .stat{cursor:pointer;transition:.25s;text-align:left}
-.stat:hover{transform:translateY(-5px);border-color:rgba(255,74,28,.65);box-shadow:0 16px 44px rgba(255,74,28,.28)}
+.stat:hover{transform:translateY(-5px);border-color:rgba(230,92,61,.65);box-shadow:0 16px 44px rgba(230,92,61,.28)}
 .stat .more{display:none;color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:10px}
 .stat.open .more{display:block;animation:fadein .35s ease}
 .stat .hint{color:var(--c3);font-size:12px;margin-top:8px;display:block}
 .resumo .glass{cursor:pointer;transition:.25s;text-decoration:none;color:var(--tx);display:block}
-.resumo .glass:hover{transform:translateY(-4px);border-color:rgba(255,74,28,.65);box-shadow:0 14px 38px rgba(255,74,28,.25)}
+.resumo .glass:hover{transform:translateY(-4px);border-color:rgba(230,92,61,.65);box-shadow:0 14px 38px rgba(230,92,61,.25)}
 details.clause{padding:18px 20px;margin:0 0 12px;cursor:pointer;transition:.25s}
-details.clause:hover{border-color:rgba(255,74,28,.6)}
+details.clause:hover{border-color:rgba(230,92,61,.6)}
 details.clause summary{font-weight:700;font-size:16px;list-style:none}
 details.clause summary::after{content:"  clique para abrir ↓";color:var(--c3);font-size:12px;font-weight:600}
 details.clause[open] summary::after{content:"  fechar ↑"}
 details.clause p,details.clause li{color:var(--mut);line-height:1.65}
-.contract-note{border:1px solid rgba(255,217,122,.45);background:rgba(255,217,122,.08);border-radius:14px;padding:14px 16px;color:var(--mut);line-height:1.6;margin:14px 0}
+.contract-note{border:1px solid rgba(235,203,138,.45);background:rgba(235,203,138,.08);border-radius:14px;padding:14px 16px;color:var(--mut);line-height:1.6;margin:14px 0}
 .sec h2{scroll-margin-top:90px}
 </style></head><body>
 <div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="grid"></div><div class="stars"></div>
 <svg class="art" viewBox="0 0 620 420" fill="none">
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff4a1c"/><stop offset="1" stop-color="#ffd97a"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#E65C3D"/><stop offset="1" stop-color="#EBCB8A"/></linearGradient></defs>
 <g stroke="url(#g)" stroke-width="2.5">
 <rect x="40" y="150" width="130" height="40" rx="8"/><rect x="40" y="200" width="130" height="40" rx="8"/><rect x="40" y="250" width="130" height="40" rx="8"/>
 <circle cx="62" cy="170" r="5"/><circle cx="62" cy="220" r="5"/><circle cx="62" cy="270" r="5"/>
@@ -153,7 +153,7 @@ details.clause p,details.clause li{color:var(--mut);line-height:1.65}
 </g></svg>
 
 <div id="lock"><div class="lk glass">
-<div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff4a1c" d="M7 53Q7 57 11 57h2q4 0 4-4V33.4q0-2.4-2.06-1.17L9.06 35.77Q7 37 7 39.4Z M23 51.5q0 4 4 4h4q4 0 4-4V21.7q0-2.4-2.06-1.17L25.06 25.27Q23 26.5 23 28.9Z M40.5 50q0 4 4 4h7q4 0 4-4V8.9q0-2.4-2.06-1.17L42.56 14.27Q40.5 15.5 40.5 17.9Z"/></svg></div>
+<div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#E65C3D" d="M7 53Q7 57 11 57h2q4 0 4-4V33.4q0-2.4-2.06-1.17L9.06 35.77Q7 37 7 39.4Z M23 51.5q0 4 4 4h4q4 0 4-4V21.7q0-2.4-2.06-1.17L25.06 25.27Q23 26.5 23 28.9Z M40.5 50q0 4 4 4h7q4 0 4-4V8.9q0-2.4-2.06-1.17L42.56 14.27Q40.5 15.5 40.5 17.9Z"/></svg></div>
 <div style="letter-spacing:.18em;font-size:15px;font-weight:800;margin-bottom:2px">ALLAIN NUNES</div><div style="letter-spacing:.3em;font-size:10px;color:var(--mut);margin-bottom:12px">CONSULTORIA RM</div>
 <h1>Plano de <span class="grad">Migração RM Cloud</span></h1><p id="msg"></p>
 <form id="f" method="post" action="#" autocomplete="on">
@@ -164,7 +164,7 @@ details.clause p,details.clause li{color:var(--mut);line-height:1.65}
 <div class="err" id="err"></div></div></div>
 
 <div class="wrap" id="app" style="display:none">
-<div class="top"><div><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff4a1c" d="M7 53Q7 57 11 57h2q4 0 4-4V33.4q0-2.4-2.06-1.17L9.06 35.77Q7 37 7 39.4Z M23 51.5q0 4 4 4h4q4 0 4-4V21.7q0-2.4-2.06-1.17L25.06 25.27Q23 26.5 23 28.9Z M40.5 50q0 4 4 4h7q4 0 4-4V8.9q0-2.4-2.06-1.17L42.56 14.27Q40.5 15.5 40.5 17.9Z"/></svg><div><div class="bn">ALLAIN NUNES</div><div class="bs">CONSULTORIA RM</div></div></div><span class="tag" style="margin-top:14px">Plano de trabalho · acesso restrito</span><h1>Migração <span class="grad">TOTVS RM → TOTVS Cloud</span></h1><div class="sub">Resultado esperado: o TOTVS RM operando na TOTVS Cloud, validado antes da virada, com cronograma, riscos e critérios de aceite claros desde o início.</div></div>
+<div class="top"><div><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#E65C3D" d="M7 53Q7 57 11 57h2q4 0 4-4V33.4q0-2.4-2.06-1.17L9.06 35.77Q7 37 7 39.4Z M23 51.5q0 4 4 4h4q4 0 4-4V21.7q0-2.4-2.06-1.17L25.06 25.27Q23 26.5 23 28.9Z M40.5 50q0 4 4 4h7q4 0 4-4V8.9q0-2.4-2.06-1.17L42.56 14.27Q40.5 15.5 40.5 17.9Z"/></svg><div><div class="bn">ALLAIN NUNES</div><div class="bs">CONSULTORIA RM</div></div></div><span class="tag" style="margin-top:14px">Plano de trabalho · acesso restrito</span><h1>Migração <span class="grad">TOTVS RM → TOTVS Cloud</span></h1><div class="sub">Resultado esperado: o TOTVS RM operando na TOTVS Cloud, validado antes da virada, com cronograma, riscos e critérios de aceite claros desde o início.</div></div>
 <div class="who"><div class="av" id="av"></div><div><div id="nm" style="font-weight:600"></div><small style="color:var(--mut)">acesso pessoal</small></div><button class="ghost" onclick="lockNow()">Sair</button></div></div>
 <div class="kpis" id="kpis"></div><div class="glass" id="next" style="padding:18px 20px;margin:14px 0"></div>
 <div class="resumo"><a class="glass" href="#visao"><b>Onde estamos ↗</b><span>Plano estruturado e riscos mapeados.</span></a><a class="glass" href="#proximo"><b>Próximo passo ↗</b><span>Entrevista técnica e alinhamento de escopo.</span></a><a class="glass" href="#contrato"><b>Entrega e contrato ↗</b><span>Homologação, testes, virada e aceite formal.</span></a></div>
@@ -282,7 +282,7 @@ const n=$("us").value;$("nm").textContent=n;$("av").textContent=n.split(" ").map
 history.replaceState(null,"","#painel");const EP="";if(EP)fetch(EP,{method:"POST",mode:"no-cors",body:JSON.stringify({usuario:n,quando:new Date().toISOString()})}).catch(()=>{});render();}
 function resetUser(){const n=$("us").value;if(!confirm("Apagar a senha e o progresso de "+n+" neste navegador? Não dá para desfazer."))return;localStorage.removeItem(SK());setMsg();err("Senha de "+n+" apagada. No próximo acesso, crie uma nova.");}
 function lockNow(){KEY=null;state={};$("app").style.display="none";$("lock").style.display="flex";err("");setMsg();}
-function ring(p){return '<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" stroke="rgba(255,255,255,.1)" stroke-width="4" fill="none"/><circle cx="18" cy="18" r="15.5" stroke="url(#rg)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+(p*0.974)+' 100" transform="rotate(-90 18 18)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#ffd97a"/><stop offset="1" stop-color="#22e3a1"/></linearGradient></defs><text x="18" y="21" text-anchor="middle" font-size="9" fill="#eef3ff" font-weight="700">'+p+'%</text></svg>'}
+function ring(p){return '<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" stroke="rgba(255,255,255,.1)" stroke-width="4" fill="none"/><circle cx="18" cy="18" r="15.5" stroke="url(#rg)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+(p*0.974)+' 100" transform="rotate(-90 18 18)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#EBCB8A"/><stop offset="1" stop-color="#22e3a1"/></linearGradient></defs><text x="18" y="21" text-anchor="middle" font-size="9" fill="#eef3ff" font-weight="700">'+p+'%</text></svg>'}
 
 
 const GT=[[0,1,1],[1,1,2],[2,2,5],[3,4,8],[4,9,12]],MS=[[9,"Go-live"],[12,"Aceite"]];
@@ -295,31 +295,31 @@ const W=1000,L=230,CW=(W-L-20)/12,RH=40,TOP=34,H=TOP+GT.length*RH+30;let s='<svg
 for(let w=1;w<=12;w++){const x=L+(w-1)*CW;s+='<line x1="'+x+'" y1="'+(TOP-6)+'" x2="'+x+'" y2="'+(H-24)+'" stroke="rgba(255,255,255,.06)"/><text x="'+(x+CW/2)+'" y="18" fill="#9aa8c7" font-size="12" text-anchor="middle">S'+w+'</text>'}
 GT.forEach(([d,a,b],r)=>{const it=D[d][1];let k=0;it.forEach((x,j)=>{if(state[d+"-"+j])k++});const pc=it.length?k/it.length:0;const y=TOP+r*RH,x=L+(a-1)*CW+3,w=(b-a+1)*CW-6;
 s+='<text x="0" y="'+(y+19)+'" fill="#eef3ff" font-size="14">'+esc(D[d][0].replace(/^\d+\. /,""))+'</text>';
-s+='<g class="hit" data-tip="'+esc(D[d][0]+": semanas "+a+(b>a?" a "+b:"")+" · "+k+"/"+it.length+" concluídas")+'"><rect x="'+x+'" y="'+(y+6)+'" width="'+w+'" height="18" rx="4" fill="rgba(255,74,28,.28)"/>';
+s+='<g class="hit" data-tip="'+esc(D[d][0]+": semanas "+a+(b>a?" a "+b:"")+" · "+k+"/"+it.length+" concluídas")+'"><rect x="'+x+'" y="'+(y+6)+'" width="'+w+'" height="18" rx="4" fill="rgba(230,92,61,.28)"/>';
 if(pc>0)s+='<rect x="'+x+'" y="'+(y+6)+'" width="'+Math.max(8,w*pc)+'" height="18" rx="4" fill="#22e3a1"/>';
 s+='<rect x="'+(x-3)+'" y="'+y+'" width="'+(w+6)+'" height="30" fill="transparent"/></g>'});
-MS.forEach(([w,t])=>{const x=L+w*CW-3,y=H-14;s+='<g class="hit" data-tip="'+t+' previsto na semana '+w+'"><path d="M'+x+' '+(y-8)+' l7 7 l-7 7 l-7 -7z" fill="#ffb547"/><text x="'+(x-12)+'" y="'+(y+4)+'" fill="#ffb547" font-size="12" text-anchor="end">'+t+'</text><rect x="'+(x-60)+'" y="'+(y-12)+'" width="72" height="24" fill="transparent"/></g>'});
-$("gantt").innerHTML=s+'</svg><div class="lg"><span><i style="background:rgba(255,74,28,.28)"></i>previsto</span><span><i style="background:#22e3a1"></i>concluído</span><span><i style="background:#ffb547;width:10px;height:10px;transform:rotate(45deg);border-radius:1px"></i>marco</span></div>';
+MS.forEach(([w,t])=>{const x=L+w*CW-3,y=H-14;s+='<g class="hit" data-tip="'+t+' previsto na semana '+w+'"><path d="M'+x+' '+(y-8)+' l7 7 l-7 7 l-7 -7z" fill="#E9A85C"/><text x="'+(x-12)+'" y="'+(y+4)+'" fill="#E9A85C" font-size="12" text-anchor="end">'+t+'</text><rect x="'+(x-60)+'" y="'+(y-12)+'" width="72" height="24" fill="transparent"/></g>'});
+$("gantt").innerHTML=s+'</svg><div class="lg"><span><i style="background:rgba(230,92,61,.28)"></i>previsto</span><span><i style="background:#22e3a1"></i>concluído</span><span><i style="background:#E9A85C;width:10px;height:10px;transform:rotate(45deg);border-radius:1px"></i>marco</span></div>';
 let tot=0;D.forEach(([t,it])=>tot+=it.length);const hs=Object.entries(state.hist||{}).sort();
 if(hs.length<1){$("evo").innerHTML='<div class="empty">O gráfico começa a contar quando a primeira tarefa for marcada. Cada dia com avanço vira um ponto.</div>'}
 else{const w=560,h=300,l=40,b=30,t=14,pts=hs.length===1?[["início",0],...hs]:hs;const X=i=>l+i*(w-l-14)/(pts.length-1),Y=v=>h-b-(v/tot)*(h-b-t);
 let g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Evolução das tarefas concluídas">';[0,.5,1].forEach(f=>{const v=Math.round(tot*f);g+='<line x1="'+l+'" x2="'+(w-10)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.07)"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" fill="#9aa8c7" font-size="11" text-anchor="end">'+v+'</text>'});
-g+='<path d="M'+pts.map((p,i)=>X(i)+' '+Y(p[1])).join(" L")+' L'+X(pts.length-1)+' '+Y(0)+' L'+X(0)+' '+Y(0)+'z" fill="rgba(255,74,28,.12)"/>';
-g+='<polyline points="'+pts.map((p,i)=>X(i)+','+Y(p[1])).join(" ")+'" fill="none" stroke="#ff4a1c" stroke-width="2"/>';
+g+='<path d="M'+pts.map((p,i)=>X(i)+' '+Y(p[1])).join(" L")+' L'+X(pts.length-1)+' '+Y(0)+' L'+X(0)+' '+Y(0)+'z" fill="rgba(230,92,61,.12)"/>';
+g+='<polyline points="'+pts.map((p,i)=>X(i)+','+Y(p[1])).join(" ")+'" fill="none" stroke="#E65C3D" stroke-width="2"/>';
 const fd=d=>d.length===10?d.slice(8)+"/"+d.slice(5,7):d;
-pts.forEach((p,i)=>{g+='<g class="hit" data-tip="'+fd(p[0])+': '+p[1]+' de '+tot+' tarefas ('+Math.round(p[1]*100/tot)+'%)"><circle cx="'+X(i)+'" cy="'+Y(p[1])+'" r="5" fill="#ff4a1c" stroke="#060b1a" stroke-width="2"/><circle cx="'+X(i)+'" cy="'+Y(p[1])+'" r="14" fill="transparent"/></g>';
+pts.forEach((p,i)=>{g+='<g class="hit" data-tip="'+fd(p[0])+': '+p[1]+' de '+tot+' tarefas ('+Math.round(p[1]*100/tot)+'%)"><circle cx="'+X(i)+'" cy="'+Y(p[1])+'" r="5" fill="#E65C3D" stroke="#060b1a" stroke-width="2"/><circle cx="'+X(i)+'" cy="'+Y(p[1])+'" r="14" fill="transparent"/></g>';
 if(i===0||i===pts.length-1)g+='<text x="'+X(i)+'" y="'+(h-10)+'" fill="#9aa8c7" font-size="11" text-anchor="'+(i?"end":"start")+'">'+fd(p[0])+'</text>'});
 const last=pts[pts.length-1][1];g+='<text x="'+(X(pts.length-1)-8)+'" y="'+(Y(last)-10)+'" fill="#eef3ff" font-size="12" text-anchor="end">'+last+'/'+tot+'</text>';
 $("evo").innerHTML=g+'</svg>'}
 const C=86,ML=64,MT=10,lv=["Baixa","Média","Alta"],li=["Baixo","Médio","Alto"];let m='<svg viewBox="0 0 '+(ML+3*C+10)+' '+(MT+3*C+46)+'" role="img" aria-label="Matriz de riscos: probabilidade por impacto">';
-const sev=(p,i)=>p*i>=6?"rgba(255,79,163,.30)":p*i>=3?"rgba(255,181,71,.20)":"rgba(34,227,161,.10)";
+const sev=(p,i)=>p*i>=6?"rgba(255,79,163,.30)":p*i>=3?"rgba(233,168,92,.20)":"rgba(34,227,161,.10)";
 for(let i=3;i>=1;i--)for(let p=1;p<=3;p++){const x=ML+(p-1)*C,y=MT+(3-i)*C;m+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(C-2)+'" height="'+(C-2)+'" rx="8" fill="'+sev(p,i)+'"/>';
 const inC=RP.map((r,n)=>[r,n]).filter(([r])=>r[0]===p&&r[1]===i);inC.forEach(([r,n],q)=>{const cx=x+18+(q%3)*26,cy=y+20+Math.floor(q/3)*28;
 m+='<a href="#r'+(n+1)+'"><g class="hit" data-tip="Risco '+String(n+1).padStart(2,"0")+': '+esc(R[n].problema)+'"><circle cx="'+cx+'" cy="'+cy+'" r="11" fill="#0d1530" stroke="rgba(255,255,255,.35)"/><text x="'+cx+'" y="'+(cy+4)+'" fill="#eef3ff" font-size="11" text-anchor="middle">'+(n+1)+'</text><circle cx="'+cx+'" cy="'+cy+'" r="16" fill="transparent"/></g></a>'})}
 lv.forEach((t,p)=>m+='<text x="'+(ML+p*C+C/2)+'" y="'+(MT+3*C+18)+'" fill="#9aa8c7" font-size="11" text-anchor="middle">'+t+'</text>');
 li.forEach((t,i)=>m+='<text x="'+(ML-8)+'" y="'+(MT+(2-i)*C+C/2+4)+'" fill="#9aa8c7" font-size="11" text-anchor="end">'+t+'</text>');
 m+='<text x="'+(ML+1.5*C)+'" y="'+(MT+3*C+38)+'" fill="#9aa8c7" font-size="11" text-anchor="middle">probabilidade →</text><text x="12" y="'+(MT+1.5*C)+'" fill="#9aa8c7" font-size="11" text-anchor="middle" transform="rotate(-90 12 '+(MT+1.5*C)+')">impacto →</text>';
-$("mx").innerHTML=m+'</svg><div class="lg"><span><i style="background:rgba(255,79,163,.45)"></i>prioridade alta</span><span><i style="background:rgba(255,181,71,.35)"></i>média</span><span><i style="background:rgba(34,227,161,.25)"></i>baixa</span><span>Avaliação inicial; clique no número para ver o contorno.</span></div>';
+$("mx").innerHTML=m+'</svg><div class="lg"><span><i style="background:rgba(255,79,163,.45)"></i>prioridade alta</span><span><i style="background:rgba(233,168,92,.35)"></i>média</span><span><i style="background:rgba(34,227,161,.25)"></i>baixa</span><span>Avaliação inicial; clique no número para ver o contorno.</span></div>';
 }
 document.addEventListener("mousemove",e=>{const t=$("tip"),g=e.target.closest&&e.target.closest("[data-tip]");if(!g){t.style.display="none";return}t.textContent=g.getAttribute("data-tip");t.style.display="block";t.style.left=Math.min(e.clientX+14,innerWidth-320)+"px";t.style.top=(e.clientY+14)+"px"});
 const REFS=[["Portabilidade e Arquitetura RM 12.1.2502","https://tdn.totvs.com/display/public/LRM/Portabilidade+e+Arquitetura+RM+12.1.2502"],
@@ -357,7 +357,7 @@ $("kpis").innerHTML='<div class="kpi glass">'+ring(p)+'<div><b>'+ok+'/'+tot+'</b
 '<div class="kpi glass"><div><b style="color:var(--warn)">'+R.length+'</b><small>riscos mapeados com contorno</small></div></div>'+
 '<div class="kpi glass"><div><b style="color:var(--c1)">3 meses</b><small>prazo do projeto</small></div></div>';
 const pend=[];D.forEach(([t,it],i)=>it.forEach((x,j)=>{if(!state[i+"-"+j])pend.push([t,x,GT[i][1],GT[i][2]])}));
-const sem=ok===0?["#ffb547","Amarelo — aguardando o início combinado"]:pend.length===0?["#22e3a1","Verde — tudo concluído"]:["#22e3a1","Verde — andando no plano"];
+const sem=ok===0?["#E9A85C","Amarelo — aguardando o início combinado"]:pend.length===0?["#22e3a1","Verde — tudo concluído"]:["#22e3a1","Verde — andando no plano"];
 const nx=pend[0];
 $("next").innerHTML='<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">Vigia do projeto · próximo passo</div>'+
 '<div style="font-size:18px;font-weight:700;margin:4px 0"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+sem[0]+';margin-right:8px"></span>'+esc(sem[1])+'</div>'+
