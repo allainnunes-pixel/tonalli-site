@@ -1387,6 +1387,24 @@ button.qp-item{padding:5px;border-radius:18px}
 .tony-guia.fechado .tg-btn{background:rgba(8,17,32,.95);border:2px solid rgba(255,74,28,.85);box-shadow:0 12px 28px rgba(0,0,0,.55)}
 .tony-guia.fechado .tg-btn::after{display:none}
 
+
+/* v-final: rodapé miudinho + tela-teaser do sistema */
+footer{padding:34px 0 22px;font-size:.78rem}
+footer .f-grid{gap:22px}
+footer h3{font-size:.8rem;margin-bottom:7px}
+footer li{margin-bottom:5px}
+footer p{font-size:.76rem;line-height:1.5}
+footer .creditos,footer .versao-notas{font-size:.62rem;line-height:1.5;color:#5f7594;margin-top:10px}
+.teaser-sec{padding:10px 0 30px}
+.teaser-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}
+@media(max-width:860px){.teaser-grid{grid-template-columns:1fr}}
+.teaser-tela{position:relative;border:1px solid var(--nv-linha2);border-radius:20px;background:rgba(8,20,42,.82);padding:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.teaser-tela .tt-topo{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--nv-suave);margin-bottom:16px}
+.teaser-linha{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--nv-linha);border-radius:13px;margin-bottom:10px;background:rgba(255,255,255,.03);font-size:.92rem}
+.teaser-linha b{color:#fff}.teaser-ok{color:#2ee6a8;font-weight:700}.teaser-alerta{color:#ffb02e;font-weight:700}
+.teaser-blur{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none}
+.teaser-lock{position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;text-align:center;background:linear-gradient(transparent,rgba(4,10,24,.96) 55%)}
+.teaser-lock p{font-weight:700;color:#fff;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -1595,6 +1613,31 @@ button.qp-item{padding:5px;border-radius:18px}
           <span class="dc-dica">Quer ver com o cenário da sua empresa? Peça o diagnóstico de 30 minutos.</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="bloco teaser-sec" id="sistema">
+  <div class="wrap teaser-grid">
+    <div>
+      <p class="kicker">Por dentro do Vigia</p>
+      <h2 class="titulo">Uma tela. Tudo sob controle.</h2>
+      <p class="intro">Você vê o que foi aceito, o que precisa de atenção e o que fazer — sem garimpar portal de prefeitura. O resto a gente mostra ao vivo, com o seu cenário.</p>
+      <a class="btn btn-wa-agora" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Quero%20ver%20o%20Vigia%20funcionando." target="_blank" rel="noopener">Quer ver funcionando? Chama no WhatsApp</a>
+    </div>
+    <div class="teaser-tela" aria-label="Prévia limitada da tela do Vigia">
+      <div class="tt-topo"><span><span class="vivo"></span> Vigia NFS-e · hoje</span><span class="etiqueta etiqueta-sm">Prévia</span></div>
+      <div class="teaser-linha"><span>Notas acompanhadas</span><b>em tempo real</b></div>
+      <div class="teaser-linha"><span>Aceitas pela prefeitura</span><span class="teaser-ok">tudo certo ✓</span></div>
+      <div class="teaser-linha"><span>Precisa de atenção</span><span class="teaser-alerta">motivo traduzido →</span></div>
+      <div class="teaser-blur" aria-hidden="true">
+        <div class="teaser-linha"><span>Detalhes da operação</span><b>••••••••</b></div>
+        <div class="teaser-linha"><span>Próximos passos</span><b>••••••••</b></div>
+        <div class="teaser-linha"><span>Histórico completo</span><b>••••••••</b></div>
+      </div>
+      <div class="teaser-lock"><p>O melhor a gente mostra ao vivo 👀</p>
+      <a class="btn btn-claro btn-sm" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Quero%20ver%20o%20Vigia%20funcionando." target="_blank" rel="noopener">Ver demonstração</a></div>
     </div>
   </div>
 </section>
@@ -2046,6 +2089,8 @@ button.qp-item{padding:5px;border-radius:18px}
     </div>
     <p style="margin-bottom:20px"><button class="chip" id="btnMovHome" type="button" aria-pressed="false" style="background:rgba(13,26,48,.8);border-color:var(--nv-linha);color:var(--nv-texto)"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span class="mov-txt">Movimento: ligado</span></button></p>
     <p class="creditos">© 2026 TONALLI Sistemas e Tecnologia Ltda. — todos os direitos reservados. O Vigia NFS-e é compatível com o TOTVS RM. TOTVS e RM são marcas registradas da TOTVS S.A. A TONALLI não é afiliada à TOTVS. Este site não usa cookies de rastreamento; o formulário “Ligamos para você” apenas abre o WhatsApp com a mensagem pronta, e o quiz só gera WhatsApp, e-mail ou arquivo das respostas quando você toca nos botões — nada é enviado automaticamente a nenhum servidor.</p>
+  </div>
+    <p class="versao-notas">TONALLI Sistemas e Tecnologia Ltda. · CNPJ 57.583.355/0001-78 · Belo Horizonte/MG · tonalli.com.br · Versão do site: 10/12/2026 · Vigia NFS-e para TOTVS RM · Demonstrações com dados de exemplo.</p>
   </div>
 </footer>
 
