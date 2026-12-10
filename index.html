@@ -1423,6 +1423,25 @@ footer .f-marca span{font-size:.78rem!important;letter-spacing:.08em!important}
 footer .chip{min-height:0!important;padding:3px 9px!important;font-size:.64rem!important}
 footer .chip svg{width:11px!important;height:11px!important}
 footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!important;line-height:1.4!important;margin-top:7px!important;padding:0!important}
+
+/* Video de demonstracao do Vigia (30s) */
+.video-sec{padding:26px 0 8px}
+.video-box{margin:0 auto;max-width:920px}
+.video-titulo{text-align:center;margin:0 0 6px;font-size:clamp(1.25rem,3vw,1.7rem)}
+.video-sub{text-align:center;margin:0 auto 16px;max-width:640px;opacity:.85}
+.video-player{position:relative;border-radius:24px;overflow:hidden;background:#0a1230;box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 1px rgba(77,225,255,.10),0 0 60px rgba(0,132,255,.14);aspect-ratio:16/9}
+.video-player video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0a1230}
+.video-play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;padding:0;background:transparent;color:#fff;font:inherit}
+.video-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-play .vp-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,35,.08),rgba(5,10,35,.55))}
+.video-play .vp-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.video-play .vp-circ{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,74,28,.94);box-shadow:0 0 0 10px rgba(255,74,28,.22),0 18px 44px rgba(0,0,0,.5);animation:vpPulso 2.2s ease-in-out infinite}
+.video-play .vp-circ svg{width:34px;height:34px;fill:#fff;margin-left:5px}
+.video-play .vp-rotulo{font-weight:700;font-size:1.02rem;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.video-play:focus-visible{outline:3px solid #4de1ff;outline-offset:3px}
+@keyframes vpPulso{0%,100%{box-shadow:0 0 0 8px rgba(255,74,28,.22),0 18px 44px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 18px rgba(255,74,28,.10),0 18px 44px rgba(0,0,0,.5)}}
+.video-nota{text-align:center;margin:12px auto 0;font-size:.86rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){.video-play .vp-circ{animation:none}}
 </style>
 </head>
 <body>
@@ -1497,6 +1516,24 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
         <div><div class="n-t">Alerta enviado · equipe fiscal</div>
         <div class="n-d">&ldquo;NFS-e 4821 rejeitada: código de serviço incompatível. Correção: ajustar o item no RM e reemitir.&rdquo;</div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="video-sec" id="video-vigia" aria-label="Vídeo de demonstração do Vigia NFS-e em 30 segundos">
+  <div class="wrap">
+    <div class="video-box">
+      <h2 class="video-titulo">O Vigia em ação, em 30 segundos</h2>
+      <p class="video-sub">Da nota emitida no RM ao aviso traduzido no WhatsApp da sua equipe — sem ninguém precisar caçar o erro.</p>
+      <div class="video-player">
+        <video id="vigiaVideo" controls playsinline preload="none" poster="assets/vigia-demo.svg" aria-label="Vídeo: demonstração do Vigia NFS-e em 30 segundos"></video>
+        <button class="video-play" id="vigiaVideoPlay" type="button" aria-label="Assistir ao vídeo de demonstração do Vigia, 30 segundos">
+          <img src="assets/vigia-demo.svg" alt="" aria-hidden="true">
+          <span class="vp-veu" aria-hidden="true"></span>
+          <span class="vp-btn"><span class="vp-circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vp-rotulo" id="vigiaVideoRotulo">Assistir · 30 segundos</span></span>
+        </button>
+      </div>
+      <p class="video-nota">Demonstração com dados de exemplo. Quer ver com as suas notas? <a href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20do%20Vigia%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir no WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -3409,5 +3446,35 @@ var dicas = [
 })();
 </script>
 
+
+<script>
+(function(){
+  var btn=document.getElementById('vigiaVideoPlay'),vid=document.getElementById('vigiaVideo'),rot=document.getElementById('vigiaVideoRotulo');
+  if(!btn||!vid)return;
+  var carregando=false;
+  function tocar(){
+    btn.style.display='none';
+    var p=vid.play(); if(p&&p.catch)p.catch(function(){vid.controls=true;});
+  }
+  btn.addEventListener('click',function(){
+    if(vid.src){tocar();return;}
+    if(carregando)return; carregando=true;
+    rot.textContent='Carregando o vídeo…';
+    var s=document.createElement('script');
+    s.src='assets/vigia-video.js';
+    s.onload=function(){
+      try{
+        var b64=window.TONALLI_VIGIA_VIDEO_B64||'';
+        var bin=atob(b64),bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+        tocar();
+      }catch(e){rot.textContent='Não foi possível carregar — toque para tentar de novo';carregando=false;}
+    };
+    s.onerror=function(){rot.textContent='Não foi possível carregar — toque para tentar de novo';carregando=false;};
+    document.head.appendChild(s);
+  });
+})();
+</script>
 </body>
 </html>
