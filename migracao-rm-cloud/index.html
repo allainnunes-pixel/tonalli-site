@@ -446,4 +446,169 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(!e.isIntersecting)return;const end=+el.dataset.count,suf=el.dataset.suffix||'';let n=0;const step=()=>{n++;el.textContent=n+suf;if(n<end)setTimeout(step,55)};step()}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 for(let i=0;i<5;i++){const s=document.createElement('div');s.className='shoot';s.style.top=(6+i*16)+'%';s.style.left=(55+i*9)+'%';s.style.animationDelay=(i*1.7)+'s';document.body.appendChild(s)}
-</script></body></html>
+</script><!-- MONITORAMENTO DO PAINEL (LGPD) -->
+<style>
+#monbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:14px 18px;border-radius:18px;border:1px solid rgba(125,211,252,.30);background:rgba(10,27,61,.55);backdrop-filter:blur(14px)}
+#monbar .mi{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+#monbar .mi b{color:#eef3ff;font-size:17px;display:block;line-height:1.15}
+#monbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.monbtn{cursor:pointer;border:1px solid rgba(125,211,252,.4);background:rgba(91,140,255,.10);color:#eef3ff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13px}
+.monbtn:hover{border-color:rgba(240,161,131,.65)}
+#lgpd{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:860px;margin:auto;padding:18px 20px;border-radius:20px;border:1px solid rgba(125,211,252,.4);background:rgba(5,13,36,.94);color:#eef3ff;box-shadow:0 24px 60px rgba(0,0,0,.5);display:none}
+#lgpd p{margin:6px 0 12px;font-size:14px;line-height:1.6;color:#c7d2e8}
+#lgpd button{cursor:pointer;border:0;border-radius:12px;padding:12px 22px;font-weight:800;background:linear-gradient(92deg,#C65F3D,#D97857);color:#fff}
+#adminMon{display:none;margin:18px 0;padding:24px;border-radius:22px}
+#adminMon h2{margin:0 0 6px;font-size:22px}
+#adminMon .sub2{color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:16px}
+.monstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.monstat{padding:16px;border-radius:16px;border:1px solid rgba(125,211,252,.25);background:rgba(91,140,255,.07)}
+.monstat b{font-size:28px;display:block;line-height:1}.monstat small{color:var(--mut)}
+#monChart{width:100%;height:auto;display:block;margin:8px 0 16px}
+#monTable{width:100%;border-collapse:collapse;font-size:13px}
+#monTable th,#monTable td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(125,211,252,.16);color:#c7d2e8}
+#monTable th{color:#eef3ff}
+.monwarn{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(233,168,92,.45);background:rgba(233,168,92,.08);font-size:13.5px;line-height:1.65;color:#f3e2c7}
+@media(max-width:760px){.monstats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div id="lgpd" role="dialog" aria-label="Aviso de privacidade LGPD">
+<b>Privacidade e auditoria de acesso (LGPD)</b>
+<p>Este painel é restrito e pessoal. Para segurança do projeto, registramos acessos (usuário escolhido, data/hora, origem do link e tipo de aparelho), conforme a Lei nº 13.709/2018. Não compartilhe seu acesso. Ao continuar, você concorda com esse registro.</p>
+<button id="lgpdOk" type="button">Entendi e concordo</button>
+</div>
+<script>
+(function(){
+"use strict";
+/* Endpoint central (opcional): cole aqui a URL /exec do Apps Script
+   (modelo em integracoes/painel-monitor-apps-script.gs) para os acessos
+   de TODOS os aparelhos caírem numa planilha do Allain.
+   Vazio = registro só neste navegador (limite honesto do site estático). */
+var MONITOR_ENDPOINT="";
+var K="painelMig_monitor_v1", CK="painelMig_lgpd_v1";
+function load(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function save(a){try{localStorage.setItem(K,JSON.stringify(a.slice(-500)))}catch(e){}}
+function ref(){try{return new URLSearchParams(location.search).get("ref")||document.referrer||"direto"}catch(e){return"direto"}}
+function device(){var u=navigator.userAgent;return /Mobi|Android|iPhone/i.test(u)?"celular":(/iPad|Tablet/i.test(u)?"tablet":"computador")}
+function user(){var s=document.getElementById("us");return s?s.value:"(antes do login)"}
+function log(type,extra){
+  var ev={tipo:type,usuario:user(),quando:new Date().toISOString(),origem:String(ref()).slice(0,120),aparelho:device(),pagina:location.pathname};
+  if(extra)for(var k in extra)ev[k]=extra[k];
+  var a=load();a.push(ev);save(a);
+  if(MONITOR_ENDPOINT){try{fetch(MONITOR_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(ev)}).catch(function(){})}catch(e){}}
+  renderMon();return ev;
+}
+function fmt(iso){try{return new Date(iso).toLocaleString("pt-BR")}catch(e){return iso}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* LGPD: aparece 1 vez por aparelho */
+var lg=document.getElementById("lgpd");
+if(!localStorage.getItem(CK)){lg.style.display="block"}
+document.getElementById("lgpdOk").onclick=function(){
+  localStorage.setItem(CK,new Date().toISOString());lg.style.display="none";log("lgpd_aceite");
+};
+
+/* Barra de monitoramento no topo do painel (após login) */
+var app=document.getElementById("app");
+var bar=document.createElement("div");bar.id="monbar";
+bar.innerHTML='<div class="mi">'
+ +'<span><b id="monCount">0</b>acessos registrados</span>'
+ +'<span><b id="monLast">—</b>último acesso</span>'
+ +'<span><b id="monWho">—</b>quem acessou por último</span>'
+ +'<span><b>LGPD</b>auditoria ativa</span></div>'
+ +'<div class="acts"><button class="monbtn" id="monShare" type="button">Compartilhar painel</button>'
+ +'<button class="monbtn" id="monCopy" type="button">Copiar link rastreado</button></div>';
+app.insertBefore(bar,app.firstChild);
+
+/* Área admin (só Allain): estatísticas, gráfico, auditoria, reset */
+var adm=document.createElement("section");adm.id="adminMon";adm.className="glass";
+adm.innerHTML='<h2>Monitoramento de acessos</h2>'
+ +'<div class="sub2">Quem entrou, quantas vezes e de onde veio o link. Gráfico dos últimos 14 dias e auditoria completa abaixo.</div>'
+ +'<div class="monstats">'
+ +'<div class="monstat"><b id="stTotal">0</b><small>eventos registrados</small></div>'
+ +'<div class="monstat"><b id="stLogins">0</b><small>entradas no painel</small></div>'
+ +'<div class="monstat"><b id="stThiago">0</b><small>entradas do Thiago</small></div>'
+ +'<div class="monstat"><b id="stShares">0</b><small>compartilhamentos</small></div></div>'
+ +'<svg id="monChart" viewBox="0 0 700 190" role="img" aria-label="Gráfico de acessos dos últimos 14 dias"></svg>'
+ +'<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'
+ +'<button class="monbtn" id="monCsv" type="button">Baixar auditoria (CSV)</button>'
+ +'<button class="monbtn" id="monResetThiago" type="button">Resetar senha do Thiago</button>'
+ +'<button class="monbtn" id="monClear" type="button">Limpar registro deste aparelho</button></div>'
+ +'<div style="overflow:auto"><table id="monTable"><thead><tr><th>Quando</th><th>Evento</th><th>Usuário</th><th>Origem</th><th>Aparelho</th></tr></thead><tbody id="monRows"></tbody></table></div>'
+ +'<div class="monwarn"><b>Limite honesto:</b> '+(MONITOR_ENDPOINT
+   ?'registro central ligado — acessos de todos os aparelhos caem na sua planilha.'
+   :'hoje o registro fica <b>neste navegador</b>. Para ver os acessos do aparelho do Thiago em tempo real, falta 1 autorização sua: implantar o Apps Script (modelo pronto em <b>integracoes/painel-monitor-apps-script.gs</b>) e colar a URL aqui. O reset de senha abaixo também vale só neste navegador até esse backend ser ligado.')
+ +'</div>';
+var kpis=document.getElementById("kpis");
+if(kpis&&kpis.parentNode)kpis.parentNode.insertBefore(adm,kpis.nextSibling);else app.appendChild(adm);
+
+function chart(a){
+  var days=[],now=new Date();now.setHours(0,0,0,0);
+  for(var i=13;i>=0;i--){var d=new Date(now.getTime()-i*864e5);days.push({key:d.toISOString().slice(0,10),label:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}),n:0})}
+  a.forEach(function(e){var k=String(e.quando).slice(0,10);days.forEach(function(d){if(d.key===k)d.n++})});
+  var max=Math.max(1,Math.max.apply(null,days.map(function(d){return d.n})));
+  var W=700,H=190,bw=W/14,g="";
+  days.forEach(function(d,i){var h=Math.round((d.n/max)*120),x=i*bw+8,y=150-h;
+    g+='<rect x="'+x+'" y="'+y+'" width="'+(bw-16)+'" height="'+Math.max(h,2)+'" rx="5" fill="'+(d.n?"#38BDF8":"rgba(125,211,252,.18)")+'"><title>'+d.label+": "+d.n+' acesso(s)</title></rect>'
+      +'<text x="'+(x+(bw-16)/2)+'" y="'+(y-6)+'" fill="#eef3ff" font-size="12" text-anchor="middle">'+(d.n||"")+'</text>'
+      +'<text x="'+(x+(bw-16)/2)+'" y="172" fill="#9aa8c7" font-size="10.5" text-anchor="middle">'+d.label+'</text>';});
+  document.getElementById("monChart").innerHTML=g;
+}
+function renderMon(){
+  var a=load(),logins=a.filter(function(e){return e.tipo==="login"});
+  var c=document.getElementById("monCount");if(!c)return;
+  c.textContent=logins.length;
+  var last=logins[logins.length-1];
+  document.getElementById("monLast").textContent=last?fmt(last.quando):"—";
+  document.getElementById("monWho").textContent=last?last.usuario:"—";
+  document.getElementById("stTotal").textContent=a.length;
+  document.getElementById("stLogins").textContent=logins.length;
+  document.getElementById("stThiago").textContent=logins.filter(function(e){return /Thiago/i.test(e.usuario)}).length;
+  document.getElementById("stShares").textContent=a.filter(function(e){return e.tipo==="compartilhar"||e.tipo==="copiar_link"}).length;
+  chart(a);
+  document.getElementById("monRows").innerHTML=a.slice(-30).reverse().map(function(e){
+    return "<tr><td>"+esc(fmt(e.quando))+"</td><td>"+esc(e.tipo)+"</td><td>"+esc(e.usuario)+"</td><td>"+esc(e.origem)+"</td><td>"+esc(e.aparelho)+"</td></tr>";
+  }).join("")||'<tr><td colspan="5">Nenhum acesso registrado ainda neste aparelho.</td></tr>';
+  adm.style.display=/^Allain/.test(user())&&app.style.display!=="none"?"block":"none";
+}
+function trackedLink(src){return location.origin+location.pathname+"?ref="+encodeURIComponent(src)}
+document.getElementById("monShare").onclick=function(){
+  var url=trackedLink("compartilhado"),data={title:"Painel Migração RM Cloud",text:"Painel da migração RM Cloud (acesso restrito):",url:url};
+  log("compartilhar",{origem:"botao_compartilhar"});
+  if(navigator.share){navigator.share(data).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url);alert("Link copiado: "+url)}
+};
+document.getElementById("monCopy").onclick=function(){
+  var url=trackedLink("whatsapp");log("copiar_link",{origem:"whatsapp"});
+  if(navigator.clipboard)navigator.clipboard.writeText(url);
+  alert("Link rastreado copiado:\n"+url+"\n\nQuem abrir por ele entra na auditoria como origem “whatsapp”.");
+};
+document.getElementById("monCsv").onclick=function(){
+  var rows=[["quando","evento","usuario","origem","aparelho","pagina"]].concat(load().map(function(e){return[e.quando,e.tipo,e.usuario,e.origem,e.aparelho,e.pagina]}));
+  var csv=rows.map(function(r){return r.map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="auditoria-painel-migracao.csv";a.click();
+  log("exportar_csv");
+};
+document.getElementById("monResetThiago").onclick=function(){
+  if(!confirm("Resetar a senha do Thiago NESTE navegador?\n\nEle cria uma nova no próximo acesso neste aparelho. Para resetar no aparelho dele, é preciso o backend central (Apps Script)."))return;
+  localStorage.removeItem("painelMig_Thiago Rodrigues");
+  log("reset_senha_thiago");alert("Senha do Thiago resetada neste navegador. No próximo acesso aqui, ele cria uma nova.");
+};
+document.getElementById("monClear").onclick=function(){
+  if(!confirm("Limpar o registro de acessos deste aparelho?"))return;
+  localStorage.removeItem(K);renderMon();
+};
+
+/* Detecta login/logout observando a tela do painel */
+var wasOpen=false;
+new MutationObserver(function(){
+  var open=app.style.display!=="none";
+  if(open&&!wasOpen){log("login")}
+  if(!open&&wasOpen){log("logout")}
+  wasOpen=open;renderMon();
+}).observe(app,{attributes:true,attributeFilter:["style"]});
+document.getElementById("us").addEventListener("change",renderMon);
+log("abertura_pagina");
+renderMon();
+})();
+</script>
+<!-- /MONITORAMENTO -->
+</body></html>
