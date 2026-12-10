@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parceiros TONALLI — Painel do Parceiro</title>
+<meta name="description" content="Painel do parceiro TONALLI: conheça o Vigia NFS-e, indique clientes, acompanhe seus leads e fale de comissão pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307102a'/%3E%3Cg fill='%23FF4A1C'%3E%3Cpath d='M14 50 L26 18 L34 18 L26 50 Z'/%3E%3Cpath d='M30 50 L38 10 L46 10 L42 50 Z'/%3E%3Cpath d='M44 50 L50 24 L57 24 L54 50 Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--coral:#FF4A1C;--coral2:#ff7a3c;--navy:#07102a;--navy2:#0b1838;--card:rgba(16,30,66,.72);--line:rgba(140,170,255,.22);--txt:#f4f6ff;--mut:#b9c4e6;--ok:#2ee6a8;--warn:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,rgba(255,74,28,.20),transparent 60%),radial-gradient(900px 700px at -10% 30%,rgba(48,90,255,.25),transparent 60%),linear-gradient(180deg,#050b20,var(--navy) 40%,#04081a);color:var(--txt);min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 120px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--txt)}
+.brand b{letter-spacing:.28em;font-size:20px}
+.brand small{display:block;letter-spacing:.14em;color:var(--mut);font-size:10px;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;transition:.2s}
+nav a:hover{color:#fff;border-color:var(--coral);box-shadow:0 0 14px rgba(255,74,28,.45)}
+.hero{text-align:center;padding:44px 0 26px}
+.hero .kicker{color:var(--coral2);letter-spacing:.3em;text-transform:uppercase;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--coral);text-shadow:0 0 26px rgba(255,74,28,.55)}
+.hero p{color:var(--mut);font-size:clamp(16px,2.4vw,19px);max-width:680px;margin:0 auto}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 8px 28px rgba(255,74,28,.4);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,74,28,.55)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.btn.wa{background:linear-gradient(135deg,#128c4b,#25d366);box-shadow:0 8px 28px rgba(37,211,102,.35)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(8px)}
+.card h2{font-size:24px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p,.card li{color:var(--mut);line-height:1.55}
+.card ul{list-style:none}
+.card li{padding:6px 0 6px 26px;position:relative}
+.card li::before{content:"✦";color:var(--coral);position:absolute;left:2px}
+section{margin-top:44px}
+.sec-title{font-size:clamp(24px,4vw,34px);margin-bottom:6px}
+.sec-sub{color:var(--mut);margin-bottom:20px;max-width:720px;line-height:1.55}
+.num{font-size:clamp(34px,5vw,48px);font-weight:800;color:var(--coral);text-shadow:0 0 22px rgba(255,74,28,.45)}
+.num-lab{color:var(--mut);font-size:14px;line-height:1.45;margin-top:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(255,209,102,.5);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.tag.ok{color:var(--ok);border-color:rgba(46,230,168,.5)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;background:rgba(4,10,30,.75);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:13px 14px;font-size:16px;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--coral);border-color:transparent}
+.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:12px}
+.note b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);color:var(--mut)}
+th{color:var(--txt);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.novo{background:rgba(255,209,102,.16);color:var(--warn)}
+.pill.conv{background:rgba(120,170,255,.16);color:#9fc2ff}
+.pill.fech{background:rgba(46,230,168,.16);color:var(--ok)}
+.table-scroll{overflow-x:auto}
+#panel{display:none}
+#panel.open{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,74,28,.22),rgba(48,90,255,.18));border:1px solid rgba(255,74,28,.45);border-radius:20px;padding:22px 26px;margin-top:44px}
+footer{margin-top:64px;text-align:center;color:var(--mut);font-size:12px;line-height:1.7}
+footer a{color:var(--mut)}
+/* Tony */
+#tony{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:flex-end;gap:10px}
+#tonyBtn{background:none;border:0;cursor:pointer;padding:0;filter:drop-shadow(0 6px 18px rgba(255,74,28,.5));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#tonyTip{display:none;max-width:270px;background:rgba(10,22,52,.96);border:1px solid rgba(255,74,28,.55);border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--txt);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#tonyTip.show{display:block}
+#tonyTip b{color:var(--coral2)}
+#tonyTip .x{float:right;background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer;margin-left:8px}
+@media(max-width:560px){#tonyTip{max-width:210px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="/">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1838"/><g fill="#FF4A1C"><path d="M14 50 L26 18 L34 18 L26 50 Z"/><path d="M30 50 L38 10 L46 10 L42 50 Z"/><path d="M44 50 L50 24 L57 24 L54 50 Z"/></g></svg>
+    <span><b>TONALLI</b><small>Área do Parceiro</small></span>
+  </a>
+  <nav>
+    <a href="#vigia">O Vigia</a>
+    <a href="#numeros">Números</a>
+    <a href="#quiz">Quiz e prêmios</a>
+    <a href="#entrar">Entrar</a>
+    <a href="/">Site principal</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="kicker">Painel do Parceiro</div>
+  <h1>Indique. Acompanhe.<br><em>Cresça com a TONALLI.</em></h1>
+  <p>Aqui você conhece o Vigia, indica clientes em segundos e acompanha cada lead seu — tudo num só lugar.</p>
+</div>
+
+<!-- APRESENTAÇÃO -->
+<section id="vigia">
+  <h2 class="sec-title">O que é a TONALLI?</h2>
+  <p class="sec-sub">Automação fiscal simples de entender — e de indicar.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>☀️ Vigia NFS-e</h3>
+      <p>Nota emitida e rejeitada pela prefeitura? O Vigia percebe na hora, traduz o motivo em português claro e avisa no WhatsApp, com o passo da correção. Nada fica perdido no caminho.</p>
+      <ul>
+        <li>Monitoramento 24/7 das notas</li>
+        <li>Alerta imediato no WhatsApp</li>
+        <li>Motivo da rejeição traduzido, sem “tecniquês”</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🧭 Reforma Tributária sem susto</h3>
+      <p>As regras estão mudando. A TONALLI prepara a empresa do seu cliente para a nova fase, com acompanhamento próximo e linguagem simples do começo ao fim.</p>
+      <ul>
+        <li>Visão clara do que muda e quando</li>
+        <li>Processos organizados antes da virada</li>
+        <li>Experiência de quem vive o fiscal há anos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS / RELATÓRIOS -->
+<section id="numeros">
+  <h2 class="sec-title">Números para mostrar ao cliente</h2>
+  <p class="sec-sub">Potencial em operação de grande porte. Use na conversa — sem exagero, do jeito que está aqui.</p>
+  <div class="grid g4">
+    <div class="card"><div class="num" data-count="24">0</div><div class="num-lab"><b>24/7</b> — monitoramento contínuo, dia e noite</div></div>
+    <div class="card"><div class="num"><span data-count="100">0</span> mil+</div><div class="num-lab">notas fiscais monitoradas por mês (potencial)</div></div>
+    <div class="card"><div class="num"><span data-count="200">0</span>h+</div><div class="num-lab">horas de processo ganhas por mês (potencial)</div></div>
+    <div class="card"><div class="num">⚡</div><div class="num-lab">alerta da rejeição em instantes, direto no WhatsApp</div></div>
+  </div>
+</section>
+
+<!-- QUIZ / PRÊMIOS -->
+<section id="quiz">
+  <h2 class="sec-title">Quiz do Multiverso Fiscal 🎁</h2>
+  <p class="sec-sub">Um quiz rapidinho — no máximo 2 minutos. Seu cliente responde, conta o que precisa e ainda concorre a prêmios. Ótimo primeiro passo para abrir conversa.</p>
+  <div class="grid g4">
+    <div class="card"><h3>⭐ 5 adesivos do Tony</h3><p>Para colar onde quiser.</p></div>
+    <div class="card"><h3>🥤 Copo térmico</h3><p>Personalizado TONALLI.</p></div>
+    <div class="card"><h3>👕 Camisa Tony</h3><p>Personalizada, minimalista.</p></div>
+    <div class="card"><h3>🗓️ 1 semana de consultoria</h3><p>Com o produto, até 1h por dia, conforme contrato e normas da promoção.</p></div>
+  </div>
+  <p style="margin-top:20px"><a class="btn" href="/multiverso/">Abrir o Multiverso Fiscal →</a></p>
+  <p class="note">Resultado anunciado ao fim do mês de lançamento, conforme as regras da promoção.</p>
+</section>
+
+<!-- LOGIN -->
+<section id="entrar">
+  <h2 class="sec-title">Entrar no seu painel</h2>
+  <p class="sec-sub">Cada parceiro tem o seu próprio acesso: seu login, sua senha, seus leads.</p>
+  <div class="grid g2">
+    <form class="card" id="loginForm">
+      <span class="tag">Demonstração da estrutura</span>
+      <label for="login">Seu login de parceiro</label>
+      <input id="login" name="login" type="text" autocomplete="username" placeholder="Ex.: maria.parceira" required>
+      <label for="senha">Sua senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      <p style="margin-top:18px"><button class="btn" type="submit" style="width:100%">Entrar no painel →</button></p>
+      <p class="note"><b>Transparência:</b> esta é a estrutura de demonstração do painel. O acesso individual real de cada parceiro será ativado pela TONALLI — até lá, <b>não digite uma senha verdadeira</b> aqui. Qualquer login preenchido abre a demonstração abaixo.</p>
+    </form>
+    <div class="card">
+      <h3>Ainda não é parceiro?</h3>
+      <p>Quer indicar clientes e acompanhar tudo por aqui? Fale com a gente no WhatsApp e peça o seu acesso.</p>
+      <p style="margin-top:16px"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Quero%20ser%20parceiro%20TONALLI%20e%20receber%20meu%20acesso%20ao%20painel.">Quero ser parceiro 💬</a></p>
+      <p class="note">WhatsApp oficial: <b style="color:var(--txt)">(31) 99295-2906</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- PAINEL (após login demo) -->
+<div id="panel" aria-live="polite">
+  <div class="welcome">
+    <div>
+      <h2 style="font-size:24px">Olá, <span id="partnerName">parceiro(a)</span>! ☀️</h2>
+      <p style="color:var(--mut);margin-top:4px">Este é o seu painel — estrutura de demonstração.</p>
+    </div>
+    <button class="btn ghost" id="logoutBtn" type="button">Sair</button>
+  </div>
+
+  <section>
+    <h2 class="sec-title">Seu resumo</h2>
+    <p class="sec-sub">Relatório rápido da sua carteira de indicações.</p>
+    <div class="grid g4">
+      <div class="card"><span class="tag">Exemplo</span><div class="num">12</div><div class="num-lab">clientes indicados</div></div>
+      <div class="card"><span class="tag">Exemplo</span><div class="num">5</div><div class="num-lab">em conversa</div></div>
+      <div class="card"><span class="tag">Exemplo</span><div class="num">3</div><div class="num-lab">fechados</div></div>
+      <div class="card"><span class="tag">Exemplo</span><div class="num">4</div><div class="num-lab">novos neste mês</div></div>
+    </div>
+  </section>
+
+  <section id="indicar">
+    <h2 class="sec-title">Indicar um cliente</h2>
+    <p class="sec-sub">Preencha e envie: a indicação chega pronta no WhatsApp oficial da TONALLI, com o seu nome.</p>
+    <form class="card" id="leadForm">
+      <div class="grid g2">
+        <div>
+          <label for="pNome">Seu nome (parceiro)</label>
+          <input id="pNome" type="text" placeholder="Seu nome completo" required>
+          <label for="cNome">Nome do cliente</label>
+          <input id="cNome" type="text" placeholder="Quem você está indicando?" required>
+          <label for="cEmpresa">Empresa do cliente</label>
+          <input id="cEmpresa" type="text" placeholder="Nome da empresa">
+        </div>
+        <div>
+          <label for="cContato">Contato do cliente</label>
+          <input id="cContato" type="text" placeholder="WhatsApp ou e-mail do cliente">
+          <label for="cInteresse">Interesse principal</label>
+          <select id="cInteresse">
+            <option>Vigia NFS-e</option>
+            <option>Reforma Tributária</option>
+            <option>Quiz do Multiverso Fiscal</option>
+            <option>Ainda não sei — quero apresentar</option>
+          </select>
+          <label for="cObs">Observação (opcional)</label>
+          <textarea id="cObs" rows="2" placeholder="Algo que a gente deva saber?"></textarea>
+        </div>
+      </div>
+      <p style="margin-top:18px"><button class="btn wa" type="submit">Enviar indicação no WhatsApp 💬</button></p>
+      <p class="note">Ao enviar, o WhatsApp abre com a mensagem pronta para <b style="color:var(--txt)">(31) 99295-2906</b>. É só confirmar o envio por lá.</p>
+    </form>
+  </section>
+
+  <section id="meus-leads">
+    <h2 class="sec-title">Meus leads</h2>
+    <p class="sec-sub">Acompanhe o andamento de cada indicação sua.</p>
+    <div class="card table-scroll">
+      <span class="tag">Tabela de demonstração — dados fictícios</span>
+      <table>
+        <thead><tr><th>Cliente</th><th>Empresa</th><th>Interesse</th><th>Data</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Exemplo A</td><td>Empresa Exemplo Ltda</td><td>Vigia NFS-e</td><td>—</td><td><span class="pill novo">Novo</span></td></tr>
+          <tr><td>Exemplo B</td><td>Comércio Exemplo ME</td><td>Reforma Tributária</td><td>—</td><td><span class="pill conv">Em conversa</span></td></tr>
+          <tr><td>Exemplo C</td><td>Serviços Exemplo S.A.</td><td>Vigia NFS-e</td><td>—</td><td><span class="pill fech">Fechado</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Quando o seu acesso real estiver ativo, esta tabela mostra <b style="color:var(--txt)">os seus leads de verdade</b> — só os seus. Por enquanto, é apenas o modelo de como vai ficar.</p>
+    </div>
+  </section>
+
+  <section id="comissao">
+    <h2 class="sec-title">Comissão</h2>
+    <div class="card">
+      <p>Comissão se combina <b style="color:var(--txt)">direto no WhatsApp</b>, caso a caso, com tudo registrado na conversa. Sem letra miúda e sem promessa vazia aqui na página.</p>
+      <p style="margin-top:16px"><a class="btn wa" target="_blank" rel="noopener" id="comissaoBtn" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Sou%20parceiro%20TONALLI%20e%20quero%20conversar%20sobre%20minha%20comiss%C3%A3o.">Falar de comissão no WhatsApp 💬</a></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  TONALLI — Automação, Sistemas e Tecnologia · WhatsApp (31) 99295-2906<br>
+  <a href="/">tonalli.com.br</a> · <a href="/multiverso/">Multiverso Fiscal</a> · Painel do parceiro (estrutura de demonstração)
+</footer>
+</div>
+
+<!-- Tony guia -->
+<div id="tony">
+  <button id="tonyBtn" type="button" aria-label="Dicas do Tony">
+    <svg width="76" height="76" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="#FF4A1C" stroke-width="5" stroke-linecap="round">
+        <line x1="50" y1="4" x2="50" y2="16"/><line x1="18" y1="18" x2="26" y2="27"/><line x1="82" y1="18" x2="74" y2="27"/>
+        <line x1="6" y1="50" x2="18" y2="50"/><line x1="94" y1="50" x2="82" y2="50"/>
+        <line x1="20" y1="82" x2="28" y2="74"/><line x1="80" y1="82" x2="72" y2="74"/>
+      </g>
+      <circle cx="50" cy="52" r="30" fill="#FF4A1C"/>
+      <circle cx="50" cy="52" r="30" fill="url(#tg)"/>
+      <defs><radialGradient id="tg" cx="38%" cy="32%"><stop offset="0%" stop-color="#ffb03c" stop-opacity=".9"/><stop offset="100%" stop-color="#FF4A1C" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="41" cy="48" r="3.4" fill="#2a0e04"/><circle cx="59" cy="48" r="3.4" fill="#2a0e04"/>
+      <path d="M40 59 Q50 68 60 59" stroke="#2a0e04" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="57" r="4" fill="#ff8a5c" opacity=".8"/><circle cx="66" cy="57" r="4" fill="#ff8a5c" opacity=".8"/>
+    </svg>
+  </button>
+  <div id="tonyTip" role="status">
+    <button class="x" id="tonyClose" type="button" aria-label="Fechar dica">×</button>
+    <span id="tonyText"></span>
+  </div>
+</div>
+
+<script>
+// Céu cósmico
+(function(){var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[];
+function size(){c.width=innerWidth;c.height=innerHeight;stars=[];for(var i=0;i<170;i++)stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.6+.3,p:Math.random()*6.28,s:.008+Math.random()*.02,hue:Math.random()<.18?'255,122,60':'200,215,255'});}
+size();addEventListener('resize',size);
+(function draw(t){x.clearRect(0,0,c.width,c.height);stars.forEach(function(s){var a=.35+.65*Math.abs(Math.sin(s.p+t*s.s/16));x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fillStyle='rgba('+s.hue+','+a+')';x.fill();});requestAnimationFrame(draw);})(0);})();
+
+// Números contando ao aparecer (e de novo ao voltar)
+(function(){var els=document.querySelectorAll('[data-count]');
+function run(el){var target=+el.dataset.count,start=null;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1400,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)run(e.target);});},{threshold:.5});
+els.forEach(function(el){io.observe(el);});})();
+
+// Login — DEMONSTRAÇÃO: nenhuma senha é enviada, guardada ou conferida.
+document.getElementById('loginForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var login=document.getElementById('login').value.trim();
+  document.getElementById('senha').value=''; // descarta na hora
+  var nice=login.split('@')[0].replace(/[._-]+/g,' ').trim();
+  document.getElementById('partnerName').textContent=nice?nice.charAt(0).toUpperCase()+nice.slice(1):'parceiro(a)';
+  var pNome=document.getElementById('pNome'); if(nice&&!pNome.value)pNome.value=nice;
+  var panel=document.getElementById('panel');panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth'});
+  showTip('<b>Pronto!</b> Painel aberto em modo demonstração. Indique um cliente ou veja “Meus leads”. 👇');
+});
+document.getElementById('logoutBtn').addEventListener('click',function(){
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('entrar').scrollIntoView({behavior:'smooth'});
+});
+
+// Indicação -> WhatsApp oficial, mensagem pronta
+document.getElementById('leadForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim();};
+  var linhas=['Olá! Sou parceiro TONALLI e quero indicar um cliente.','',
+    'Parceiro: '+v('pNome'),'Cliente: '+v('cNome')];
+  if(v('cEmpresa'))linhas.push('Empresa: '+v('cEmpresa'));
+  if(v('cContato'))linhas.push('Contato do cliente: '+v('cContato'));
+  linhas.push('Interesse: '+v('cInteresse'));
+  if(v('cObs'))linhas.push('Observação: '+v('cObs'));
+  window.open('https://wa.me/5531992952906?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+});
+
+// Tony guia
+var tips=[
+ '<b>Oi, eu sou o Tony! ☀️</b> Clique em mim para dicas rápidas do painel.',
+ '<b>Para indicar:</b> entre no painel, preencha “Indicar um cliente” e envie — chega pronto no WhatsApp.',
+ '<b>Seus leads</b> ficam em “Meus leads”, com o status de cada um.',
+ '<b>Comissão?</b> Só pelo WhatsApp, combinada caso a caso. Nada de letra miúda.',
+ '<b>Cliente curioso?</b> Mostre o Quiz do Multiverso: 2 minutinhos e ainda concorre a prêmios. 🎁',
+ '<b>Transparência:</b> o login aqui é demonstração da estrutura. Seu acesso real é ativado pela TONALLI.'
+];
+var ti=0,tip=document.getElementById('tonyTip'),txt=document.getElementById('tonyText');
+function showTip(html){txt.innerHTML=html;tip.classList.add('show');}
+document.getElementById('tonyBtn').addEventListener('click',function(){
+  if(!tip.classList.contains('show')){showTip(tips[ti]);}
+  else{ti=(ti+1)%tips.length;showTip(tips[ti]);}
+});
+document.getElementById('tonyClose').addEventListener('click',function(){tip.classList.remove('show');});
+setTimeout(function(){showTip(tips[0]);},900);
+</script>
+</body>
+</html>
