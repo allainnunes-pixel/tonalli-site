@@ -1520,24 +1520,6 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="video-sec" id="video-vigia" aria-label="Vídeo de demonstração do Vigia NFS-e em 30 segundos">
-  <div class="wrap">
-    <div class="video-box">
-      <h2 class="video-titulo">O Vigia em ação, em 30 segundos</h2>
-      <p class="video-sub">Da nota emitida no RM ao aviso traduzido no WhatsApp da sua equipe — sem ninguém precisar caçar o erro.</p>
-      <div class="video-player">
-        <video id="vigiaVideo" controls playsinline preload="none" poster="assets/vigia-demo.svg" aria-label="Vídeo: demonstração do Vigia NFS-e em 30 segundos"></video>
-        <button class="video-play" id="vigiaVideoPlay" type="button" aria-label="Assistir ao vídeo de demonstração do Vigia, 30 segundos">
-          <img src="assets/vigia-demo.svg" alt="" aria-hidden="true">
-          <span class="vp-veu" aria-hidden="true"></span>
-          <span class="vp-btn"><span class="vp-circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vp-rotulo" id="vigiaVideoRotulo">Assistir · 30 segundos</span></span>
-        </button>
-      </div>
-      <p class="video-nota">Demonstração com dados de exemplo. Quer ver com as suas notas? <a href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20do%20Vigia%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir no WhatsApp</a></p>
-    </div>
-  </div>
-</section>
-
 <div class="ticker" aria-label="Destaques da TONALLI">
   <div class="ticker-faixa">
     <ul>
@@ -3447,34 +3429,5 @@ var dicas = [
 </script>
 
 
-<script>
-(function(){
-  var btn=document.getElementById('vigiaVideoPlay'),vid=document.getElementById('vigiaVideo'),rot=document.getElementById('vigiaVideoRotulo');
-  if(!btn||!vid)return;
-  var carregando=false;
-  function tocar(){
-    btn.style.display='none';
-    var p=vid.play(); if(p&&p.catch)p.catch(function(){vid.controls=true;});
-  }
-  btn.addEventListener('click',function(){
-    if(vid.src){tocar();return;}
-    if(carregando)return; carregando=true;
-    rot.textContent='Carregando o vídeo…';
-    var s=document.createElement('script');
-    s.src='assets/vigia-video.js';
-    s.onload=function(){
-      try{
-        var b64=window.TONALLI_VIGIA_VIDEO_B64||'';
-        var bin=atob(b64),bytes=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
-        tocar();
-      }catch(e){rot.textContent='Não foi possível carregar — toque para tentar de novo';carregando=false;}
-    };
-    s.onerror=function(){rot.textContent='Não foi possível carregar — toque para tentar de novo';carregando=false;};
-    document.head.appendChild(s);
-  });
-})();
-</script>
 </body>
 </html>
