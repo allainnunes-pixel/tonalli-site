@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Multiverso Fiscal · Quiz de 2 minutos · TONALLI</title>
+<script src="tonalli-config.js"></script>
 <meta name="description" content="O Multiverso Fiscal da TONALLI: quiz de 2 minutos com o Tony, uma pergunta por vez, sobre a sua operação de NFS-e no TOTVS RM — concorra a 5 adesivos do Tony, copo térmico e blusa personalizados e uma semana de consultoria com o produto.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="tonalli-mark.svg">
@@ -299,7 +300,7 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
           <div class="nav">
             <button class="btn btn-ouro" type="button" data-next>Começar · ~2 minutos →</button>
           </div>
-          <p class="dica">Nada é enviado automaticamente: na saída, você escolhe enviar por WhatsApp, e-mail ou baixar o arquivo das respostas.</p>
+          <p class="dica">Nada sai sem o seu toque: na saída, você escolhe enviar por WhatsApp ou e-mail (isso registra sua participação) ou baixar o arquivo das respostas.</p>
         </div>
       </div>
     </section>
@@ -538,7 +539,7 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
     <div class="modal-corpo">
       <p class="doc-meta">LGPD · Lei nº 13.709/2018 · TONALLI Sistemas e Tecnologia Ltda. · CNPJ 57.583.355/0001-78 · Belo Horizonte/MG</p>
       <h3>Política de Privacidade — o essencial</h3>
-      <p>Este site <strong>não usa cookies de rastreamento</strong> e nada é coletado automaticamente. No quiz, os dados que você digita (nome, empresa, WhatsApp, e-mail) e as suas respostas só saem do seu aparelho quando <strong>você mesmo os envia</strong>, nos botões da tela final: WhatsApp, e-mail ou baixar o arquivo das respostas.</p>
+      <p>Este site <strong>não usa cookies de rastreamento</strong> e nada é coletado automaticamente. No quiz, os dados que você digita (nome, empresa, WhatsApp, e-mail) e as suas respostas só saem do seu aparelho quando <strong>você mesmo os envia</strong>, nos botões da tela final: WhatsApp ou e-mail, que registram sua participação junto à TONALLI (planilha de leads da promoção), ou baixar o arquivo das respostas.</p>
       <p>Usamos esses dados apenas para: registrar sua participação na promoção do quiz, retornar o contato pedido e apresentar o Vigia NFS-e. <strong>Não vendemos dados</strong> nem os usamos para outra finalidade sem consentimento. Base legal: consentimento e procedimentos preliminares a contrato, a seu pedido (art. 7º, I e V, da LGPD).</p>
       <p>No produto Vigia, o acesso ao TOTVS RM é <strong>somente leitura</strong>, com senha protegida pelo próprio Windows, CPF e e-mail parcialmente escondidos no painel, e os dados protegidos o tempo todo.</p>
       <p>Seus direitos — confirmação, acesso, correção e eliminação de dados, e revogação do consentimento — pelo e-mail <strong>allainduarte.tonalli@gmail.com</strong>.</p>
@@ -905,6 +906,7 @@ function avisoConcurso(){
 document.getElementById("qEnviarWA").addEventListener("click", function(){
   var ok = avisoConcurso();
   var lead = montarLead();
+  if(window.tonalliEnviarLead) tonalliEnviarLead(lead);
   track("lead_submit", { origem: VISITA.origem, canal: "whatsapp", concorre: ok ? "sim" : "nao" });
   abrirWA(textoRespostas(lead));
   acaoOk("WhatsApp aberto com o resumo pronto para (31) 99295-2906 — é só enviar por lá." + (ok ? " Participação no kit registrada com seu contato." : ""));
@@ -913,6 +915,7 @@ document.getElementById("qEnviarEmail").addEventListener("click", function(){
   var ok = avisoConcurso();
   var lead = montarLead();
   var c = dadosContato();
+  if(window.tonalliEnviarLead) tonalliEnviarLead(lead);
   track("lead_submit", { origem: VISITA.origem, canal: "email", concorre: ok ? "sim" : "nao" });
   window.location.href = "mailto:allainduarte.tonalli@gmail.com"
     + "?subject=" + encodeURIComponent("Quiz Multiverso Fiscal — " + (c.nome || "sem contato") + (c.empresa ? " (" + c.empresa + ")" : ""))
