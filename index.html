@@ -6,13 +6,15 @@
 <title>Vigia NFS-e para TOTVS RM: nenhuma nota rejeitada sem você saber | TONALLI</title>
 <script src="assets/tonalli-config.js"></script>
 <meta name="description" content="O Vigia NFS-e acompanha cada nota de serviço emitida pelo TOTVS RM até a prefeitura e a NFS-e Nacional: rejeitou, ele avisa no WhatsApp com a causa traduzida e o caminho da correção. Responda ao quiz de 2 minutos do Multiverso Fiscal e concorra ao kit Tony (5 adesivos, copo térmico e blusa personalizados) + uma consultoria de uma semana grátis.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tonalli.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vigia NFS-e para TOTVS RM | TONALLI">
 <meta property="og:description" content="Cada nota de serviço acompanhada até a prefeitura. Rejeitou? Você recebe no WhatsApp a causa e a correção. Quiz de 2 minutos: concorra ao kit Tony (5 adesivos, copo térmico e blusa personalizados) + uma consultoria de uma semana grátis.">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#060b13">
 <link rel="icon" type="image/svg+xml" href="assets/tonalli-mark.svg">
+<script src="assets/tony-dicas.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"TONALLI Sistemas e Tecnologia Ltda.","email":"allainduarte.tonalli@gmail.com","telephone":"+55-31-99295-2906","address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"}},{"@type":"SoftwareApplication","name":"Vigia NFS-e","applicationCategory":"BusinessApplication","operatingSystem":"Windows Server","description":"Monitoramento de notas fiscais de serviço (NFS-e) emitidas pelo TOTVS RM até as prefeituras e a NFS-e Nacional, com classificação de rejeições e alertas no WhatsApp.","provider":{"@type":"Organization","name":"TONALLI Sistemas e Tecnologia Ltda."}},{"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"O Vigia altera algo no TOTVS RM?","acceptedAnswer":{"@type":"Answer","text":"Não. O Vigia só lê as notas no RM, com acesso próprio de leitura, e roda em um servidor da sua rede. Nada é incluído, alterado ou excluído."}},
@@ -1595,6 +1597,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
     <p class="kicker">Demonstração</p>
     <h2 class="titulo">O Vigia avisa na hora. Você corrige sem perder tempo.</h2>
     <p class="intro">A nota sai do RM e o Vigia acompanha cada passo. Se a prefeitura rejeitar, você fica sabendo na hora, no WhatsApp, com o motivo explicado em português claro. Toque nas etapas e veja como funciona.</p>
+    <figure style="margin:26px 0 6px"><img src="assets/vigia-demo.svg" alt="Vídeo curto animado do Vigia: nota emitida no TOTVS RM, rejeitada pela prefeitura e alerta traduzido chegando no WhatsApp" loading="lazy" style="width:100%;height:auto;border-radius:20px;border:1px solid rgba(110,180,255,.35);box-shadow:0 24px 50px rgba(0,0,0,.5)"><figcaption style="margin-top:10px;font-size:.9rem;opacity:.85">Vídeo curto do Vigia em ação. Sua nota foi rejeitada? Veja os <a href="erros-rejeicao-nfse.html">erros de rejeição da NFS-e traduzidos (E0312, E0123, E0550…)</a> e como corrigir cada um.</figcaption></figure>
     <div class="demo-grid">
       <div class="demo-passos" role="group" aria-label="Etapas da demonstração">
         <button class="demo-passo" type="button" data-cena="0" aria-pressed="true"><span class="dp-num">1</span><span><b>Você emite a nota no RM</b><small>Como sempre fez. A partir daí, o Vigia acompanha o caminho dela até a prefeitura.</small></span></button>
@@ -2099,6 +2102,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
           <li><button class="f-link" type="button" data-modal="modal-privacidade">Política de Privacidade (LGPD)</button></li>
           <li><button class="f-link" type="button" data-modal="modal-termos">Termos de Uso</button></li>
           <li><button class="f-link" type="button" data-doc-link>Documentação do Vigia</button></li>
+          <li><a href="erros-rejeicao-nfse.html">Erros de rejeição da NFS-e traduzidos</a></li>
           <li><a href="#faq">Perguntas frequentes</a></li>
         </ul>
       </div>
@@ -3124,7 +3128,7 @@ var dicas = [
   /* Tony premium no canto: tocar nele abre o painel e passa a dica;
      o × fecha só o painel (o Tony fica); tocar de novo reabre. */
   var guia = document.getElementById("tonyGuia"), balao = document.getElementById("tonyBalao"), fala = document.getElementById("tonyFala");
-  var falas = [
+  var falas = (window.TONY_DICAS && window.TONY_DICAS.length) ? window.TONY_DICAS : [
     'Oi, eu sou o <b>Tony</b>! Toque em mim: a cada toque, uma dica fiscal nova.',
     '<b>Código de serviço</b> errado é rejeição certa: confira o cadastro na prefeitura antes de emitir no RM.',
     'Rejeitou? <b>Não reemita no escuro</b>: leia a causa, corrija no RM e só então reenvie.',
@@ -3132,15 +3136,15 @@ var dicas = [
     '<b>IBS e CBS</b> vêm aí: revise município e alíquotas. Quem se antecipa não corre no fechamento.',
     'Nota parada na prefeitura é <b>caixa parado</b>: monitore todo dia, não só no fim do mês.'
   ];
-  var expressoes = ["assets/tony-acenando.svg","assets/tony-vigiando.svg","assets/tony-pensando.svg","assets/tony-vigiando.svg","assets/tony-pensando.svg","assets/tony-comemorando.svg"];
+  var expressoes = ["assets/tony-acenando.svg","assets/tony-vigiando.svg","assets/tony-pensando.svg","assets/tony-comemorando.svg"];
   var tonyImg = document.getElementById("tonyImg");
   var tonyBtn = document.getElementById("tonyBtn");
   var dots = document.querySelectorAll("#tonyDots i");
-  var ti = 0, tonyTimer = null;
+  var ti = (window.tonySemanaIndex ? window.tonySemanaIndex() : 0) % falas.length, tonyTimer = null; /* dica da semana: muda sozinha toda semana */
   function renderDica(){
-    if(fala) fala.innerHTML = falas[ti];
-    if(tonyImg) tonyImg.src = expressoes[ti];
-    for(var d = 0; d < dots.length; d++) dots[d].className = (d === ti) ? "on" : "";
+    if(fala) fala.innerHTML = falas[ti] + '<br><small style="opacity:.75;font-weight:600">Dica ' + (ti + 1) + ' de ' + falas.length + ' · muda toda semana · toque para outra</small>';
+    if(tonyImg) tonyImg.src = expressoes[ti % expressoes.length];
+    for(var d = 0; d < dots.length; d++) dots[d].className = (d === (ti % dots.length)) ? "on" : "";
   }
   function mostrarPainel(){
     if(!balao) return;
@@ -3172,6 +3176,7 @@ var dicas = [
   /* No celular, o painel começa fechado para não cobrir os botões
      do topo — o Tony fica visível e o toque nele abre e troca. */
   if(balao && window.matchMedia && window.matchMedia("(max-width: 760px)").matches){ balao.hidden = true; if(guia) guia.classList.add("fechado"); }
+  renderDica();
   reiniciarAuto();
 })();
 </script>

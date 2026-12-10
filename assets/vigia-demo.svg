@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Demonstração animada do Vigia: nota emitida no TOTVS RM, rejeitada pela prefeitura e aviso traduzido no WhatsApp">
+<title>Vigia NFS-e em ação: RM, rejeição e alerta no WhatsApp</title>
+<style>
+ text{font-family:Arial,Helvetica,sans-serif}
+ .cena{opacity:0;animation:ciclo 12s infinite}
+ .c2{animation-delay:4s}.c3{animation-delay:8s}
+ @keyframes ciclo{0%{opacity:0;transform:translateY(14px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-10px)}}
+ .barra{animation:prog 12s linear infinite;transform-origin:60px 492px}
+ @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ .pulso{animation:pulso 1.6s ease-in-out infinite;transform-origin:center}
+ @keyframes pulso{0%,100%{opacity:.45}50%{opacity:1}}
+ .estrela{animation:pulso 2.6s ease-in-out infinite}
+ @media (prefers-reduced-motion:reduce){.cena{animation:none;opacity:1}.c2,.c3{display:none}.barra{animation:none}}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a33"/><stop offset="1" stop-color="#050a13"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4A1C"/><stop offset="1" stop-color="#f5b942"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<g fill="#fff"><circle class="estrela" cx="90" cy="70" r="2"/><circle class="estrela" cx="820" cy="60" r="2.4"/><circle class="estrela" cx="700" cy="120" r="1.6"/><circle class="estrela" cx="180" cy="140" r="1.6"/><circle class="estrela" cx="900" cy="200" r="1.8"/><circle class="estrela" cx="60" cy="300" r="1.6"/></g>
+<text x="60" y="66" font-size="30" font-weight="bold" fill="#fff">Vigia NFS-e em ação</text>
+<text x="60" y="96" font-size="17" fill="#9db4d0">Exemplo ilustrativo · TONALLI</text>
+<g font-size="15" font-weight="bold"><circle cx="76" cy="140" r="15" fill="#FF4A1C"/><text x="76" y="146" fill="#fff" text-anchor="middle">1</text><text x="102" y="146" fill="#dbeafe">TOTVS RM</text>
+<circle cx="330" cy="140" r="15" fill="#FF4A1C"/><text x="330" y="146" fill="#fff" text-anchor="middle">2</text><text x="356" y="146" fill="#dbeafe">Prefeitura</text>
+<circle cx="600" cy="140" r="15" fill="#25D366"/><text x="600" y="146" fill="#fff" text-anchor="middle">3</text><text x="626" y="146" fill="#dbeafe">WhatsApp</text></g>
+<g class="cena c1"><rect x="60" y="180" width="840" height="260" rx="22" fill="#0e2242" stroke="#2b4a7a"/>
+<text x="100" y="235" font-size="24" font-weight="bold" fill="#fff">Você emite a nota no RM, como sempre</text>
+<text x="100" y="285" font-size="20" fill="#dbeafe">NFS-e 4821 · Construtora Horizonte Ltda.</text>
+<text x="100" y="322" font-size="20" fill="#dbeafe">Valor R$ 12.400,00 · Serviço 7.02 · Belo Horizonte/MG</text>
+<rect x="100" y="355" width="430" height="46" rx="23" fill="#f5b942"/><text x="315" y="385" font-size="18" font-weight="bold" fill="#241a02" text-anchor="middle">Emitida · enviada à prefeitura</text>
+<text x="580" y="385" font-size="18" fill="#9db4d0">O Vigia acompanha cada passo 👀</text></g>
+<g class="cena c2"><rect x="60" y="180" width="840" height="260" rx="22" fill="#2a1208" stroke="#FF4A1C"/>
+<text x="100" y="235" font-size="24" font-weight="bold" fill="#fff">A prefeitura rejeita — com código difícil</text>
+<text x="100" y="285" font-size="20" fill="#ffd9cc">Erro E0312 — código de tributação nacional não</text>
+<text x="100" y="322" font-size="20" fill="#ffd9cc">administrado pelo município de incidência do ISSQN…</text>
+<rect x="100" y="355" width="360" height="46" rx="23" fill="#FF4A1C"/><text x="280" y="385" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">NFS-e 4821 · Rejeitada</text>
+<text x="500" y="385" font-size="18" fill="#ffb59d">Sem o Vigia, ninguém fica sabendo.</text></g>
+<g class="cena c3"><rect x="60" y="180" width="840" height="260" rx="22" fill="#0b2e1a" stroke="#25D366"/>
+<text x="100" y="232" font-size="24" font-weight="bold" fill="#fff">O Vigia avisa no WhatsApp, traduzido</text>
+<rect x="100" y="255" width="760" height="118" rx="16" fill="#dcf8c6"/>
+<text x="128" y="292" font-size="19" fill="#123524">⚠️ NFS-e 4821 rejeitada. Motivo: o código de serviço</text>
+<text x="128" y="322" font-size="19" fill="#123524">não é aceito nesta cidade. Correção: trocar o código</text>
+<text x="128" y="352" font-size="19" fill="#123524">do item no RM e reemitir. ✓✓ 09:41</text>
+<text x="100" y="415" font-size="18" fill="#a7e8bd">Causa, responsável e correção — em minutos, sem garimpar portal.</text></g>
+<rect x="60" y="486" width="840" height="10" rx="5" fill="#1c3357"/><rect class="barra" x="60" y="486" width="840" height="10" rx="5" fill="url(#coral)"/>
+</svg>
