@@ -208,7 +208,7 @@ a{color:#7DD3FC}.tag{color:#F0A183;border-color:rgba(240,161,131,.35);background
 <div class="fld"><span>Usuário</span><select id="us" name="username" autocomplete="username"><option>Allain Antonio Duarte Nunes</option><option>Thiago Rodrigues</option></select></div>
 <div class="fld"><span>Senha</span><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
 <button class="btn" type="submit">Entrar</button></form>
-<button class="lnk" type="button" onclick="resetUser()">Redefinir senha deste usuário</button>
+<a class="lnk" href="https://wa.me/5531992952906?text=Ol%C3%A1%20Allain%2C%20preciso%20de%20uma%20nova%20senha%20do%20painel%20da%20migra%C3%A7%C3%A3o." target="_blank" rel="noopener">Esqueceu a senha? Fale com Allain</a>
 <div class="err" id="err"></div></div></div>
 
 <div class="wrap" id="app" style="display:none">
@@ -332,9 +332,10 @@ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-2
 async function save(){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,enc.encode(JSON.stringify(state)));
 const s=JSON.parse(localStorage.getItem(SK())||"{}");s.iv=b64(iv);s.ct=b64(ct);localStorage.setItem(SK(),JSON.stringify(s));}
 function err(t){$("err").textContent=t}
-function setMsg(){$("msg").textContent=localStorage.getItem(SK())?"Escolha o seu nome e digite a sua senha.":"Primeiro acesso deste usuário: crie uma senha (mínimo 6 caracteres).";}
+function setMsg(){const t=$("us").value.startsWith("Thiago");$("msg").textContent=localStorage.getItem(SK())?"Escolha o seu nome e digite a sua senha.":(t?"Acesso liberado por Allain: digite a senha que ele te enviou.":"Primeiro acesso: crie uma senha (mínimo 6 caracteres).");}
 async function unlock(){const pw=$("pw").value;if(pw.length<6){err("Use ao menos 6 caracteres.");return}
 let s=JSON.parse(localStorage.getItem(SK())||"null");
+if(!s&&$("us").value.startsWith("Thiago")){err("Acesso ainda não liberado neste aparelho. Peça a senha nova ao Allain.");return}
 if(!s){const salt=crypto.getRandomValues(new Uint8Array(16));localStorage.setItem(SK(),JSON.stringify({salt:b64(salt)}));KEY=await deriveKey(pw,salt);state={};await save();}
 else{KEY=await deriveKey(pw,ub64(s.salt));if(s.ct){try{state=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(s.iv)},KEY,ub64(s.ct))))}catch(e){err("Senha incorreta.");KEY=null;return}}}
 $("pw").value="";$("lock").style.display="none";$("app").style.display="block";
@@ -530,12 +531,12 @@ adm.innerHTML='<h2>Monitoramento de acessos</h2>'
  +'<svg id="monChart" viewBox="0 0 700 190" role="img" aria-label="Gráfico de acessos dos últimos 14 dias"></svg>'
  +'<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'
  +'<button class="monbtn" id="monCsv" type="button">Baixar auditoria (CSV)</button>'
- +'<button class="monbtn" id="monResetThiago" type="button">Resetar senha do Thiago</button>'
+ +'<button class="monbtn" id="monResetThiago" type="button">Gerar senha nova do Thiago</button>'
  +'<button class="monbtn" id="monClear" type="button">Limpar registro deste aparelho</button></div>'
  +'<div style="overflow:auto"><table id="monTable"><thead><tr><th>Quando</th><th>Evento</th><th>Usuário</th><th>Origem</th><th>Aparelho</th></tr></thead><tbody id="monRows"></tbody></table></div>'
  +'<div class="monwarn"><b>Limite honesto:</b> '+(MONITOR_ENDPOINT
    ?'registro central ligado — acessos de todos os aparelhos caem na sua planilha.'
-   :'hoje o registro fica <b>neste navegador</b>. Para ver os acessos do aparelho do Thiago em tempo real, falta 1 autorização sua: implantar o Apps Script (modelo pronto em <b>integracoes/painel-monitor-apps-script.gs</b>) e colar a URL aqui. O reset de senha abaixo também vale só neste navegador até esse backend ser ligado.')
+   :'hoje o registro fica <b>neste navegador</b>. Para ver os acessos do aparelho do Thiago em tempo real, falta 1 autorização sua: implantar o Apps Script (modelo pronto em <b>integracoes/painel-monitor-apps-script.gs</b>) e colar a URL aqui. A senha nova gerada abaixo vale neste navegador até esse backend ser ligado; com ele, vale no aparelho do Thiago e a antiga para de valer lá também.')
  +'</div>';
 var kpis=document.getElementById("kpis");
 if(kpis&&kpis.parentNode)kpis.parentNode.insertBefore(adm,kpis.nextSibling);else app.appendChild(adm);
@@ -587,11 +588,102 @@ document.getElementById("monCsv").onclick=function(){
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="auditoria-painel-migracao.csv";a.click();
   log("exportar_csv");
 };
-document.getElementById("monResetThiago").onclick=function(){
-  if(!confirm("Resetar a senha do Thiago NESTE navegador?\n\nEle cria uma nova no próximo acesso neste aparelho. Para resetar no aparelho dele, é preciso o backend central (Apps Script)."))return;
-  localStorage.removeItem("painelMig_Thiago Rodrigues");
-  log("reset_senha_thiago");alert("Senha do Thiago resetada neste navegador. No próximo acesso aqui, ele cria uma nova.");
+
+/* ===== Senha profissional do Thiago: admin gera, mostra 1 vez, antiga invalida ===== */
+var pwModal=document.createElement("div");pwModal.id="pwModal";
+pwModal.innerHTML='<div class="pwcard" role="dialog" aria-label="Senha nova do Thiago">'
+ +'<div class="pweyebrow">ALLAIN CONSULTORIA · ACESSO RESTRITO</div>'
+ +'<h3>Senha nova do Thiago</h3>'
+ +'<p class="pwsub">Copie ou fotografe agora. Ela aparece <b>uma única vez</b> e a senha antiga deixa de valer neste painel.</p>'
+ +'<div class="pwrow"><span>Usuário</span><b>Thiago Rodrigues</b></div>'
+ +'<div class="pwrow"><span>Painel</span><b>tonalli.com.br/migracao-rm-cloud</b></div>'
+ +'<div class="pwbig" id="pwBig" aria-label="Senha nova"></div>'
+ +'<div class="pwdate" id="pwDate"></div>'
+ +'<div class="pwacts"><button class="monbtn pwprimary" id="pwCopy" type="button">Copiar senha</button>'
+ +'<button class="monbtn" id="pwCopyMsg" type="button">Copiar mensagem p/ WhatsApp</button>'
+ +'<button class="monbtn" id="pwPng" type="button">Baixar imagem (foto)</button>'
+ +'<button class="monbtn" id="pwClose" type="button">Já copiei, fechar</button></div>'
+ +'<p class="pwnote" id="pwNote"></p></div>';
+document.body.appendChild(pwModal);
+var pwStyle=document.createElement("style");pwStyle.textContent=
+ '#pwModal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,7,20,.82);backdrop-filter:blur(8px)}'
+ +'.pwcard{width:min(560px,100%);border-radius:26px;padding:30px;border:1px solid rgba(125,211,252,.45);background:linear-gradient(160deg,#0A1B3D,#050D24);color:#eef3ff;box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:center}'
+ +'.pweyebrow{font-size:11px;letter-spacing:.16em;color:#7DD3FC;font-weight:800}'
+ +'.pwcard h3{font-size:28px;margin:10px 0 6px}.pwsub{color:#C7D2E8;line-height:1.6;margin:0 0 18px}'
+ +'.pwrow{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-top:1px solid rgba(125,211,252,.18);font-size:14px;color:#C7D2E8}.pwrow b{color:#fff;text-align:right}'
+ +'.pwbig{margin:20px 0 8px;padding:22px 10px;border-radius:18px;background:#fff;color:#050D24;font:800 clamp(26px,6vw,40px)/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;word-break:break-all;user-select:all}'
+ +'.pwdate{color:#9aa8c7;font-size:13px;margin-bottom:18px}'
+ +'.pwacts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.pwprimary{background:linear-gradient(92deg,#C65F3D,#D97857)!important;border:0!important;color:#fff!important}'
+ +'.pwnote{color:#f3e2c7;font-size:13px;line-height:1.6;margin:16px 0 0}';
+document.head.appendChild(pwStyle);
+function genPw(){
+  var abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",out="",bytes=new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  for(var i=0;i<12;i++){if(i&&i%4===0)out+="-";out+=abc[bytes[i]%abc.length]}
+  return out;
+}
+async function sha256hex(t){var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
+var currentPw="";
+function closePw(){currentPw="";document.getElementById("pwBig").textContent="";pwModal.style.display="none"}
+document.getElementById("pwClose").onclick=closePw;
+document.getElementById("pwCopy").onclick=function(){if(currentPw&&navigator.clipboard)navigator.clipboard.writeText(currentPw);this.textContent="Copiada ✓"};
+document.getElementById("pwCopyMsg").onclick=function(){
+  if(!currentPw)return;
+  var payload=btoa(JSON.stringify({p:currentPw,exp:Date.now()+48*3600*1000})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  var link="https://tonalli.com.br/migracao-rm-cloud/#acesso="+payload;
+  var msg="Opa Thiago, tudo bem?\n\nGerei uma senha nova do painel da migração. A antiga não vale mais.\n\n1) Toque neste link para ativar a senha nova no seu aparelho (vale por 48h):\n"+link+"\n\n2) Depois entre com:\nUsuário: Thiago Rodrigues\nSenha nova: "+currentPw+"\n\nNão compartilhe esse acesso, por favor. Qualquer dúvida, me chama aqui.";
+  if(navigator.clipboard)navigator.clipboard.writeText(msg);this.textContent="Mensagem copiada ✓";
 };
+document.getElementById("pwPng").onclick=function(){
+  if(!currentPw)return;
+  var c=document.createElement("canvas");c.width=1080;c.height=1080;var x=c.getContext("2d");
+  x.fillStyle="#050D24";x.fillRect(0,0,1080,1080);
+  x.fillStyle="#FF4A1C";x.fillRect(0,0,1080,14);
+  x.textAlign="center";x.fillStyle="#7DD3FC";x.font="800 30px system-ui";x.fillText("ALLAIN CONSULTORIA · ACESSO RESTRITO",540,150);
+  x.fillStyle="#fff";x.font="800 64px system-ui";x.fillText("Senha nova do Thiago",540,250);
+  x.fillStyle="#C7D2E8";x.font="400 36px system-ui";
+  x.fillText("Usuário: Thiago Rodrigues",540,350);
+  x.fillText("tonalli.com.br/migracao-rm-cloud",540,410);
+  x.fillStyle="#fff";x.beginPath();x.roundRect(90,500,900,190,36);x.fill();
+  x.fillStyle="#050D24";x.font="800 76px ui-monospace,monospace";x.fillText(currentPw,540,620);
+  x.fillStyle="#9aa8c7";x.font="400 32px system-ui";x.fillText(new Date().toLocaleString("pt-BR"),540,800);
+  x.fillText("Não compartilhe este acesso.",540,880);
+  var a=document.createElement("a");a.download="senha-thiago-painel.png";a.href=c.toDataURL("image/png");a.click();
+};
+document.getElementById("monResetThiago").onclick=async function(){
+  if(!confirm("Gerar uma senha NOVA para o Thiago?\n\n• A senha antiga deixa de valer.\n• A nova aparece uma única vez, p/ copiar ou fotografar.\n• Você envia p/ ele no WhatsApp."))return;
+  var pw=genPw();currentPw=pw;
+  /* Salva neste navegador: registro do Thiago recriado já com a senha nova
+     (estado zerado neste aparelho; a antiga não abre mais). */
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  var key=await deriveKey(pw,salt);
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify({})));
+  localStorage.setItem("painelMig_Thiago Rodrigues",JSON.stringify({
+    salt:b64(salt),iv:b64(iv),ct:b64(ct),adminGeradaEm:new Date().toISOString(),versaoSenha:Date.now()
+  }));
+  /* Backend central (quando ligado): envia só o hash, nunca a senha. */
+  var central=false;
+  if(MONITOR_ENDPOINT){
+    try{
+      var hash=await sha256hex("thiago:"+pw);
+      await fetch(MONITOR_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,
+        body:JSON.stringify({tipo:"definir_senha_thiago",usuario:"Thiago Rodrigues",hash:hash,quando:new Date().toISOString()})});
+      central=true;
+    }catch(e){}
+  }
+  log("gerar_senha_thiago",{central:central});
+  document.getElementById("pwBig").textContent=pw;
+  document.getElementById("pwDate").textContent="Gerada em "+new Date().toLocaleString("pt-BR")+" · antiga invalidada";
+  document.getElementById("pwNote").textContent=central
+    ?"Senha salva no registro central. Use a mensagem do WhatsApp: o link ativa a senha nova no aparelho do Thiago e a antiga para de valer lá."
+    :"Use “Copiar mensagem p/ WhatsApp”: ela leva o link de ativação (48h). Quando o Thiago tocar no link, a senha nova fica salva no aparelho dele e a antiga para de valer lá.";
+  document.getElementById("pwCopy").textContent="Copiar senha";
+  document.getElementById("pwCopyMsg").textContent="Copiar mensagem p/ WhatsApp";
+  pwModal.style.display="flex";
+};
+
 document.getElementById("monClear").onclick=function(){
   if(!confirm("Limpar o registro de acessos deste aparelho?"))return;
   localStorage.removeItem(K);renderMon();
@@ -606,6 +698,23 @@ new MutationObserver(function(){
   wasOpen=open;renderMon();
 }).observe(app,{attributes:true,attributeFilter:["style"]});
 document.getElementById("us").addEventListener("change",renderMon);
+/* Ativação da senha nova no aparelho do Thiago via link (48h) */
+(async function(){
+  var m=location.hash.match(/#acesso=([A-Za-z0-9_-]+)/);if(!m)return;
+  try{
+    var data=JSON.parse(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")));
+    history.replaceState(null,"",location.pathname+location.search);
+    if(!data.p||Date.now()>data.exp){err("Link de ativação expirado. Peça uma senha nova ao Allain.");return}
+    var salt=crypto.getRandomValues(new Uint8Array(16));
+    var key=await deriveKey(data.p,salt);
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify({})));
+    localStorage.setItem("painelMig_Thiago Rodrigues",JSON.stringify({salt:b64(salt),iv:b64(iv),ct:b64(ct),adminGeradaEm:new Date().toISOString()}));
+    document.getElementById("us").value="Thiago Rodrigues";setMsg();
+    err("Senha nova ativada neste aparelho ✓ Agora digite a senha que o Allain te enviou.");
+    log("ativar_senha_thiago");
+  }catch(e){err("Link de ativação inválido. Peça uma senha nova ao Allain.")}
+})();
 log("abertura_pagina");
 renderMon();
 })();

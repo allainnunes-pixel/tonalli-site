@@ -16,13 +16,30 @@ function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName('Acessos painel') || ss.insertSheet('Acessos painel');
   if (sh.getLastRow() === 0) {
-    sh.appendRow(['quando', 'evento', 'usuario', 'origem', 'aparelho', 'pagina', 'recebido_em']);
+    guardarHashSenhaThiago_(d);
+  sh.appendRow(['quando', 'evento', 'usuario', 'origem', 'aparelho', 'pagina', 'recebido_em']);
   }
   var d = {};
   try { d = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
+  guardarHashSenhaThiago_(d);
   sh.appendRow([
     d.quando || '', d.tipo || '', d.usuario || '', d.origem || '',
     d.aparelho || '', d.pagina || '', new Date()
   ]);
   return ContentService.createTextOutput('ok');
+}
+
+/**
+ * Senha do Thiago (registro central):
+ * o painel envia só o HASH da senha nova (tipo=definir_senha_thiago),
+ * nunca a senha. Guardamos o hash em Script Properties para auditoria;
+ * a ativação no aparelho dele é pelo link de 48h da mensagem.
+ */
+function guardarHashSenhaThiago_(d) {
+  if (d && d.tipo === 'definir_senha_thiago' && d.hash) {
+    PropertiesService.getScriptProperties().setProperties({
+      thiago_senha_hash: String(d.hash),
+      thiago_senha_em: d.quando || new Date().toISOString()
+    });
+  }
 }
