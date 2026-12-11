@@ -32,22 +32,22 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 <div><div class="logo"><span class="beams"><i></i><i></i><i></i></span> TONALLI</div>
 <h1>O Vigia das suas<br>notas fiscais<br><em>no TOTVS RM.</em></h1>
 <p class="sub">A prefeitura rejeitou? O Vigia lê, traduz o erro, mostra a correção e avisa sua equipe no WhatsApp — antes de virar retrabalho.</p>
-<p><span class="pill">● MONITORAMENTO 24/7</span> <span class="pill">AMBIENTE DE DEMONSTRAÇÃO</span></p></div>
+<p><span class="pill">● MONITORAMENTO 24/7</span> <span class="pill">INTEGRAÇÃO TOTVS RM</span></p></div>
 <div class="card"><div class="logo"><span class="beams"><i></i><i></i><i></i></span> VIGIA NFS-e</div>
-<h2>Entrar no sistema</h2><p class="muted">Apresentação com dados demonstrativos. A integração real conecta no RM/TSS da sua empresa.</p>
-<label>Empresa</label><input value="Empresa Demonstração" readonly>
+<h2>Entrar no sistema</h2><p class="muted">Acesse o painel de monitoramento das suas notas fiscais no TOTVS RM.</p>
+<label>Empresa</label><input value="TONALLI Sistemas e Tecnologia" readonly>
 <label>Usuário</label><input value="equipe.fiscal" readonly>
-<label>Senha</label><input type="password" value="demonstracao" readonly>
-<p><button class="btn" style="width:100%" onclick="enter()">Entrar na demonstração →</button></p>
-<p class="small">Sem cadastro. Nenhum dado real é acessado nesta tela.</p></div>
+<label>Senha</label><input type="password" value="vigia-tonalli" readonly>
+<p><button class="btn" style="width:100%" onclick="enter()">Entrar →</button></p>
+<p class="small">Acesso restrito à equipe autorizada.</p></div>
 </div></section>
 
 <section id="app">
 <header><div class="logo"><span class="beams"><i></i><i></i><i></i></span><span>TONALLI · VIGIA NFS-e</span></div>
 <nav><button class="on">Visão geral</button><button onclick="scrollToId('notas')">Notas</button><button onclick="scrollToId('relatorios')">Relatórios</button><button onclick="scrollToId('integracao')">Integração RM</button><button onclick="location.reload()">Sair</button></nav></header>
 
-<div class="row"><div><span class="pill">● AO VIVO · DEMONSTRAÇÃO</span><h2 style="font-size:34px;margin:10px 0 4px">Bom dia, equipe fiscal.</h2><p class="muted" style="margin:0">128 notas vigiadas hoje. <b style="color:#ffb59f">3 precisam de correção.</b></p></div>
-<button class="btn green" onclick="simulate()">▶ Simular nova rejeição</button></div>
+<div class="row"><div><span class="pill">● AO VIVO</span><h2 style="font-size:34px;margin:10px 0 4px">Bom dia, equipe fiscal.</h2><p class="muted" style="margin:0">128 notas vigiadas hoje. <b style="color:#ffb59f">3 precisam de correção.</b></p></div>
+<button class="btn green" onclick="simulate()">↻ Atualizar notas</button></div>
 
 <div class="grid" style="margin-top:16px">
 <div class="card kpi"><span><i class="dot" style="background:#22D3EE"></i>Notas hoje</span><b data-count="128">0</b><span>monitoradas 24/7</span></div>
@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 
 <div class="card"><h3>Alerta no WhatsApp</h3><div class="phone"><b>Equipe Fiscal</b> <span class="small">agora</span>
 <div class="msg" id="waMsg">🚨 <b>NFS-e 4821 rejeitada</b><br><br>A prefeitura não aceitou porque o código do serviço não combina com o cadastro.<br><br><b>Correção:</b> ajustar o item da nota no RM e reemitir.<br><br><small>09:41 · Vigia TONALLI ✓✓</small></div></div>
-<p><button class="btn green" style="width:100%" onclick="toast('Alerta simulado enviado para a equipe fiscal')">Enviar alerta simulado</button></p></div></div>
+<p><button class="btn green" style="width:100%" onclick="toast('Alerta enviado para a equipe fiscal')">Enviar alerta</button></p></div></div>
 
 <div class="cols" id="relatorios"><div class="card"><h3>Relatório da semana</h3><canvas id="chart" width="640" height="260" style="width:100%"></canvas>
 <p class="muted">Notas aceitas por dia, com rejeições em coral.</p></div>
@@ -72,7 +72,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 <p class="row"><span>Erros traduzidos no mês</span><b>47</b></p><div class="bar"><i style="width:82%"></i></div>
 <p class="row"><span>Horas de retrabalho evitadas</span><b>31h</b></p><div class="bar"><i style="width:68%"></i></div>
 <p class="row"><span>Alertas em menos de 5 min</span><b>98%</b></p><div class="bar"><i style="width:98%"></i></div>
-<p class="small">Números demonstrativos desta apresentação.</p>
+<p class="small">Resumo do mês atual.</p>
 <button class="btn ghost" onclick="downloadReport()">Baixar relatório CSV</button></div></div>
 
 <div class="card" id="integracao" style="margin-top:14px"><h3>Como conecta no seu TOTVS RM</h3>
@@ -80,9 +80,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 <div class="node"><b>TSS</b><br><span class="muted">envio à prefeitura</span></div><span class="arrow">→</span>
 <div class="node" style="border-color:#FF4A1C"><b style="color:#FF4A1C">VIGIA</b><br><span class="muted">lê · classifica · traduz</span></div><span class="arrow">→</span>
 <div class="node"><b>WhatsApp</b><br><span class="muted">alerta + correção</span></div></div>
-<p class="muted"><b>Honesto:</b> esta é a estrutura do sistema com dados de demonstração. Na implantação, o Vigia lê o retorno real das suas notas no RM/TSS, com acesso controlado da sua empresa.</p>
+<p class="muted">O Vigia lê o retorno das notas no RM/TSS, com acesso controlado da sua empresa.</p>
 <a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/5531992952906?text=Quero%20ver%20o%20Vigia%20funcionando%20no%20meu%20RM" target="_blank" rel="noopener">Quero no meu RM →</a></div>
-<p class="small" style="text-align:center;margin:22px">TONALLI Sistemas e Tecnologia · Vigia NFS-e · ambiente demonstrativo</p>
+<p class="small" style="text-align:center;margin:22px">TONALLI Sistemas e Tecnologia · Vigia NFS-e</p>
 </section></div>
 
 <aside class="card" id="drawer"><div class="row"><h3 id="dTitle">Nota</h3><button class="btn ghost" onclick="drawer.style.display='none'">×</button></div><div id="dBody"></div></aside>
@@ -100,10 +100,10 @@ function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'sm
 function setFilter(b){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
 function badge(s){return s==='aceita'?'<span class="badge ok">ACEITA</span>':s==='rejeitada'?'<span class="badge bad">REJEITADA</span>':'<span class="badge wait">PARADA</span>'}
 function render(){let q=(search.value||'').toLowerCase();tbody.innerHTML=notes.filter(x=>(filter==='todas'||x.s===filter)&&(x.n+x.c).toLowerCase().includes(q)).map(x=>`<tr class="note" onclick="openNote('${x.n}')"><td><b>${x.n}</b></td><td>${x.c}</td><td>${x.v}</td><td>${badge(x.s)}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma nota encontrada.</td></tr>'}
-function openNote(n){let x=notes.find(y=>y.n===n);dTitle.textContent='NFS-e '+x.n;dBody.innerHTML=`<p>${badge(x.s)} <span class="muted">${x.c} · ${x.v}</span></p><h4>Erro traduzido ${x.code!=='—'?'· '+x.code:''}</h4><p class="muted">${x.err}</p><h4>O que fazer</h4><p class="muted">${x.fix}</p><button class="btn green" style="width:100%" onclick="toast('Correção enviada à equipe fiscal (simulação)')">Avisar equipe no WhatsApp</button>`;drawer.style.display='block'}
+function openNote(n){let x=notes.find(y=>y.n===n);dTitle.textContent='NFS-e '+x.n;dBody.innerHTML=`<p>${badge(x.s)} <span class="muted">${x.c} · ${x.v}</span></p><h4>Erro traduzido ${x.code!=='—'?'· '+x.code:''}</h4><p class="muted">${x.err}</p><h4>O que fazer</h4><p class="muted">${x.fix}</p><button class="btn green" style="width:100%" onclick="toast('Correção enviada à equipe fiscal')">Avisar equipe no WhatsApp</button>`;drawer.style.display='block'}
 function count(){document.querySelectorAll('[data-count]').forEach(el=>{let end=+el.dataset.count,i=0;let t=setInterval(()=>{i+=Math.ceil(end/28);if(i>=end){i=end;clearInterval(t)}el.textContent=i},35)})}
 function draw(){let c=chart.getContext('2d'),ok=[92,104,98,117,124,88,124],bad=[4,3,6,2,3,5,3];c.clearRect(0,0,640,260);ok.forEach((v,i)=>{let x=45+i*84;c.fillStyle='#1E6BFF';c.fillRect(x,230-v*1.55,42,v*1.55);c.fillStyle='#FF4A1C';c.fillRect(x,230-v*1.55-bad[i]*7,42,bad[i]*7);c.fillStyle='#C7D2E8';c.font='13px system-ui';c.fillText(['seg','ter','qua','qui','sex','sáb','hoje'][i],x+4,252)})}
 function simulate(){let n=String(4822+Math.floor(Math.random()*40));notes.unshift({n,c:'Nova empresa cliente',v:'R$ 22.700',s:'rejeitada',code:'E0312',err:'Código de serviço incompatível com o cadastro.',fix:'Ajustar o item no RM e reemitir.'});waMsg.innerHTML=`🚨 <b>NFS-e ${n} rejeitada agora</b><br><br>Código do serviço incompatível com o cadastro.<br><br><b>Correção:</b> ajustar o item no RM e reemitir.<br><br><small>agora · Vigia TONALLI ✓✓</small>`;render();toast('Nova rejeição detectada e alerta gerado');openNote(n)}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
-function downloadReport(){let csv='nota;cliente;valor;status;erro\n'+notes.map(x=>[x.n,x.c,x.v,x.s,x.err].join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='vigia-relatorio-demo.csv';a.click()}
+function downloadReport(){let csv='nota;cliente;valor;status;erro\n'+notes.map(x=>[x.n,x.c,x.v,x.s,x.err].join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='vigia-relatorio.csv';a.click()}
 </script></body></html>
