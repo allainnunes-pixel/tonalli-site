@@ -1,6 +1,5 @@
 /* TONALLI — configuração de leads + analytics.
-   Para ativar, preencher os dois valores abaixo (ver
-   integracoes/LEIA-ME-ativacao.md no repositório):
+   Para ativar, preencher os dois valores abaixo:
    1) GA4_ID: o "G-XXXX" da propriedade GA4 de tonalli.com.br.
    2) LEADS_ENDPOINT: a URL /exec do Apps Script da planilha de leads.
    Enquanto estiverem vazios, nada é carregado nem enviado. */
@@ -43,6 +42,7 @@ window.TONALLI_CONFIG = {
      do Apps Script é opaca para o navegador. Sem endpoint válido
      ou sem aceite LGPD, não envia nada. */
   var jaEnviados = {};
+  var T0 = Date.now();
   window.tonalliEnviarLead = function (lead) {
     var url = cfg.LEADS_ENDPOINT || "";
     if (!/^https:\/\/script\.google\.com\//.test(url)) return false;
@@ -51,6 +51,7 @@ window.TONALLI_CONFIG = {
     var assinatura = [lead.email, lead.whatsapp, lead.q1_descoberta, lead.q6_maior_valor].join("|");
     if (jaEnviados[assinatura]) return false;
     jaEnviados[assinatura] = chave;
+    lead.t_ms = Date.now() - T0; /* tempo na página: o script descarta envio rápido demais (robô) */
     try {
       fetch(url, {
         method: "POST",
