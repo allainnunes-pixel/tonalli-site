@@ -1,0 +1,109 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigia NFS-e · TONALLI</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#050D24;color:#fff;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -10%,rgba(255,74,28,.28),transparent 60%),radial-gradient(800px 500px at -10% 90%,rgba(30,107,255,.35),transparent 60%),radial-gradient(600px 400px at 50% 110%,rgba(34,211,238,.18),transparent);pointer-events:none}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 14%,#fff,transparent),radial-gradient(1px 1px at 88% 66%,#C7D2E8,transparent),radial-gradient(1px 1px at 34% 78%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 38%,#fff,transparent);opacity:.7}
+a{color:#22D3EE}.wrap{position:relative;max-width:1240px;margin:auto;padding:22px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em}.beams{display:flex;gap:4px;align-items:flex-end}.beams i{display:block;width:7px;background:#FF4A1C;border-radius:3px;transform:skewX(-14deg)}.beams i:nth-child(1){height:18px}.beams i:nth-child(2){height:30px}.beams i:nth-child(3){height:42px}
+.card{background:rgba(10,27,61,.72);border:1px solid rgba(199,210,232,.18);border-radius:20px;padding:20px;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:800;cursor:pointer;background:#FF4A1C;color:#fff;font-size:15px}.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;border:1px solid rgba(199,210,232,.35);color:#fff}.btn.green{background:#25D366;color:#062b16}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(199,210,232,.3);background:rgba(5,13,36,.7);color:#fff;font-size:15px}
+label{font-size:13px;color:#C7D2E8;display:block;margin:14px 0 6px}
+#login{min-height:92vh;display:grid;place-items:center}.loginGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;width:100%}
+h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:18px 0}h1 em{color:#FF4A1C;font-style:normal}.sub{color:#C7D2E8;font-size:18px;line-height:1.55;max-width:620px}
+.pill{display:inline-block;padding:6px 11px;border-radius:99px;background:rgba(255,74,28,.16);color:#ffb59f;border:1px solid rgba(255,74,28,.4);font-size:12px;font-weight:800;letter-spacing:.08em}
+#app{display:none}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:rgba(10,27,61,.8);color:#C7D2E8;border:1px solid rgba(199,210,232,.2);padding:10px 14px;border-radius:99px;cursor:pointer;font-weight:700}nav button.on{background:#FF4A1C;color:#fff;border-color:#FF4A1C}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpi b{font-size:40px;display:block}.kpi span{color:#C7D2E8}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.cols{display:grid;grid-template-columns:1.55fr .85fr;gap:14px;margin-top:14px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-align:left;font-size:12px;letter-spacing:.06em;padding:10px 8px}td{padding:13px 8px;border-top:1px solid rgba(199,210,232,.12)}tr.note{cursor:pointer}tr.note:hover{background:rgba(255,74,28,.07)}
+.badge{padding:5px 9px;border-radius:99px;font-size:11px;font-weight:900}.ok{background:rgba(37,211,102,.16);color:#5eead4}.bad{background:rgba(255,74,28,.18);color:#ffb59f}.wait{background:rgba(250,204,21,.16);color:#fde68a}
+.phone{background:#0b141a;border-radius:26px;padding:16px;border:1px solid rgba(255,255,255,.14)}.msg{background:#005c4b;border-radius:14px 14px 4px 14px;padding:13px;line-height:1.45;font-size:14px;margin-top:12px}.msg small{color:#a7f3d0}
+.bar{height:12px;background:rgba(199,210,232,.14);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#FF4A1C,#22D3EE);border-radius:99px;transition:width 1s}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.node{flex:1;min-width:130px;text-align:center;padding:16px 10px;border-radius:16px;background:rgba(5,13,36,.65);border:1px solid rgba(199,210,232,.2)}.arrow{color:#FF4A1C;font-weight:900}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{padding:9px 13px;border-radius:99px;border:1px solid rgba(199,210,232,.25);background:transparent;color:#fff;cursor:pointer;font-weight:700}.filters button.on{background:#fff;color:#050D24}
+#drawer{position:fixed;right:18px;top:18px;bottom:18px;width:min(430px,calc(100vw - 36px));z-index:5;overflow:auto;display:none}
+.muted{color:#C7D2E8;line-height:1.55}.small{font-size:12px;color:#8ea3c7}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#050D24;padding:13px 18px;border-radius:99px;font-weight:800;display:none;z-index:9}
+@media(max-width:900px){.loginGrid,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}table{font-size:12px}}
+</style></head><body><div class="stars"></div><div class="wrap">
+
+<section id="login"><div class="loginGrid">
+<div><div class="logo"><span class="beams"><i></i><i></i><i></i></span> TONALLI</div>
+<h1>O Vigia das suas<br>notas fiscais<br><em>no TOTVS RM.</em></h1>
+<p class="sub">A prefeitura rejeitou? O Vigia lê, traduz o erro, mostra a correção e avisa sua equipe no WhatsApp — antes de virar retrabalho.</p>
+<p><span class="pill">● MONITORAMENTO 24/7</span> <span class="pill">AMBIENTE DE DEMONSTRAÇÃO</span></p></div>
+<div class="card"><div class="logo"><span class="beams"><i></i><i></i><i></i></span> VIGIA NFS-e</div>
+<h2>Entrar no sistema</h2><p class="muted">Apresentação com dados demonstrativos. A integração real conecta no RM/TSS da sua empresa.</p>
+<label>Empresa</label><input value="Empresa Demonstração" readonly>
+<label>Usuário</label><input value="equipe.fiscal" readonly>
+<label>Senha</label><input type="password" value="demonstracao" readonly>
+<p><button class="btn" style="width:100%" onclick="enter()">Entrar na demonstração →</button></p>
+<p class="small">Sem cadastro. Nenhum dado real é acessado nesta tela.</p></div>
+</div></section>
+
+<section id="app">
+<header><div class="logo"><span class="beams"><i></i><i></i><i></i></span><span>TONALLI · VIGIA NFS-e</span></div>
+<nav><button class="on">Visão geral</button><button onclick="scrollToId('notas')">Notas</button><button onclick="scrollToId('relatorios')">Relatórios</button><button onclick="scrollToId('integracao')">Integração RM</button><button onclick="location.reload()">Sair</button></nav></header>
+
+<div class="row"><div><span class="pill">● AO VIVO · DEMONSTRAÇÃO</span><h2 style="font-size:34px;margin:10px 0 4px">Bom dia, equipe fiscal.</h2><p class="muted" style="margin:0">128 notas vigiadas hoje. <b style="color:#ffb59f">3 precisam de correção.</b></p></div>
+<button class="btn green" onclick="simulate()">▶ Simular nova rejeição</button></div>
+
+<div class="grid" style="margin-top:16px">
+<div class="card kpi"><span><i class="dot" style="background:#22D3EE"></i>Notas hoje</span><b data-count="128">0</b><span>monitoradas 24/7</span></div>
+<div class="card kpi"><span><i class="dot" style="background:#25D366"></i>Aceitas</span><b data-count="124">0</b><span>96,9% de aprovação</span></div>
+<div class="card kpi"><span><i class="dot" style="background:#FF4A1C"></i>Rejeitadas</span><b data-count="3">0</b><span>erro já traduzido</span></div>
+<div class="card kpi"><span><i class="dot" style="background:#facc15"></i>Paradas</span><b data-count="1">0</b><span>aguardando prefeitura</span></div>
+</div>
+
+<div class="cols"><div class="card" id="notas">
+<div class="row"><h3>Notas fiscais</h3><input id="search" placeholder="Buscar nota ou cliente..." style="max-width:240px" oninput="render()"></div>
+<div class="filters" style="margin:12px 0"><button class="on" data-f="todas" onclick="setFilter(this)">Todas</button><button data-f="aceita" onclick="setFilter(this)">Aceitas</button><button data-f="rejeitada" onclick="setFilter(this)">Rejeitadas</button><button data-f="parada" onclick="setFilter(this)">Paradas</button></div>
+<table><thead><tr><th>NOTA</th><th>CLIENTE</th><th>VALOR</th><th>STATUS</th></tr></thead><tbody id="tbody"></tbody></table>
+<p class="small">Clique numa nota para ver o erro traduzido e a correção.</p></div>
+
+<div class="card"><h3>Alerta no WhatsApp</h3><div class="phone"><b>Equipe Fiscal</b> <span class="small">agora</span>
+<div class="msg" id="waMsg">🚨 <b>NFS-e 4821 rejeitada</b><br><br>A prefeitura não aceitou porque o código do serviço não combina com o cadastro.<br><br><b>Correção:</b> ajustar o item da nota no RM e reemitir.<br><br><small>09:41 · Vigia TONALLI ✓✓</small></div></div>
+<p><button class="btn green" style="width:100%" onclick="toast('Alerta simulado enviado para a equipe fiscal')">Enviar alerta simulado</button></p></div></div>
+
+<div class="cols" id="relatorios"><div class="card"><h3>Relatório da semana</h3><canvas id="chart" width="640" height="260" style="width:100%"></canvas>
+<p class="muted">Notas aceitas por dia, com rejeições em coral.</p></div>
+<div class="card"><h3>Resultado do Vigia</h3>
+<p class="row"><span>Erros traduzidos no mês</span><b>47</b></p><div class="bar"><i style="width:82%"></i></div>
+<p class="row"><span>Horas de retrabalho evitadas</span><b>31h</b></p><div class="bar"><i style="width:68%"></i></div>
+<p class="row"><span>Alertas em menos de 5 min</span><b>98%</b></p><div class="bar"><i style="width:98%"></i></div>
+<p class="small">Números demonstrativos desta apresentação.</p>
+<button class="btn ghost" onclick="downloadReport()">Baixar relatório CSV</button></div></div>
+
+<div class="card" id="integracao" style="margin-top:14px"><h3>Como conecta no seu TOTVS RM</h3>
+<div class="flow"><div class="node"><b>TOTVS RM</b><br><span class="muted">nota emitida</span></div><span class="arrow">→</span>
+<div class="node"><b>TSS</b><br><span class="muted">envio à prefeitura</span></div><span class="arrow">→</span>
+<div class="node" style="border-color:#FF4A1C"><b style="color:#FF4A1C">VIGIA</b><br><span class="muted">lê · classifica · traduz</span></div><span class="arrow">→</span>
+<div class="node"><b>WhatsApp</b><br><span class="muted">alerta + correção</span></div></div>
+<p class="muted"><b>Honesto:</b> esta é a estrutura do sistema com dados de demonstração. Na implantação, o Vigia lê o retorno real das suas notas no RM/TSS, com acesso controlado da sua empresa.</p>
+<a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/5531992952906?text=Quero%20ver%20o%20Vigia%20funcionando%20no%20meu%20RM" target="_blank" rel="noopener">Quero no meu RM →</a></div>
+<p class="small" style="text-align:center;margin:22px">TONALLI Sistemas e Tecnologia · Vigia NFS-e · ambiente demonstrativo</p>
+</section></div>
+
+<aside class="card" id="drawer"><div class="row"><h3 id="dTitle">Nota</h3><button class="btn ghost" onclick="drawer.style.display='none'">×</button></div><div id="dBody"></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+let filter='todas',notes=[
+{n:'4821',c:'Construtora Horizonte Ltda.',v:'R$ 48.900',s:'rejeitada',code:'E0312',err:'Código de serviço incompatível com o cadastro do prestador.',fix:'Ajustar o item da nota no RM para o código cadastrado na prefeitura e reemitir.'},
+{n:'4817',c:'Vetor Logística S.A.',v:'R$ 12.340',s:'parada',code:'—',err:'Sem retorno da prefeitura há 6 horas. Provável portal fora do ar.',fix:'Não reemitir ainda. O Vigia segue monitorando e avisa quando responder.'},
+{n:'4815',c:'Colégio Prisma',v:'R$ 86.200',s:'aceita',code:'—',err:'Aceita pela prefeitura e registrada na NFS-e Nacional.',fix:'Nenhuma ação necessária.'},
+{n:'4812',c:'Clínica Vitta',v:'R$ 9.780',s:'rejeitada',code:'E0123',err:'CNPJ do tomador não encontrado ou divergente do cadastro.',fix:'Conferir o CNPJ no cadastro do cliente no RM e reemitir.'},
+{n:'4809',c:'Hotel Serra Azul',v:'R$ 31.450',s:'aceita',code:'—',err:'Aceita pela prefeitura.',fix:'Nenhuma ação necessária.'},
+{n:'4804',c:'Transportes Vale',v:'R$ 57.900',s:'rejeitada',code:'E0550',err:'Alíquota de ISS diferente da regra do município.',fix:'Corrigir a alíquota no RM conforme a tabela municipal e reemitir.'}];
+function enter(){login.style.display='none';app.style.display='block';render();count();draw();window.scrollTo(0,0)}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function setFilter(b){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
+function badge(s){return s==='aceita'?'<span class="badge ok">ACEITA</span>':s==='rejeitada'?'<span class="badge bad">REJEITADA</span>':'<span class="badge wait">PARADA</span>'}
+function render(){let q=(search.value||'').toLowerCase();tbody.innerHTML=notes.filter(x=>(filter==='todas'||x.s===filter)&&(x.n+x.c).toLowerCase().includes(q)).map(x=>`<tr class="note" onclick="openNote('${x.n}')"><td><b>${x.n}</b></td><td>${x.c}</td><td>${x.v}</td><td>${badge(x.s)}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma nota encontrada.</td></tr>'}
+function openNote(n){let x=notes.find(y=>y.n===n);dTitle.textContent='NFS-e '+x.n;dBody.innerHTML=`<p>${badge(x.s)} <span class="muted">${x.c} · ${x.v}</span></p><h4>Erro traduzido ${x.code!=='—'?'· '+x.code:''}</h4><p class="muted">${x.err}</p><h4>O que fazer</h4><p class="muted">${x.fix}</p><button class="btn green" style="width:100%" onclick="toast('Correção enviada à equipe fiscal (simulação)')">Avisar equipe no WhatsApp</button>`;drawer.style.display='block'}
+function count(){document.querySelectorAll('[data-count]').forEach(el=>{let end=+el.dataset.count,i=0;let t=setInterval(()=>{i+=Math.ceil(end/28);if(i>=end){i=end;clearInterval(t)}el.textContent=i},35)})}
+function draw(){let c=chart.getContext('2d'),ok=[92,104,98,117,124,88,124],bad=[4,3,6,2,3,5,3];c.clearRect(0,0,640,260);ok.forEach((v,i)=>{let x=45+i*84;c.fillStyle='#1E6BFF';c.fillRect(x,230-v*1.55,42,v*1.55);c.fillStyle='#FF4A1C';c.fillRect(x,230-v*1.55-bad[i]*7,42,bad[i]*7);c.fillStyle='#C7D2E8';c.font='13px system-ui';c.fillText(['seg','ter','qua','qui','sex','sáb','hoje'][i],x+4,252)})}
+function simulate(){let n=String(4822+Math.floor(Math.random()*40));notes.unshift({n,c:'Nova empresa cliente',v:'R$ 22.700',s:'rejeitada',code:'E0312',err:'Código de serviço incompatível com o cadastro.',fix:'Ajustar o item no RM e reemitir.'});waMsg.innerHTML=`🚨 <b>NFS-e ${n} rejeitada agora</b><br><br>Código do serviço incompatível com o cadastro.<br><br><b>Correção:</b> ajustar o item no RM e reemitir.<br><br><small>agora · Vigia TONALLI ✓✓</small>`;render();toast('Nova rejeição detectada e alerta gerado');openNote(n)}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function downloadReport(){let csv='nota;cliente;valor;status;erro\n'+notes.map(x=>[x.n,x.c,x.v,x.s,x.err].join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='vigia-relatorio-demo.csv';a.click()}
+</script></body></html>
