@@ -34,12 +34,22 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 <p class="sub">A prefeitura rejeitou? O Vigia lê, traduz o erro, mostra a correção e avisa sua equipe no WhatsApp — antes de virar retrabalho.</p>
 <p><span class="pill">● MONITORAMENTO 24/7</span> <span class="pill">INTEGRAÇÃO TOTVS RM</span></p></div>
 <div class="card"><div class="logo"><span class="beams"><i></i><i></i><i></i></span> VIGIA NFS-e</div>
-<h2>Entrar no sistema</h2><p class="muted">Acesse o painel de monitoramento das suas notas fiscais no TOTVS RM.</p>
-<label>Empresa</label><input value="TONALLI Sistemas e Tecnologia" readonly>
-<label>Usuário</label><input value="equipe.fiscal" readonly>
-<label>Senha</label><input type="password" value="vigia-tonalli" readonly>
-<p><button class="btn" style="width:100%" onclick="enter()">Entrar →</button></p>
-<p class="small">Acesso restrito à equipe autorizada.</p></div>
+<div id="setupBox"><h2>Primeiro acesso</h2><p class="muted">Allain, crie o acesso administrador. Empresa é o cliente do RM — sem empresa inventada.</p>
+<label>Empresa / cliente</label><input id="suEmpresa" placeholder="Nome da empresa cliente" autocomplete="organization">
+<label>Coligada no RM</label><input id="suColigada" placeholder="Ex.: 1" inputmode="numeric">
+<label>Usuário administrador</label><input id="suUsuario" placeholder="Ex.: allain.nunes" autocomplete="username">
+<label>E-mail</label><input id="suEmail" type="email" placeholder="seu@email.com" autocomplete="email">
+<label>Criar senha</label><input id="suSenha" type="password" autocomplete="new-password">
+<label>Confirmar senha</label><input id="suSenha2" type="password" autocomplete="new-password">
+<p><button class="btn" style="width:100%" onclick="setupAccess()">Criar acesso →</button></p>
+<p class="small">Senha guardada só como código criptografado neste aparelho. Nunca em texto aberto.</p></div>
+<div id="loginBox" style="display:none"><h2>Entrar no sistema</h2><p class="muted">Use a empresa, usuário e senha criados no primeiro acesso.</p>
+<label>Empresa</label><input id="liEmpresa" autocomplete="organization">
+<label>Usuário</label><input id="liUsuario" autocomplete="username">
+<label>Senha</label><input id="liSenha" type="password" autocomplete="current-password">
+<p><button class="btn" style="width:100%" onclick="loginAccess()">Entrar →</button></p>
+<p class="small">Esqueceu? <a href="#" onclick="resetAccess(event)">Recriar acesso neste aparelho</a></p></div>
+<p class="small" id="authMsg"></p></div>
 </div></section>
 
 <section id="app">
@@ -95,7 +105,13 @@ let filter='todas',notes=[
 {n:'4812',c:'Clínica Vitta',v:'R$ 9.780',s:'rejeitada',code:'E0123',err:'CNPJ do tomador não encontrado ou divergente do cadastro.',fix:'Conferir o CNPJ no cadastro do cliente no RM e reemitir.'},
 {n:'4809',c:'Hotel Serra Azul',v:'R$ 31.450',s:'aceita',code:'—',err:'Aceita pela prefeitura.',fix:'Nenhuma ação necessária.'},
 {n:'4804',c:'Transportes Vale',v:'R$ 57.900',s:'rejeitada',code:'E0550',err:'Alíquota de ISS diferente da regra do município.',fix:'Corrigir a alíquota no RM conforme a tabela municipal e reemitir.'}];
-function enter(){login.style.display='none';app.style.display='block';render();count();draw();window.scrollTo(0,0)}
+async function hashPw(pw,salt){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function authInit(){let a=JSON.parse(localStorage.getItem('vigiaAccess')||'null');setupBox.style.display=a?'none':'block';loginBox.style.display=a?'block':'none';if(a){liEmpresa.value=a.empresa;liUsuario.value=a.usuario}}
+async function setupAccess(){let e=suEmpresa.value.trim(),c=suColigada.value.trim(),u=suUsuario.value.trim(),em=suEmail.value.trim(),p=suSenha.value;if(!e||!u||p.length<8)return authMsg.textContent='Preencha empresa, usuário e senha com 8+ caracteres.';if(p!==suSenha2.value)return authMsg.textContent='Senhas não conferem.';let salt=crypto.randomUUID();localStorage.setItem('vigiaAccess',JSON.stringify({empresa:e,coligada:c,usuario:u,email:em,salt,hash:await hashPw(p,salt),papel:'administrador'}));authInit();authMsg.textContent='Acesso criado. Agora entre com sua senha.'}
+async function loginAccess(){let a=JSON.parse(localStorage.getItem('vigiaAccess')||'null');if(!a)return authInit();if(liEmpresa.value.trim().toLowerCase()!==a.empresa.toLowerCase()||liUsuario.value.trim().toLowerCase()!==a.usuario.toLowerCase()||await hashPw(liSenha.value,a.salt)!==a.hash)return authMsg.textContent='Empresa, usuário ou senha não conferem.';enter(a)}
+function resetAccess(ev){ev.preventDefault();if(confirm('Recriar acesso neste aparelho?')){localStorage.removeItem('vigiaAccess');authInit()}}
+function enter(a){login.style.display='none';app.style.display='block';render();count();draw();window.scrollTo(0,0);if(a)toast('Bem-vindo, '+a.usuario+' · '+a.empresa)}
+authInit();
 function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 function setFilter(b){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
 function badge(s){return s==='aceita'?'<span class="badge ok">ACEITA</span>':s==='rejeitada'?'<span class="badge bad">REJEITADA</span>':'<span class="badge wait">PARADA</span>'}
