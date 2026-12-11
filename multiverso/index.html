@@ -257,7 +257,7 @@ document.getElementById("ask").onclick=function(){md.classList.add("on");mn.focu
 function fx(e){if(e)e.preventDefault();md.classList.remove("on")}document.getElementById("fx").onclick=fx;md.addEventListener("click",function(e){if(e.target===md)fx()});
 function msg(){return "Olá! Quero acesso à demonstração do Vigia NFS-e (vim pelo Multiverso Fiscal).\nNome: "+mn.value+"\nEmpresa: "+me.value+"\nCargo: "+mc.value+"\nE-mail: "+mm.value+"\nTelefone: "+mt.value+"\nUsa TOTVS RM: "+mr.value+"\nNotas por mês: "+mq.value+"\nAceitei os Termos de Uso e a Política de Privacidade."}
 mf.addEventListener("submit",function(e){e.preventDefault();if(!mf.reportValidity())return;window.open("https://wa.me/5531992952906?text="+encodeURIComponent(msg()),"_blank","noopener")});
-document.getElementById("byMail").onclick=function(){if(!mf.reportValidity())return;location.href="mailto:allainduarte@hotmail.com?subject="+encodeURIComponent("Acesso à demonstração - Vigia NFS-e")+"&body="+encodeURIComponent(msg())};
+document.getElementById("byMail").onclick=function(){if(!mf.reportValidity())return;location.href="mailto:contato@tonalli.com.br?subject="+encodeURIComponent("Acesso à demonstração - Vigia NFS-e")+"&body="+encodeURIComponent(msg())};
 if(location.hash==="#fim")go(N-1);var hm=location.search.match(/p=([0-4])/);if(hm){pos=tgt=+hm[1]}
 })();
 </script></body></html>

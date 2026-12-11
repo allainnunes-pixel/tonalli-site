@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://tonalli.com.br/</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://tonalli.com.br/vigia/</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://tonalli.com.br/multiverso/</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://tonalli.com.br/parceiros/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://tonalli.com.br/erros-rejeicao-nfse.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/assets/multiverso.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/migracao-rm-cloud/</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/Politica_Privacidade.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/Termos_de_Uso.html</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://tonalli.com.br/Politica_Privacidade.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://tonalli.com.br/Termos_de_Uso.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

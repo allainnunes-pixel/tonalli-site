@@ -542,7 +542,7 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
       <p>Este site <strong>não usa cookies de rastreamento</strong> e nada é coletado automaticamente. No quiz, os dados que você digita (nome, empresa, WhatsApp, e-mail) e as suas respostas só saem do seu aparelho quando <strong>você mesmo os envia</strong>, nos botões da tela final: WhatsApp ou e-mail, que registram sua participação junto à TONALLI (planilha de leads da promoção), ou baixar o arquivo das respostas.</p>
       <p>Usamos esses dados apenas para: registrar sua participação na promoção do quiz, retornar o contato pedido e apresentar o Vigia NFS-e. <strong>Não vendemos dados</strong> nem os usamos para outra finalidade sem consentimento. Base legal: consentimento e procedimentos preliminares a contrato, a seu pedido (art. 7º, I e V, da LGPD).</p>
       <p>No produto Vigia, o acesso ao TOTVS RM é <strong>somente leitura</strong>, com senha protegida pelo próprio Windows, CPF e e-mail parcialmente escondidos no painel, e os dados protegidos o tempo todo.</p>
-      <p>Seus direitos — confirmação, acesso, correção e eliminação de dados, e revogação do consentimento — pelo e-mail <strong>allainduarte.tonalli@gmail.com</strong>.</p>
+      <p>Seus direitos — confirmação, acesso, correção e eliminação de dados, e revogação do consentimento — pelo e-mail <strong>contato@tonalli.com.br</strong>.</p>
       <h3>Termos de Uso — o essencial</h3>
       <ul>
         <li>As demonstrações usam <strong>dados de exemplo, avisados como exemplo</strong>; números de “potencial ilustrativo” não são promessa de resultado.</li>
@@ -917,10 +917,10 @@ document.getElementById("qEnviarEmail").addEventListener("click", function(){
   var c = dadosContato();
   if(window.tonalliEnviarLead) tonalliEnviarLead(lead);
   track("lead_submit", { origem: VISITA.origem, canal: "email", concorre: ok ? "sim" : "nao" });
-  window.location.href = "mailto:allainduarte.tonalli@gmail.com"
+  window.location.href = "mailto:contato@tonalli.com.br"
     + "?subject=" + encodeURIComponent("Quiz Multiverso Fiscal — " + (c.nome || "sem contato") + (c.empresa ? " (" + c.empresa + ")" : ""))
     + "&body=" + encodeURIComponent(textoRespostas(lead));
-  acaoOk("Seu aplicativo de e-mail foi aberto com o resumo pronto para allainduarte.tonalli@gmail.com.");
+  acaoOk("Seu aplicativo de e-mail foi aberto com o resumo pronto para contato@tonalli.com.br.");
 });
 var ORDEM_CSV = ["timestamp","nome","empresa","whatsapp","email","q1_descoberta","q1_outro","q2_tempo_prefeitura","q2_outro","q3_maior_dor","q3_outro","q4_preparo_reforma","q4_outro","q5_volume_notas","q5_outro","q6_maior_valor","q6_outro","opiniao_final","origem","utm_source","utm_medium","utm_campaign","referrer","pagina","consentimento_lgpd","consentimento_em","prioridade","diagnostico"];
 function csvLead(lead){

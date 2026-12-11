@@ -6,7 +6,7 @@
    Enquanto estiverem vazios, nada é carregado nem enviado. */
 window.TONALLI_CONFIG = {
   GA4_ID: "",
-  LEADS_ENDPOINT: ""
+  LEADS_ENDPOINT: "https://script.google.com/macros/s/AKfycbz1oCmGsqYV0FAaRO4RwITET2SnWM6UbtIpNuyEBnUzgijjfEbRfXsRGXC3aEWVFryz_Q/exec"
 };
 
 (function () {
