@@ -7,7 +7,7 @@
    Enquanto estiverem vazios, nada é carregado nem enviado. */
 window.TONALLI_CONFIG = {
   GA4_ID: "",
-  TURNSTILE_SITEKEY: "",
+  TURNSTILE_SITEKEY: "0x4AAAAAAGsxyVdAr4J_E4j5",
   LEADS_ENDPOINT: "https://script.google.com/macros/s/AKfycbz1oCmGsqYV0FAaRO4RwITET2SnWM6UbtIpNuyEBnUzgijjfEbRfXsRGXC3aEWVFryz_Q/exec"
 };
 
