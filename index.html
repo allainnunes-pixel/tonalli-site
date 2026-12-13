@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vigia NFS-e para TOTVS RM: nenhuma nota rejeitada sem você saber | TONALLI</title>
 <script src="assets/tonalli-config.js"></script>
-<meta name="description" content="O Vigia NFS-e acompanha cada nota de serviço emitida pelo TOTVS RM até a prefeitura e a NFS-e Nacional: rejeitou, ele avisa por e-mail com a causa traduzida e o caminho da correção. Responda ao quiz de 2 minutos do Multiverso Fiscal e concorra ao kit Tony (5 adesivos, copo térmico e blusa personalizados) + uma consultoria de uma semana grátis.">
+<meta name="description" content="O Vigia NFS-e acompanha cada nota de serviço emitida pelo TOTVS RM até a prefeitura e a NFS-e Nacional: rejeitou, ele avisa por e-mail com a causa traduzida e o caminho da correção. Responda ao quiz de 2 minutos e ganhe um diagnóstico gratuito de 1 hora.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tonalli.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vigia NFS-e para TOTVS RM | TONALLI">
-<meta property="og:description" content="Cada nota de serviço acompanhada até a prefeitura. Rejeitou? Você recebe por e-mail a causa e a correção. Quiz de 2 minutos: concorra ao kit Tony (5 adesivos, copo térmico e blusa personalizados) + uma consultoria de uma semana grátis.">
+<meta property="og:description" content="Cada nota de serviço acompanhada até a prefeitura. Rejeitou? Você recebe por e-mail a causa e a correção. Quiz de 2 minutos: quem responde ganha um diagnóstico gratuito de 1 hora.">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#060b13">
 <link rel="icon" type="image/svg+xml" href="assets/tonalli-mark.svg">
@@ -2034,7 +2034,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
       <article class="post">
         <span class="post-selo">Pergunta da semana</span>
         <h3>Hoje, como você descobre que uma NFS-e foi rejeitada?</h3>
-        <p>É a primeira pergunta do quiz do Multiverso Fiscal — e a resposta diz muito sobre onde o seu processo trava. Responda em 2 minutos e concorra ao kit Tony + uma semana de consultoria grátis.</p>
+        <p>É a primeira pergunta do quiz do Multiverso Fiscal — e a resposta diz muito sobre onde o seu processo trava. Responda em 2 minutos e ganhe um diagnóstico gratuito de 1 hora.</p>
         <a class="post-link" href="assets/multiverso.html">Responder no quiz do Multiverso Fiscal →</a>
         <button class="post-link doc-btn" type="button" data-doc="pergunta-artigo">Por que perguntamos isso? →</button>
         <div class="post-rodape"><span>TONALLI · Quiz</span><span>Pergunta da semana</span></div>
@@ -2144,7 +2144,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 </div>
 
 
-<div class="quiz-popup" id="quizPopup" hidden role="dialog" aria-modal="false" aria-labelledby="qp-titulo">
+<div data-off class="quiz-popup" id="quizPopup" hidden role="dialog" aria-modal="false" aria-labelledby="qp-titulo">
   <button class="qp-fechar" id="qpFechar" type="button" aria-label="Fechar o aviso do prêmio do quiz">✕</button>
   <span class="qp-selo">Multiverso Fiscal · prêmio do quiz</span>
   <h2 id="qp-titulo">Responda o quiz e concorra ao <span class="hl">kit Tony</span></h2>
@@ -2260,7 +2260,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
       <h3>5. Responsabilidades</h3>
       <p>O Vigia é uma ferramenta de monitoramento e tradução de motivos de rejeição. A <strong>decisão tributária</strong> — códigos, cadastros e correções — continua sendo do cliente e do seu contador. A implantação e os prazos descritos valem com o acesso liberado e com tudo o que foi combinado no diagnóstico.</p>
       <h3>6. Promoção do quiz</h3>
-      <p>A participação no quiz do Multiverso Fiscal é <strong>gratuita</strong>, com <strong>uma participação por empresa</strong>. O ganhador recebe <strong>o kit Tony — 5 adesivos do Tony, copo térmico personalizado e blusa personalizada Tony/TONALLI — mais uma consultoria de uma semana com o produto TONALLI incluído</strong> e será avisado pelo <strong>WhatsApp e pelo e-mail</strong> informados no cadastro. O resultado será divulgado no <strong>fim do mês do lançamento</strong>. <strong>Regras da consultoria:</strong> a consultoria-prêmio tem duração de <strong>1 (uma) semana</strong>, limitada a <strong>1 (uma) hora por dia</strong> nesse período, e será prestada <strong>mediante contrato</strong> firmado entre a TONALLI e a empresa ganhadora, <strong>conforme as regras e os termos desta promoção</strong> e as condições acordadas nesse contrato (o que será feito, os dias e horários e o uso do produto durante a semana).</p>
+      <p>Toda empresa que responder o quiz do Multiverso Fiscal e deixar contato pode pedir, até <strong>31/01/2027</strong>, um <strong>diagnóstico gratuito de 1 hora do seu TOTVS RM</strong>, sem custo, sem sorteio e sem compra obrigatória, uma vez por empresa.</p>
       <h3>7. Contato</h3>
       <p>Dúvidas sobre estes Termos: <strong>contato@tonalli.com.br</strong> ou pelo WhatsApp oficial publicado neste site.</p>
     </div>
@@ -3316,7 +3316,7 @@ var dicas = [
     "reforma-artigo": { t: "Artigo · A contagem regressiva da CBS",
       h: "<p>Em <strong>1º de janeiro de 2027</strong>, a CBS entra em vigor e substitui PIS/Cofins. Não é um ajuste de alíquota: são campos novos, validações novas e rejeições novas para quem não se preparou.</p><h3>O que fazer ainda em 2026</h3><ul><li>Conferir cadastros de clientes e códigos de serviço no RM.</li><li>Ajustar o RM para os novos campos de IBS e CBS.</li><li>Monitorar cada rejeição desde já — o ano de teste é para errar barato.</li></ul><p>Veja a linha completa no <strong>Cronograma da Reforma</strong>, aqui no site: toque em cada ano e entenda a fase.</p>" },
     "pergunta-artigo": { t: "Artigo · Por que perguntamos como você descobre a rejeição?",
-      h: "<p>Porque a resposta mostra onde o processo trava. Quem descobre <strong>quando o cliente reclama</strong> paga caro: retrabalho, prazo estourado e desgaste. Quem descobre <strong>em minutos</strong>, corrige e segue.</p><p>As 6 perguntas do quiz do Multiverso Fiscal mapeiam isso: descoberta, tempo perdido, maior problema, preparo para a Reforma, o que mais agregaria valor e volume de notas. No fim, você concorre ao <strong>kit Tony (5 adesivos do Tony, copo térmico e blusa personalizados) + consultoria de uma semana grátis, com o produto incluído</strong>.</p>" },
+      h: "<p>Porque a resposta mostra onde o processo trava. Quem descobre <strong>quando o cliente reclama</strong> paga caro: retrabalho, prazo estourado e desgaste. Quem descobre <strong>em minutos</strong>, corrige e segue.</p><p>As 6 perguntas do quiz do Multiverso Fiscal mapeiam isso: descoberta, tempo perdido, maior problema, preparo para a Reforma, o que mais agregaria valor e volume de notas. No fim, quem responde ganha um <strong>diagnóstico gratuito de 1 hora</strong>.</p>" },
     "documentacao": { t: "Documentação do Vigia NFS-e",
       h: "<p>Resumo oficial do produto: o que ele lê, como classifica, como avisa e como trata segurança e LGPD.</p><h3>Códigos de rejeição traduzidos</h3>" + TABELA_ERROS + "<h3>Segurança e LGPD</h3><p>Acesso somente de leitura ao RM e senha protegida pelo próprio Windows. CPF e e-mail aparecem parcialmente escondidos no painel, e os dados ficam protegidos o tempo todo, conforme a LGPD — detalhes na Política de Privacidade, no rodapé.</p><h3>Implantação</h3><p>Diagnóstico de 30 minutos, implantação em um dia útil com o acesso liberado, e operação acompanhada contínua a partir daí.</p>" }
   };
