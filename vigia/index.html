@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 <section id="login"><div class="loginGrid">
 <div><div class="logo"><span class="beams"><i></i><i></i><i></i></span> TONALLI</div>
 <h1>O Vigia das suas<br>notas fiscais<br><em>no TOTVS RM.</em></h1>
-<p class="sub">A prefeitura rejeitou? O Vigia lê, traduz o erro, mostra a correção e avisa sua equipe no WhatsApp — antes de virar retrabalho.</p>
+<p class="sub">A prefeitura rejeitou? O Vigia lê, traduz o erro, mostra a correção e avisa sua equipe por e-mail — antes de virar retrabalho.</p>
 <p><span class="pill">● MONITORAMENTO 24/7</span> <span class="pill">INTEGRAÇÃO TOTVS RM</span></p></div>
 <div class="card"><div class="logo"><span class="beams"><i></i><i></i><i></i></span> VIGIA NFS-e</div>
 <div id="setupBox"><h2>Primeiro acesso</h2><p class="muted">Allain, crie o acesso administrador. Empresa é o cliente do RM — sem empresa inventada.</p>
@@ -72,7 +72,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:#8ea3c7;text-a
 <table><thead><tr><th>NOTA</th><th>CLIENTE</th><th>VALOR</th><th>STATUS</th></tr></thead><tbody id="tbody"></tbody></table>
 <p class="small">Clique numa nota para ver o erro traduzido e a correção.</p></div>
 
-<div class="card"><h3>Alerta no WhatsApp</h3><div class="phone"><b>Equipe Fiscal</b> <span class="small">agora</span>
+<div class="card"><h3>Alerta por e-mail</h3><div class="phone"><b>Equipe Fiscal</b> <span class="small">agora</span>
 <div class="msg" id="waMsg">🚨 <b>NFS-e 4821 rejeitada</b><br><br>A prefeitura não aceitou porque o código do serviço não combina com o cadastro.<br><br><b>Correção:</b> ajustar o item da nota no RM e reemitir.<br><br><small>09:41 · Vigia TONALLI ✓✓</small></div></div>
 <p><button class="btn green" style="width:100%" onclick="toast('Alerta enviado para a equipe fiscal')">Enviar alerta</button></p></div></div>
 
@@ -116,7 +116,7 @@ function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'sm
 function setFilter(b){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
 function badge(s){return s==='aceita'?'<span class="badge ok">ACEITA</span>':s==='rejeitada'?'<span class="badge bad">REJEITADA</span>':'<span class="badge wait">PARADA</span>'}
 function render(){let q=(search.value||'').toLowerCase();tbody.innerHTML=notes.filter(x=>(filter==='todas'||x.s===filter)&&(x.n+x.c).toLowerCase().includes(q)).map(x=>`<tr class="note" onclick="openNote('${x.n}')"><td><b>${x.n}</b></td><td>${x.c}</td><td>${x.v}</td><td>${badge(x.s)}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma nota encontrada.</td></tr>'}
-function openNote(n){let x=notes.find(y=>y.n===n);dTitle.textContent='NFS-e '+x.n;dBody.innerHTML=`<p>${badge(x.s)} <span class="muted">${x.c} · ${x.v}</span></p><h4>Erro traduzido ${x.code!=='—'?'· '+x.code:''}</h4><p class="muted">${x.err}</p><h4>O que fazer</h4><p class="muted">${x.fix}</p><button class="btn green" style="width:100%" onclick="toast('Correção enviada à equipe fiscal')">Avisar equipe no WhatsApp</button>`;drawer.style.display='block'}
+function openNote(n){let x=notes.find(y=>y.n===n);dTitle.textContent='NFS-e '+x.n;dBody.innerHTML=`<p>${badge(x.s)} <span class="muted">${x.c} · ${x.v}</span></p><h4>Erro traduzido ${x.code!=='—'?'· '+x.code:''}</h4><p class="muted">${x.err}</p><h4>O que fazer</h4><p class="muted">${x.fix}</p><button class="btn green" style="width:100%" onclick="toast('Correção enviada à equipe fiscal')">Avisar equipe por e-mail</button>`;drawer.style.display='block'}
 function count(){document.querySelectorAll('[data-count]').forEach(el=>{let end=+el.dataset.count,i=0;let t=setInterval(()=>{i+=Math.ceil(end/28);if(i>=end){i=end;clearInterval(t)}el.textContent=i},35)})}
 function draw(){let c=chart.getContext('2d'),ok=[92,104,98,117,124,88,124],bad=[4,3,6,2,3,5,3];c.clearRect(0,0,640,260);ok.forEach((v,i)=>{let x=45+i*84;c.fillStyle='#c9971c';c.fillRect(x,230-v*1.55,42,v*1.55);c.fillStyle='#FF4A1C';c.fillRect(x,230-v*1.55-bad[i]*7,42,bad[i]*7);c.fillStyle='#C7D2E8';c.font='13px system-ui';c.fillText(['seg','ter','qua','qui','sex','sáb','hoje'][i],x+4,252)})}
 function simulate(){let n=String(4822+Math.floor(Math.random()*40));notes.unshift({n,c:'Nova empresa cliente',v:'R$ 22.700',s:'rejeitada',code:'E0312',err:'Código de serviço incompatível com o cadastro.',fix:'Ajustar o item no RM e reemitir.'});waMsg.innerHTML=`🚨 <b>NFS-e ${n} rejeitada agora</b><br><br>Código do serviço incompatível com o cadastro.<br><br><b>Correção:</b> ajustar o item no RM e reemitir.<br><br><small>agora · Vigia TONALLI ✓✓</small>`;render();toast('Nova rejeição detectada e alerta gerado');openNote(n)}

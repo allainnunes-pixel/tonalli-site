@@ -731,7 +731,7 @@ function gerarDiagnostico(){
   var r = respostas.map(function(arr, i){ return arr.map(function(idx){ return perguntas[i].opcoes[idx]; }).join(" / "); });
   var o = outros.map(function(v){ return v.trim(); });
   if(/cliente reclama|fechamento|nem descubro/i.test(r[0])){ pontos += 3;
-    itens.push("<b>Descoberta tardia da rejeição.</b> Hoje você fica sabendo " + r[0].toLowerCase() + " — a correção chega quando já virou urgência. Melhoria nº 1: alerta automático no WhatsApp assim que a prefeitura responde.");
+    itens.push("<b>Descoberta tardia da rejeição.</b> Hoje você fica sabendo " + r[0].toLowerCase() + " — a correção chega quando já virou urgência. Melhoria nº 1: alerta automático por e-mail assim que a prefeitura responde.");
   } else if(/portal por portal/i.test(r[0])){ pontos += 2;
     itens.push("<b>Descoberta manual, portal por portal.</b> Funciona, mas consome a equipe e depende de alguém lembrar. Melhoria: monitoramento automático de cada nota, do RM à NFS-e Nacional.");
   } else if(r[0]){ pontos += 1;
