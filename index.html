@@ -1446,6 +1446,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 @media (prefers-reduced-motion:reduce){.video-play .vp-circ{animation:none}}
 </style>
 <style id="logo-brilho">.hero-mark{isolation:isolate}.hero-mark::before{content:"";position:absolute;inset:-34%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,122,40,.30) 0%,rgba(255,110,30,.16) 30%,rgba(255,100,20,.05) 52%,rgba(255,100,20,0) 70%);filter:blur(5px)}.btn-ouro{color:#241a02!important}.btn-ouro svg{stroke:#241a02}</style>
+<style id="enxuta">[data-off]{display:none!important}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tlg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3d12"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs></svg>
@@ -1463,8 +1464,6 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPrincipal" aria-label="Abrir o menu completo"><i></i><i></i><i></i></button>
     <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
       <a href="#como" class="oculto-m">Como funciona</a>
-      <a href="#cronograma" class="oculto-m">Cronograma</a>
-      <a href="#demo" class="oculto-m">Demonstração</a>
       <a href="#planos" class="oculto-m">Planos</a>
       <a href="#faq" class="oculto-m">Dúvidas</a>
       <a href="#contato" class="oculto-m">Contato</a>
@@ -1488,13 +1487,13 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
     <p class="entry-rotator"><span id="rotatorText">Reforma Tributária sem susto para o seu RM</span></p>
     <div class="hero-ctas hero-ctas-c">
       <a class="btn btn-wa-agora" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20TONALLI%20sobre%20o%20Vigia%20NFS-e." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Falar no WhatsApp agora</a>
-      <a class="btn btn-linha" href="#painel-vigia">Conhecer o Vigia</a>
+      <a class="btn btn-linha" href="#como">Conhecer o Vigia</a>
     </div>
-    <a class="scroll-hint" href="#painel-vigia" aria-label="Descer e ver o Vigia rodando"></a>
+    <a class="scroll-hint" href="#como" aria-label="Descer e ver o Vigia rodando"></a>
   </div>
 </section>
 
-<section class="painel-sec" id="painel-vigia" aria-label="Demonstração ao vivo do painel do Vigia NFS-e">
+<section class="painel-sec" id="painel-vigia" aria-label="Demonstração ao vivo do painel do Vigia NFS-e" data-off>
   <div class="wrap">
     <div class="painel">
       <div class="painel-topo"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Vigia NFS-e · painel ao vivo</span><span class="live-status"><span class="vivo" aria-hidden="true"></span><span id="liveStatus">Vigiando suas notas agora</span></span><span class="etiqueta etiqueta-sm">Exemplo ilustrativo</span></div>
@@ -1524,7 +1523,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="video-sec" id="video-vigia" aria-label="Vídeo de demonstração do Vigia NFS-e">
+<section class="video-sec" id="video-vigia" aria-label="Vídeo de demonstração do Vigia NFS-e" data-off>
   <div class="wrap">
     <div class="video-box">
       <h2 class="video-titulo">O Vigia em ação</h2>
@@ -1535,13 +1534,13 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<div class="ticker" aria-label="Destaques da TONALLI">
+<div data-off class="ticker" aria-label="Destaques da TONALLI">
   <div class="ticker-faixa">
     <ul>
-      <li><a href="#cronograma">Cronograma da Reforma</a></li>
-      <li><a href="#demo">Veja a demonstração</a></li>
+      <li></li>
+      <li></li>
       <li><a href="#contato">Diagnóstico de 30 min</a></li>
-      <li><a href="#conteudo">Conteúdo diário</a></li>
+      <li></li>
       <li>TOTVS RM</li>
       <li>NFS-e Nacional</li>
       <li>IBS + CBS</li>
@@ -1566,7 +1565,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </div>
 
-<section class="bloco claro">
+<section class="bloco claro" data-off>
   <div class="wrap">
     <p class="kicker">O problema</p>
     <h2 class="titulo">Nota rejeitada só aparece na pior hora.</h2>
@@ -1574,13 +1573,13 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
     <div class="prob-lista">
       <article class="prob-linha">
         <span class="num">01</span>
-        <a class="ic" href="#demo" aria-label="Rejeição invisível — ver a demonstração do Vigia"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></a>
+        <a class="ic" href="#como" aria-label="Rejeição invisível — ver a demonstração do Vigia"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></a>
         <div><h3>Rejeição invisível</h3><p>A prefeitura recusa e ninguém fica sabendo. Você descobre quando o cliente cobra — ou no fechamento.</p>
         <button class="doc-link" type="button" data-doc="rejeicao">Ver a documentação deste erro →</button></div>
       </article>
       <article class="prob-linha">
         <span class="num">02</span>
-        <a class="ic" href="#demo" aria-label="Motivo em prefeiturês — ver como o Vigia traduz o motivo na demonstração"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg></a>
+        <a class="ic" href="#como" aria-label="Motivo em prefeiturês — ver como o Vigia traduz o motivo na demonstração"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg></a>
         <div><h3>Motivo em “prefeiturês”</h3><p>O motivo vem em código: E0312. Sem tradução, ninguém sabe o que corrigir — nem quem deve corrigir.</p>
         <button class="doc-link" type="button" data-doc="motivo">Ver o motivo traduzido →</button></div>
       </article>
@@ -1600,12 +1599,12 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
     <h2 class="titulo">Da emissão ao resultado, sem correr atrás de portal.</h2>
     <div class="passos">
       <article class="passo" data-doc="passo" tabindex="0" role="button" aria-label="Abrir a explicação desta etapa">
-        <div class="p-top"><span class="p-num">1</span><a class="p-ic" href="#demo" aria-label="Etapa 1, Lê — ver na demonstração animada"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a></div>
+        <div class="p-top"><span class="p-num">1</span><a class="p-ic" href="#como" aria-label="Etapa 1, Lê — ver como funciona"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a></div>
         <h3>Lê</h3>
         <p>Acompanha cada nota emitida no RM, com acesso <strong>somente de leitura</strong>. Nada muda no seu sistema.</p>
       </article>
       <article class="passo" data-doc="passo" tabindex="0" role="button" aria-label="Abrir a explicação desta etapa">
-        <div class="p-top"><span class="p-num">2</span><a class="p-ic" href="#demo" aria-label="Etapa 2, Classifica — ver na demonstração animada"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></a></div>
+        <div class="p-top"><span class="p-num">2</span><a class="p-ic" href="#como" aria-label="Etapa 2, Classifica — ver como funciona"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></a></div>
         <h3>Classifica</h3>
         <p>Segue a nota até a resposta. Rejeitou ou parou? Ele diz <strong>de onde veio o problema</strong> e o que fazer — em português claro.</p>
       </article>
@@ -1626,7 +1625,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </div>
 
-<section class="bloco" id="demo" style="padding-top:0">
+<section class="bloco" id="demo" style="padding-top:0" data-off>
   <div class="wrap">
     <p class="kicker">Demonstração</p>
     <h2 class="titulo">O Vigia avisa na hora. Você corrige sem perder tempo.</h2>
@@ -1671,7 +1670,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 </section>
 
 
-<section class="bloco teaser-sec" id="sistema">
+<section class="bloco teaser-sec" id="sistema" data-off>
   <div class="wrap teaser-grid">
     <div>
       <p class="kicker">Por dentro do Vigia</p>
@@ -1695,7 +1694,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="bloco" id="reforma" style="padding-top:0">
+<section class="bloco" id="reforma" style="padding-top:0" data-off>
   <div class="wrap">
     <p class="kicker">Cronograma da Reforma · em destaque</p>
 <h2 class="titulo" id="cronograma">Reforma Tributária: toque em cada fase e veja o que muda para você.</h2>
@@ -1745,15 +1744,15 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="bloco claro">
+<section class="bloco claro" data-off>
   <div class="wrap">
     <p class="kicker">Benefícios</p>
     <h2 class="titulo">Tudo o que importa, em uma tela.</h2>
     <div class="beneficios">
       <div class="benef"><a class="ic" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Quero%20ver%20a%20demonstra%C3%A7%C3%A3o%20do%20Vigia%20NFS-e." target="_blank" rel="noopener" aria-label="Alerta rápido — pedir a demonstração no WhatsApp"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></a><div><h3>Aviso em minutos, não em dias</h3><p>Rejeição e nota parada aparecem no WhatsApp da equipe assim que o retorno chega — antes de virar problema com o cliente.</p></div></div>
-      <div class="benef"><a class="ic" href="#demo" aria-label="Causa, responsável e correção — ver na demonstração animada"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a><div><h3>Causa, responsável e correção</h3><p>Nada de código cru: cada problema mostra de onde veio e qual é o próximo passo.</p></div></div>
+      <div class="benef"><a class="ic" href="#como" aria-label="Causa, responsável e correção — ver como funciona"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a><div><h3>Causa, responsável e correção</h3><p>Nada de código cru: cada problema mostra de onde veio e qual é o próximo passo.</p></div></div>
       <div class="benef"><a class="ic" href="#faq" aria-label="Segurança e LGPD — ver as perguntas frequentes"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></a><div><h3>Segurança e LGPD levadas a sério</h3><p>O Vigia só lê as notas: não altera nada no seu RM. CPF e e-mail ficam parcialmente escondidos no painel, e os seus dados ficam protegidos o tempo todo.</p></div></div>
-      <div class="benef"><a class="ic" href="#demo" aria-label="Visibilidade contínua — ver a demonstração animada"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></a><div><h3>Visibilidade contínua da operação</h3><p>Painel sempre atualizado com o estado de cada nota — aceita, parada ou rejeitada — para a equipe agir na hora, não no fechamento.</p></div></div>
+      <div class="benef"><a class="ic" href="#como" aria-label="Visibilidade contínua — ver a demonstração animada"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></a><div><h3>Visibilidade contínua da operação</h3><p>Painel sempre atualizado com o estado de cada nota — aceita, parada ou rejeitada — para a equipe agir na hora, não no fechamento.</p></div></div>
     </div>
 
     <div class="prova" style="margin-top:56px">
@@ -1814,7 +1813,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 
 
 
-<section class="eco" aria-label="Códigos de rejeição que o Vigia traduz">
+<section class="eco" aria-label="Códigos de rejeição que o Vigia traduz" data-off>
   <div class="wrap">
     <h2>Rejeição tem código. O Vigia traduz.</h2>
     <p class="eco-sub">Estes são os códigos que travam a sua nota todos os dias. O Vigia traduz cada um e diz como resolver. Passe o mouse para pausar.</p>
@@ -1847,7 +1846,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="bloco" id="metodo">
+<section class="bloco" id="metodo" data-off>
   <div class="wrap">
     <p class="kicker">Por que a TONALLI</p>
     <h2 class="titulo">A TONALLI não faz de tudo no RM. Resolve um problema só — e resolve bem.</h2>
@@ -1886,7 +1885,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="stats" id="numeros" aria-label="Números que contam histórias">
+<section class="stats" id="numeros" aria-label="Números que contam histórias" data-off>
   <div class="wrap">
     <p class="kicker">Números que contam histórias</p>
     <h2 class="titulo" style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;color:#fff">Primeiro o produto. Depois, quem está por trás dele.</h2>
@@ -2024,7 +2023,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </section>
 
-<section class="bloco" id="conteudo">
+<section class="bloco" id="conteudo" data-off>
   <div class="wrap">
     <p class="kicker">Conteúdo diário</p>
     <h2 class="titulo">Dicas curtas, todo dia, para quem cuida das notas.</h2>
@@ -2281,7 +2280,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   </div>
 </div>
 
-<div class="tony-guia" id="tonyGuia">
+<div data-off class="tony-guia" id="tonyGuia">
   <button class="tg-btn" id="tonyBtn" type="button" aria-label="Tony: mostrar a próxima dica fiscal"><img class="tg-img" id="tonyImg" src="assets/tony-acenando.svg" alt="" width="72" height="72"></button>
   <div class="tg-balao" id="tonyBalao"><span id="tonyFala">Oi, eu sou o <b>Tony</b>! Toque em mim: a cada toque, uma dica fiscal nova.</span><button class="tg-fechar" id="tonyFechar" type="button" aria-label="Fechar a dica do Tony">×</button><span class="tg-dots" id="tonyDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><button class="tg-next" id="tonyNext" type="button" aria-label="Próxima dica fiscal">›</button></div>
 </div>
