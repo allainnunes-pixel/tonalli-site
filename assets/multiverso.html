@@ -300,7 +300,7 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
           <div class="nav">
             <button class="btn btn-ouro" type="button" data-next>Começar · ~2 minutos →</button>
           </div>
-          <p class="dica">Nada sai sem o seu toque: na saída, você escolhe enviar por WhatsApp ou e-mail (isso registra sua participação) ou baixar o arquivo das respostas.</p>
+          <p class="dica">Nada sai sem o seu toque: na saída, o envio pelo WhatsApp registra sua participação.</p>
         </div>
       </div>
     </section>
@@ -501,9 +501,6 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
           </form>
           <div class="nav">
             <button class="btn btn-wa btn-sm" id="qEnviarWA" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Enviar no WhatsApp</button>
-            <button class="btn btn-ouro btn-sm" id="qEnviarEmail" type="button">Enviar por e-mail</button>
-            <button class="btn btn-fantasma btn-sm" id="qBaixarCSV" type="button">Baixar a planilha das respostas</button>
-            <button class="btn btn-fantasma btn-sm" id="qCopiar" type="button">Copiar resumo</button>
             <span class="espaco"></span>
             <button class="btn btn-fantasma btn-sm" id="qRecomecar" type="button">↺ Refazer o quiz</button>
             <a class="btn btn-fantasma btn-sm" href="../">Página inicial</a>
@@ -512,19 +509,6 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
           <div class="nav" style="margin-top:6px">
             <button class="btn btn-fantasma btn-sm" type="button" data-prev>← Voltar à última pergunta</button>
           </div>
-          <details class="coleta">
-            <summary>Estrutura da coleta (para a nuvem, depois)</summary>
-            <p style="margin-top:10px">Cada conclusão gera <strong>um registro completo das respostas</strong> — é a linha do CSV e o resumo do WhatsApp/e-mail. Campos:</p>
-            <ul>
-              <li><code>timestamp</code> e <code>consentimento_em</code> (data/hora ISO do aceite LGPD, quando marcado)</li>
-              <li><code>nome</code>, <code>empresa</code>, <code>whatsapp</code>, <code>email</code> (contato opcional)</li>
-              <li><code>q1_descoberta</code> … <code>q6_maior_valor</code> (respostas por extenso; vazio = pergunta pulada) e <code>q1_outro</code> … <code>q6_outro</code> (textos livres do “Outro”)</li>
-              <li><code>opiniao_final</code> (o campo “o que mais você quer?”)</li>
-              <li><code>origem</code> (Google, Instagram, WhatsApp, Facebook, Direto…), <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>referrer</code>, <code>pagina</code></li>
-              <li><code>diagnostico</code> (resumo gerado), <code>prioridade</code> e <code>consentimento_lgpd</code> (sim/não)</li>
-            </ul>
-            <p>O CSV sai com <strong>cabeçalhos na primeira linha, prontos para importar/colar no Google Sheets</strong> — a conexão automática com a planilha do Google entra na publicação. Eventos prontos para o <strong>Google Analytics (GA4)</strong> via <code>dataLayer</code>: <code>page_view</code>, <code>quiz_start</code>, <code>quiz_complete</code> e <code>lead_submit</code> — com a origem da visita em cada um. O ID de métrica real do GA4 é um espaço reservado que entra só na publicação (nenhum ID falso aqui). Nenhum contador público é exibido e nenhuma ferramenta de analytics está instalada neste preview.</p>
-          </details>
         </div>
       </div>
     </section>
@@ -539,7 +523,7 @@ body.sem-movimento *,body.sem-movimento *::before,body.sem-movimento *::after{an
     <div class="modal-corpo">
       <p class="doc-meta">LGPD · Lei nº 13.709/2018 · TONALLI Sistemas e Tecnologia Ltda. · CNPJ 57.583.355/0001-78 · Belo Horizonte/MG</p>
       <h3>Política de Privacidade — o essencial</h3>
-      <p>Este site <strong>não usa cookies de rastreamento</strong> e nada é coletado automaticamente. No quiz, os dados que você digita (nome, empresa, WhatsApp, e-mail) e as suas respostas só saem do seu aparelho quando <strong>você mesmo os envia</strong>, nos botões da tela final: WhatsApp ou e-mail, que registram sua participação junto à TONALLI (planilha de leads da promoção), ou baixar o arquivo das respostas.</p>
+      <p>Este site <strong>não usa cookies de rastreamento</strong> e nada é coletado automaticamente. No quiz, os dados que você digita (nome, empresa, WhatsApp, e-mail) e as suas respostas só saem do seu aparelho quando <strong>você mesmo os envia</strong>, pelo botão de WhatsApp da tela final, que registra sua participação junto à TONALLI (planilha de leads da promoção).</p>
       <p>Usamos esses dados apenas para: registrar sua participação na promoção do quiz, retornar o contato pedido e apresentar o Vigia NFS-e. <strong>Não vendemos dados</strong> nem os usamos para outra finalidade sem consentimento. Base legal: consentimento e procedimentos preliminares a contrato, a seu pedido (art. 7º, I e V, da LGPD).</p>
       <p>No produto Vigia, o acesso ao TOTVS RM é <strong>somente leitura</strong>, com senha protegida pelo próprio Windows, CPF e e-mail parcialmente escondidos no painel, e os dados protegidos o tempo todo.</p>
       <p>Seus direitos — confirmação, acesso, correção e eliminação de dados, e revogação do consentimento — pelo e-mail <strong>contato@tonalli.com.br</strong>.</p>
@@ -910,41 +894,6 @@ document.getElementById("qEnviarWA").addEventListener("click", function(){
   track("lead_submit", { origem: VISITA.origem, canal: "whatsapp", concorre: ok ? "sim" : "nao" });
   abrirWA(textoRespostas(lead));
   acaoOk("WhatsApp aberto com o resumo pronto para (31) 99295-2906 — é só enviar por lá." + (ok ? " Participação no kit registrada com seu contato." : ""));
-});
-document.getElementById("qEnviarEmail").addEventListener("click", function(){
-  var ok = avisoConcurso();
-  var lead = montarLead();
-  var c = dadosContato();
-  if(window.tonalliEnviarLead) tonalliEnviarLead(lead);
-  track("lead_submit", { origem: VISITA.origem, canal: "email", concorre: ok ? "sim" : "nao" });
-  window.location.href = "mailto:contato@tonalli.com.br"
-    + "?subject=" + encodeURIComponent("Quiz Multiverso Fiscal — " + (c.nome || "sem contato") + (c.empresa ? " (" + c.empresa + ")" : ""))
-    + "&body=" + encodeURIComponent(textoRespostas(lead));
-  acaoOk("Seu aplicativo de e-mail foi aberto com o resumo pronto para contato@tonalli.com.br.");
-});
-var ORDEM_CSV = ["timestamp","nome","empresa","whatsapp","email","q1_descoberta","q1_outro","q2_tempo_prefeitura","q2_outro","q3_maior_dor","q3_outro","q4_preparo_reforma","q4_outro","q5_volume_notas","q5_outro","q6_maior_valor","q6_outro","opiniao_final","origem","utm_source","utm_medium","utm_campaign","referrer","pagina","consentimento_lgpd","consentimento_em","prioridade","diagnostico"];
-function csvLead(lead){
-  function esc(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
-  var head = ORDEM_CSV.join(";");
-  var row = ORDEM_CSV.map(function(col){ return esc(lead[col]); }).join(";");
-  return head + "\r\n" + row;
-}
-document.getElementById("qBaixarCSV").addEventListener("click", function(){
-  avisoConcurso();
-  var blob = new Blob(["\ufeff" + csvLead(montarLead())], { type: "text/csv;charset=utf-8" });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = url; a.download = "lead-multiverso-fiscal.csv";
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
-  acaoOk("Planilha baixada — este é o seu registro, organizado do jeito que a TONALLI recebe, já com os textos do “Outro” e a opinião final.");
-});
-document.getElementById("qCopiar").addEventListener("click", function(){
-  var texto = textoRespostas(montarLead());
-  function feito(){ acaoOk("Resumo copiado — é só colar onde quiser."); }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(texto).then(feito, function(){ acaoOk("Não foi possível copiar automaticamente neste aparelho."); });
-  } else { acaoOk("Não foi possível copiar automaticamente neste aparelho."); }
 });
 document.getElementById("qRecomecar").addEventListener("click", function(){
   respostas = [[],[],[],[],[],[]];

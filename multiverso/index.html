@@ -151,10 +151,10 @@ p.ld{color:var(--mu);font-size:clamp(15px,1.3vw,18px);margin:0 0 14px}
 
 <div id="hud"><div id="dots"></div><span class="hint" id="hint">Role, arraste ou use as setas para voar</span></div>
 
-<div id="md" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="bx"><h2 id="mdt" style="margin:0;font-size:24px">Solicitar acesso à demonstração</h2><p class="sm" style="margin:6px 0 0">O formulário não grava nada: só monta a mensagem no seu WhatsApp ou e-mail.</p>
+<div id="md" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="bx"><h2 id="mdt" style="margin:0;font-size:24px">Solicitar acesso à demonstração</h2><p class="sm" style="margin:6px 0 0">O formulário não grava nada: só monta a mensagem no seu WhatsApp.</p>
 <form class="fm" id="mf"><input id="mn" placeholder="Nome" required autocomplete="name"><input id="me" placeholder="Empresa" required autocomplete="organization"><input id="mc" placeholder="Cargo" required><input id="mm" type="email" placeholder="E-mail corporativo" required autocomplete="email"><input id="mt" type="tel" placeholder="Telefone" required autocomplete="tel"><select id="mr" required><option value="">Usa TOTVS RM?</option><option>Sim</option><option>Não</option><option>Em implantação</option></select><select id="mq" class="full" required><option value="">Notas de serviço por mês</option><option>Até 100</option><option>101 a 500</option><option>501 a 2.000</option><option>Mais de 2.000</option></select>
 <label><input type="checkbox" id="mok" required> <span>Li e aceito os <a href="../Termos_de_Uso.html" target="_blank">Termos de Uso</a> e a <a href="../Politica_Privacidade.html" target="_blank">Política de Privacidade</a> e autorizo o uso dos meus dados para contato comercial e para estudo e levantamento de mercado da TONALLI, conforme a LGPD.</span></label>
-<button class="btn" type="submit" data-v="wa">Enviar pelo WhatsApp</button><button class="btn gh" type="button" id="byMail">Enviar por e-mail</button></form>
+<button class="btn" type="submit" data-v="wa">Enviar pelo WhatsApp</button></form>
 <p class="sm" style="text-align:right;margin:10px 0 0"><a href="#" id="fx">Fechar</a></p></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -257,7 +257,6 @@ document.getElementById("ask").onclick=function(){md.classList.add("on");mn.focu
 function fx(e){if(e)e.preventDefault();md.classList.remove("on")}document.getElementById("fx").onclick=fx;md.addEventListener("click",function(e){if(e.target===md)fx()});
 function msg(){return "Olá! Quero acesso à demonstração do Vigia NFS-e (vim pelo Multiverso Fiscal).\nNome: "+mn.value+"\nEmpresa: "+me.value+"\nCargo: "+mc.value+"\nE-mail: "+mm.value+"\nTelefone: "+mt.value+"\nUsa TOTVS RM: "+mr.value+"\nNotas por mês: "+mq.value+"\nAceitei os Termos de Uso e a Política de Privacidade."}
 mf.addEventListener("submit",function(e){e.preventDefault();if(!mf.reportValidity())return;window.open("https://wa.me/5531992952906?text="+encodeURIComponent(msg()),"_blank","noopener")});
-document.getElementById("byMail").onclick=function(){if(!mf.reportValidity())return;location.href="mailto:contato@tonalli.com.br?subject="+encodeURIComponent("Acesso à demonstração - Vigia NFS-e")+"&body="+encodeURIComponent(msg())};
 if(location.hash==="#fim")go(N-1);var hm=location.search.match(/p=([0-4])/);if(hm){pos=tgt=+hm[1]}
 })();
 </script><footer style="background:#050D24;color:#C7D2E8;padding:28px 20px;text-align:center;font-family:Manrope,Arial,sans-serif;font-size:14px;line-height:2">
