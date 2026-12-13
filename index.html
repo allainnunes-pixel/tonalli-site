@@ -666,9 +666,9 @@ html,body{overflow-x:clip}
 :root{
   --nv-fundo:#060b13; --nv-fundo2:#081120; --nv-painel:rgba(16,32,58,.66); --nv-painel2:rgba(10,22,42,.85);
   --nv-linha:rgba(110,180,255,.22); --nv-linha2:rgba(110,180,255,.4);
-  --nv-azul:#0084ff; --nv-ciano:#4de1ff; --nv-ciano2:#06b6d4;
+  --nv-azul:#c9971c; --nv-ciano:#f3c965; --nv-ciano2:#e9bc4f;
   --nv-texto:#eef5ff; --nv-suave:#9db4d0; --nv-suave2:#c7dcf7;
-  --nv-grad:linear-gradient(120deg,#0084ff,#06b6d4 55%,#4de1ff);
+  --nv-grad:linear-gradient(120deg,#c9971c,#e9bc4f 55%,#f3c965);
   --nv-sol:#f5b942; --nv-sol2:#ffd97a;
 }
 html{background:var(--nv-fundo)}
@@ -678,7 +678,7 @@ body{background:var(--nv-fundo);color:var(--nv-texto)}
 header.topo{background:rgba(6,11,19,.88);border-bottom:1px solid var(--nv-linha)}
 .logo{position:relative}
 .logo svg{animation:girar 26s linear infinite;filter:drop-shadow(0 0 10px rgba(245,185,66,.55))}
-.logo::after{content:"";position:absolute;left:-7px;top:50%;translate:0 -50%;width:56px;height:56px;border-radius:50%;border:1.5px dashed rgba(77,225,255,.55);animation:girar 18s linear infinite reverse;pointer-events:none}
+.logo::after{content:"";position:absolute;left:-7px;top:50%;translate:0 -50%;width:56px;height:56px;border-radius:50%;border:1.5px dashed rgba(243,201,101,.55);animation:girar 18s linear infinite reverse;pointer-events:none}
 .logo .nome{color:#fff}
 .logo .nome em{background:var(--nv-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{color:var(--nv-suave)}
@@ -699,7 +699,7 @@ nav.menu a::after{background:var(--nv-grad)}
 :focus-visible{outline-color:var(--nv-ciano)}
 
 /* HERO v6 — impacto tela cheia, forma luminosa central */
-.hero{background:radial-gradient(900px 520px at 72% 8%,rgba(0,132,255,.28),transparent 62%),radial-gradient(620px 380px at 8% 100%,rgba(6,182,212,.13),transparent 60%),linear-gradient(180deg,#05080f,#060b13);color:var(--nv-texto)}
+.hero{background:radial-gradient(900px 520px at 72% 8%,rgba(0,132,255,.28),transparent 62%),radial-gradient(620px 380px at 8% 100%,rgba(233,188,79,.13),transparent 60%),linear-gradient(180deg,#05080f,#060b13);color:var(--nv-texto)}
 .hero::before{background:radial-gradient(760px 400px at 88% -60px,rgba(0,132,255,.25),transparent 65%),radial-gradient(520px 300px at -80px 110%,rgba(245,185,66,.07),transparent 60%)}
 .hero::after{background:linear-gradient(90deg,transparent,var(--nv-ciano),transparent)}
 .hero-in{z-index:1}
@@ -771,7 +771,7 @@ section.bloco .intro{color:var(--nv-suave)}
 .metodo-linha h3{color:#fff}
 .metodo-linha p{color:var(--nv-suave)}
 .metodo-linha p b{color:var(--nv-texto)}
-.metodo-fill{position:absolute;left:31px;top:0;width:3px;height:0;border-radius:3px;background:var(--nv-grad);box-shadow:0 0 12px rgba(77,225,255,.7);z-index:0;transition:height .3s ease}
+.metodo-fill{position:absolute;left:31px;top:0;width:3px;height:0;border-radius:3px;background:var(--nv-grad);box-shadow:0 0 12px rgba(243,201,101,.7);z-index:0;transition:height .3s ease}
 .aviso-conf{background:rgba(0,132,255,.1);border-color:var(--nv-ciano2);color:var(--nv-suave2)}
 .plano{background:var(--nv-painel);border-color:var(--nv-linha);color:var(--nv-texto);backdrop-filter:blur(8px)}
 .plano .p-selo{color:var(--nv-ciano)}
@@ -800,7 +800,7 @@ section.bloco .intro{color:var(--nv-suave)}
 .ligamos>p{color:var(--nv-suave)}
 .campo label{color:var(--nv-suave)}
 .campo input,.campo select{background:rgba(6,13,24,.85);border-color:var(--nv-linha);color:var(--nv-texto)}
-.campo input:focus,.campo select:focus{outline-color:rgba(77,225,255,.4);border-color:var(--nv-ciano)}
+.campo input:focus,.campo select:focus{outline-color:rgba(243,201,101,.4);border-color:var(--nv-ciano)}
 .horarios legend{color:var(--nv-suave)}
 .horarios span{border-color:var(--nv-linha);color:var(--nv-suave2)}
 .horarios input:checked+span{background:var(--nv-grad);color:#fff;border-color:transparent}
@@ -878,7 +878,7 @@ footer a{color:var(--nv-suave2)}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
 .stat-card{background:var(--nv-painel);border:1px solid var(--nv-linha);border-radius:20px;padding:30px 28px;backdrop-filter:blur(8px);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative;overflow:hidden}
 .stat-card:hover{transform:translateY(-4px);border-color:var(--nv-linha2);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(0,132,255,.18)}
-.stat-card.destaque{border-color:var(--nv-ciano);box-shadow:0 0 0 1px rgba(77,225,255,.35),0 18px 44px rgba(0,0,0,.5),0 0 38px rgba(0,132,255,.28)}
+.stat-card.destaque{border-color:var(--nv-ciano);box-shadow:0 0 0 1px rgba(243,201,101,.35),0 18px 44px rgba(0,0,0,.5),0 0 38px rgba(0,132,255,.28)}
 .stat-card.destaque .stat-num{font-size:clamp(3rem,5.4vw,4.2rem)}
 .stat-ic{width:62px;height:62px;border-radius:50%;background:var(--nv-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,132,255,.45);margin-bottom:18px}
 .stat-ic svg{width:29px;height:29px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -911,7 +911,7 @@ footer a{color:var(--nv-suave2)}
 .eco li{display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap}
 .eco li::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--nv-ciano);flex:none;opacity:.7}
 .eco a,.eco span.eco-nome{font-family:'Sora',sans-serif;font-weight:700;font-size:1.18rem;color:#fff;text-decoration:none;opacity:.92;transition:opacity .15s ease,color .15s ease,text-shadow .15s ease}
-.eco a:hover{opacity:1;color:var(--nv-ciano);text-shadow:0 0 18px rgba(77,225,255,.6)}
+.eco a:hover{opacity:1;color:var(--nv-ciano);text-shadow:0 0 18px rgba(243,201,101,.6)}
 
 /* ---------- SOLZINHO WHATSAPP FLUTUANTE (v6) ---------- */
 .sol-wa{position:fixed;right:20px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);z-index:90;display:flex;align-items:center;gap:0;text-decoration:none}
@@ -954,12 +954,12 @@ footer{background:transparent}
 .hero-mark{position:relative;width:min(232px,60vw);aspect-ratio:1;flex:none}
 .hm-glow{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle,rgba(245,185,66,.42),rgba(0,132,255,.22) 55%,transparent 72%);filter:blur(10px);animation:hmRespira 5.5s ease-in-out infinite}
 @keyframes hmRespira{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.09);opacity:1}}
-.hm-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(77,225,255,.35);pointer-events:none}
+.hm-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(243,201,101,.35);pointer-events:none}
 .hm-ring.r1{inset:0;border-style:dashed;animation:girar 36s linear infinite}
 .hm-ring.r2{inset:9%;border-color:rgba(0,132,255,.42);animation:girar 26s linear infinite reverse}
-.hm-ring.r3{inset:19%;border-color:rgba(77,225,255,.2);animation:girar 48s linear infinite}
+.hm-ring.r3{inset:19%;border-color:rgba(243,201,101,.2);animation:girar 48s linear infinite}
 .hm-sat{position:absolute;border-radius:50%;pointer-events:none}
-.hm-sat.s1{width:12px;height:12px;top:1%;left:50%;margin-left:-6px;background:var(--nv-grad);box-shadow:0 0 14px rgba(77,225,255,.9)}
+.hm-sat.s1{width:12px;height:12px;top:1%;left:50%;margin-left:-6px;background:var(--nv-grad);box-shadow:0 0 14px rgba(243,201,101,.9)}
 .hm-sat.s2{width:10px;height:10px;bottom:9%;left:5%;background:radial-gradient(circle at 35% 32%,var(--nv-sol2),var(--nv-sol));box-shadow:0 0 14px rgba(245,185,66,.9)}
 .hm-svg{position:absolute;inset:15%;width:70%;height:70%;filter:drop-shadow(0 0 26px rgba(245,185,66,.6));animation:girar 64s linear infinite}
 .brand-name{font-family:'Sora',sans-serif;font-size:clamp(3.2rem,10.5vw,6.6rem);font-weight:800;letter-spacing:.09em;line-height:1.02;color:#fff;text-shadow:0 6px 50px rgba(0,132,255,.35);margin-top:8px}
@@ -969,7 +969,7 @@ footer{background:transparent}
 .hero-ctas-c{justify-content:center;margin-top:36px}
 .scroll-hint{margin-top:50px;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--nv-linha2);display:flex;align-items:center;justify-content:center;animation:flutuar 3.5s ease-in-out infinite;text-decoration:none}
 .scroll-hint::after{content:"";width:10px;height:10px;border-right:2px solid var(--nv-ciano);border-bottom:2px solid var(--nv-ciano);transform:rotate(45deg) translate(-1px,-1px)}
-.scroll-hint:hover{border-color:var(--nv-ciano);box-shadow:0 0 18px rgba(77,225,255,.35)}
+.scroll-hint:hover{border-color:var(--nv-ciano);box-shadow:0 0 18px rgba(243,201,101,.35)}
 /* Painel do Vigia: explicação movida para abaixo da primeira tela */
 .painel-sec{padding:36px 0 4px}
 .painel-sec .painel{margin:0 auto;max-width:920px}
@@ -1068,7 +1068,7 @@ nav.menu .btn-wa-menu svg{width:18px;height:18px;fill:currentColor;margin-right:
 .scroll-hint{margin-top:26px;animation:flutuar 2.2s ease-in-out infinite;position:relative;z-index:2;background:rgba(8,18,36,.72)}
 /* --- Demonstração rodando espiando na dobra --- */
 .painel-sec{padding:18px 0 10px;margin-top:-6px}
-.painel-sec .painel{max-width:980px;border-radius:24px;box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 1px rgba(77,225,255,.08),0 0 60px rgba(0,132,255,.16)}
+.painel-sec .painel{max-width:980px;border-radius:24px;box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 1px rgba(243,201,101,.08),0 0 60px rgba(0,132,255,.16)}
 .painel .nota{transition:border-color .4s ease,background .4s ease,transform .4s ease;opacity:.72}
 .painel .nota.ativa{opacity:1;border-color:rgba(255,74,28,.65);background:rgba(255,74,28,.07);transform:translateX(4px)}
 .painel-topo{flex-wrap:wrap}
@@ -1306,8 +1306,8 @@ body.sem-movimento .quiz-popup{animation:none}
 .tg-btn.tg-pop{animation:tgPop .45s cubic-bezier(.22,.61,.21,1)}
 @keyframes tgPop{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-4deg)}65%{transform:scale(.95) rotate(3deg)}100%{transform:scale(1)}}
 .tony-guia .tg-img{width:66px;height:66px;display:block}
-.tony-guia .tg-balao{position:relative;flex:1;min-width:0;background:radial-gradient(1.5px 1.5px at 18% 22%,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 82% 14%,rgba(77,225,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 64% 84%,rgba(255,217,122,.85) 50%,transparent 51%),linear-gradient(155deg,rgba(26,54,98,.98),rgba(8,17,32,.98) 72%);color:#eef5ff;border:1.5px solid rgba(255,74,28,.8);border-radius:20px 20px 20px 6px;padding:15px 38px 13px 16px;font-size:.94rem;font-weight:650;line-height:1.45;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 34px rgba(255,74,28,.22),0 0 44px rgba(0,132,255,.14);cursor:pointer;overflow:hidden}
-.tony-guia .tg-balao::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--nv-marca,#ff4a1c),var(--nv-sol,#f5b942),var(--nv-ciano,#4de1ff))}
+.tony-guia .tg-balao{position:relative;flex:1;min-width:0;background:radial-gradient(1.5px 1.5px at 18% 22%,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 82% 14%,rgba(243,201,101,.9) 50%,transparent 51%),radial-gradient(2px 2px at 64% 84%,rgba(255,217,122,.85) 50%,transparent 51%),linear-gradient(155deg,rgba(26,54,98,.98),rgba(8,17,32,.98) 72%);color:#eef5ff;border:1.5px solid rgba(255,74,28,.8);border-radius:20px 20px 20px 6px;padding:15px 38px 13px 16px;font-size:.94rem;font-weight:650;line-height:1.45;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 34px rgba(255,74,28,.22),0 0 44px rgba(0,132,255,.14);cursor:pointer;overflow:hidden}
+.tony-guia .tg-balao::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--nv-marca,#ff4a1c),var(--nv-sol,#f5b942),var(--nv-ciano,#f3c965))}
 .tony-guia .tg-balao[hidden]{display:none}
 .tony-guia .tg-balao.tg-entra{animation:tgEntra .38s cubic-bezier(.22,.61,.21,1) both}
 @keyframes tgEntra{from{opacity:0;transform:translateY(12px) scale(.93)}to{opacity:1;transform:none}}
@@ -1431,7 +1431,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 .video-box{margin:0 auto;max-width:920px}
 .video-titulo{text-align:center;margin:0 0 6px;font-size:clamp(1.25rem,3vw,1.7rem)}
 .video-sub{text-align:center;margin:0 auto 16px;max-width:640px;opacity:.85}
-.video-player{position:relative;border-radius:24px;overflow:hidden;background:#0a1230;box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 1px rgba(77,225,255,.10),0 0 60px rgba(0,132,255,.14);aspect-ratio:16/9}
+.video-player{position:relative;border-radius:24px;overflow:hidden;background:#0a1230;box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 1px rgba(243,201,101,.10),0 0 60px rgba(0,132,255,.14);aspect-ratio:16/9}
 .video-player video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0a1230}
 .video-play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;padding:0;background:transparent;color:#fff;font:inherit}
 .video-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -1440,13 +1440,15 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 .video-play .vp-circ{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,74,28,.94);box-shadow:0 0 0 10px rgba(255,74,28,.22),0 18px 44px rgba(0,0,0,.5);animation:vpPulso 2.2s ease-in-out infinite}
 .video-play .vp-circ svg{width:34px;height:34px;fill:#fff;margin-left:5px}
 .video-play .vp-rotulo{font-weight:700;font-size:1.02rem;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.video-play:focus-visible{outline:3px solid #4de1ff;outline-offset:3px}
+.video-play:focus-visible{outline:3px solid #f3c965;outline-offset:3px}
 @keyframes vpPulso{0%,100%{box-shadow:0 0 0 8px rgba(255,74,28,.22),0 18px 44px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 18px rgba(255,74,28,.10),0 18px 44px rgba(0,0,0,.5)}}
 .video-nota{text-align:center;margin:12px auto 0;font-size:.86rem;opacity:.75}
 @media (prefers-reduced-motion:reduce){.video-play .vp-circ{animation:none}}
 </style>
+<style id="logo-brilho">.hero-mark{isolation:isolate}.hero-mark::before{content:"";position:absolute;inset:-34%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,122,40,.30) 0%,rgba(255,110,30,.16) 30%,rgba(255,100,20,.05) 52%,rgba(255,100,20,0) 70%);filter:blur(5px)}.btn-ouro{color:#241a02!important}.btn-ouro svg{stroke:#241a02}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tlg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3d12"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs></svg>
 
 <canvas id="cosmosCanvas" class="cosmos-canvas" aria-hidden="true"></canvas>
 
@@ -1455,7 +1457,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 <header class="topo">
   <div class="wrap topo-in">
     <a class="logo" href="#inicio" aria-label="TONALLI — página inicial">
-      <svg width="42" height="42" viewBox="0 0 64 64" role="img" aria-label="Símbolo TONALLI: três feixes de luz ascendentes em coral"><path fill="#ff4a1c" d="M 7.00 53.00 Q 7.00 57.00 11.00 57.00 L 13.00 57.00 Q 17.00 57.00 17.00 53.00 L 17.00 33.40 Q 17.00 31.00 14.94 32.23 L 9.06 35.77 Q 7.00 37.00 7.00 39.40 L 7.00 53.00 Z M 23.00 51.50 Q 23.00 55.50 27.00 55.50 L 31.00 55.50 Q 35.00 55.50 35.00 51.50 L 35.00 21.70 Q 35.00 19.30 32.94 20.53 L 25.06 25.27 Q 23.00 26.50 23.00 28.90 L 23.00 51.50 Z M 40.50 50.00 Q 40.50 54.00 44.50 54.00 L 51.50 54.00 Q 55.50 54.00 55.50 50.00 L 55.50 8.90 Q 55.50 6.50 53.44 7.73 L 42.56 14.27 Q 40.50 15.50 40.50 17.90 L 40.50 50.00 Z"/></svg>
+      <svg width="42" height="42" viewBox="0 0 64 64" role="img" aria-label="Símbolo TONALLI: três feixes de luz ascendentes em coral"><path fill="url(#tlg)" transform="translate(-7.9 -7.1) scale(.391)" d="M38 155V115.6Q38 112 47 107.5L65 97.8Q74 94.2 74 105V155Q74 164 65 164H47Q38 164 38 155ZM82 155V85.6Q82 82 91 77.5L109 67.8Q118 64.2 118 75V155Q118 164 109 164H91Q82 164 82 155ZM126 155V55.6Q126 52 135 47.5L153 37.8Q162 34.2 162 45V155Q162 164 153 164H135Q126 164 126 155Z"/></svg>
       <span><span class="nome">TON<em>ALLI</em></span><small>SISTEMAS E TECNOLOGIA</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPrincipal" aria-label="Abrir o menu completo"><i></i><i></i><i></i></button>
@@ -1478,7 +1480,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   <div class="wrap hero-brand-in">
     <div class="hero-mark" aria-hidden="true">
       <span class="hm-glow"></span>
-      <svg class="hm-svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff4a1c" d="M 7.00 53.00 Q 7.00 57.00 11.00 57.00 L 13.00 57.00 Q 17.00 57.00 17.00 53.00 L 17.00 33.40 Q 17.00 31.00 14.94 32.23 L 9.06 35.77 Q 7.00 37.00 7.00 39.40 L 7.00 53.00 Z M 23.00 51.50 Q 23.00 55.50 27.00 55.50 L 31.00 55.50 Q 35.00 55.50 35.00 51.50 L 35.00 21.70 Q 35.00 19.30 32.94 20.53 L 25.06 25.27 Q 23.00 26.50 23.00 28.90 L 23.00 51.50 Z M 40.50 50.00 Q 40.50 54.00 44.50 54.00 L 51.50 54.00 Q 55.50 54.00 55.50 50.00 L 55.50 8.90 Q 55.50 6.50 53.44 7.73 L 42.56 14.27 Q 40.50 15.50 40.50 17.90 L 40.50 50.00 Z"/></svg>
+      <svg class="hm-svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="url(#tlg)" transform="translate(-7.9 -7.1) scale(.391)" d="M38 155V115.6Q38 112 47 107.5L65 97.8Q74 94.2 74 105V155Q74 164 65 164H47Q38 164 38 155ZM82 155V85.6Q82 82 91 77.5L109 67.8Q118 64.2 118 75V155Q118 164 109 164H91Q82 164 82 155ZM126 155V55.6Q126 52 135 47.5L153 37.8Q162 34.2 162 45V155Q162 164 153 164H135Q126 164 126 155Z"/></svg>
     </div>
     <p class="brand-name" aria-label="TONALLI">TON<em>ALLI</em></p>
     <p class="brand-sub">SISTEMAS E TECNOLOGIA</p>
@@ -2106,7 +2108,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="f-marca"><svg width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Símbolo TONALLI: três feixes de luz ascendentes em coral"><path fill="#ff4a1c" d="M 7.00 53.00 Q 7.00 57.00 11.00 57.00 L 13.00 57.00 Q 17.00 57.00 17.00 53.00 L 17.00 33.40 Q 17.00 31.00 14.94 32.23 L 9.06 35.77 Q 7.00 37.00 7.00 39.40 L 7.00 53.00 Z M 23.00 51.50 Q 23.00 55.50 27.00 55.50 L 31.00 55.50 Q 35.00 55.50 35.00 51.50 L 35.00 21.70 Q 35.00 19.30 32.94 20.53 L 25.06 25.27 Q 23.00 26.50 23.00 28.90 L 23.00 51.50 Z M 40.50 50.00 Q 40.50 54.00 44.50 54.00 L 51.50 54.00 Q 55.50 54.00 55.50 50.00 L 55.50 8.90 Q 55.50 6.50 53.44 7.73 L 42.56 14.27 Q 40.50 15.50 40.50 17.90 L 40.50 50.00 Z"/></svg><span>TON<em>ALLI</em></span></div>
+        <div class="f-marca"><svg width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Símbolo TONALLI: três feixes de luz ascendentes em coral"><path fill="url(#tlg)" transform="translate(-7.9 -7.1) scale(.391)" d="M38 155V115.6Q38 112 47 107.5L65 97.8Q74 94.2 74 105V155Q74 164 65 164H47Q38 164 38 155ZM82 155V85.6Q82 82 91 77.5L109 67.8Q118 64.2 118 75V155Q118 164 109 164H91Q82 164 82 155ZM126 155V55.6Q126 52 135 47.5L153 37.8Q162 34.2 162 45V155Q162 164 153 164H135Q126 164 126 155Z"/></svg><span>TON<em>ALLI</em></span></div>
         <h3>TONALLI Sistemas e Tecnologia Ltda.</h3>
         <p>CNPJ 57.583.355/0001-78 · Belo Horizonte, MG<br>O Vigia NFS-e é o software da TONALLI. “Tonalli”, em uma língua antiga do México, significa sol e dia — é essa luz que os três feixes da marca carregam: cada nota vigiada, todos os dias. Nas demonstrações, usamos sempre dados de exemplo.</p>
       </div>
@@ -2150,7 +2152,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 
 <div class="modal-lgpd" id="modal-doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-titulo">
   <div class="modal-caixa">
-    <div class="modal-topo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff4a1c" d="M 7.00 53.00 Q 7.00 57.00 11.00 57.00 L 13.00 57.00 Q 17.00 57.00 17.00 53.00 L 17.00 33.40 Q 17.00 31.00 14.94 32.23 L 9.06 35.77 Q 7.00 37.00 7.00 39.40 L 7.00 53.00 Z M 23.00 51.50 Q 23.00 55.50 27.00 55.50 L 31.00 55.50 Q 35.00 55.50 35.00 51.50 L 35.00 21.70 Q 35.00 19.30 32.94 20.53 L 25.06 25.27 Q 23.00 26.50 23.00 28.90 L 23.00 51.50 Z M 40.50 50.00 Q 40.50 54.00 44.50 54.00 L 51.50 54.00 Q 55.50 54.00 55.50 50.00 L 55.50 8.90 Q 55.50 6.50 53.44 7.73 L 42.56 14.27 Q 40.50 15.50 40.50 17.90 L 40.50 50.00 Z"/></svg><h2 id="doc-titulo">Documentação</h2><button class="modal-fechar" type="button" data-fechar-doc aria-label="Fechar a documentação">✕</button></div>
+    <div class="modal-topo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path fill="url(#tlg)" transform="translate(-7.9 -7.1) scale(.391)" d="M38 155V115.6Q38 112 47 107.5L65 97.8Q74 94.2 74 105V155Q74 164 65 164H47Q38 164 38 155ZM82 155V85.6Q82 82 91 77.5L109 67.8Q118 64.2 118 75V155Q118 164 109 164H91Q82 164 82 155ZM126 155V55.6Q126 52 135 47.5L153 37.8Q162 34.2 162 45V155Q162 164 153 164H135Q126 164 126 155Z"/></svg><h2 id="doc-titulo">Documentação</h2><button class="modal-fechar" type="button" data-fechar-doc aria-label="Fechar a documentação">✕</button></div>
     <div class="modal-corpo" id="docCorpo"></div>
   </div>
 </div>
@@ -2286,7 +2288,7 @@ footer .creditos,footer .versao-notas,footer .nota-revisao{font-size:.58rem!impo
 
 <a class="sol-wa" href="https://wa.me/5531992952906?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20TONALLI%20sobre%20o%20Vigia%20NFS-e." target="_blank" rel="noopener" aria-label="Falar com a TONALLI no WhatsApp — botão com a marca da TONALLI e o selo do WhatsApp">
   <span class="sol-rotulo">Falar com a TONALLI</span>
-  <span class="sol-btn"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff4a1c" d="M 7.00 53.00 Q 7.00 57.00 11.00 57.00 L 13.00 57.00 Q 17.00 57.00 17.00 53.00 L 17.00 33.40 Q 17.00 31.00 14.94 32.23 L 9.06 35.77 Q 7.00 37.00 7.00 39.40 L 7.00 53.00 Z M 23.00 51.50 Q 23.00 55.50 27.00 55.50 L 31.00 55.50 Q 35.00 55.50 35.00 51.50 L 35.00 21.70 Q 35.00 19.30 32.94 20.53 L 25.06 25.27 Q 23.00 26.50 23.00 28.90 L 23.00 51.50 Z M 40.50 50.00 Q 40.50 54.00 44.50 54.00 L 51.50 54.00 Q 55.50 54.00 55.50 50.00 L 55.50 8.90 Q 55.50 6.50 53.44 7.73 L 42.56 14.27 Q 40.50 15.50 40.50 17.90 L 40.50 50.00 Z"/></svg><span class="wa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.7-.8-.2-.1-.4-.1-.6.1l-.8.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.1.2-.5.2-1 .2-1.1-.1-.1-.2-.2-.5-.3z"/></svg></span></span>
+  <span class="sol-btn"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path fill="url(#tlg)" transform="translate(-7.9 -7.1) scale(.391)" d="M38 155V115.6Q38 112 47 107.5L65 97.8Q74 94.2 74 105V155Q74 164 65 164H47Q38 164 38 155ZM82 155V85.6Q82 82 91 77.5L109 67.8Q118 64.2 118 75V155Q118 164 109 164H91Q82 164 82 155ZM126 155V55.6Q126 52 135 47.5L153 37.8Q162 34.2 162 45V155Q162 164 153 164H135Q126 164 126 155Z"/></svg><span class="wa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.7-.8-.2-.1-.4-.1-.6.1l-.8.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.1.2-.5.2-1 .2-1.1-.1-.1-.2-.2-.5-.3z"/></svg></span></span>
 </a>
 <div class="cta-fixo">
   <a class="btn btn-ouro" href="assets/multiverso.html">Entrar no Multiverso · quiz 2 min</a>
