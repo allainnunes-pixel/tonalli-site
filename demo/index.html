@@ -227,8 +227,9 @@ const ATO='Ato Conjunto RFB/CGIBS n. 7/2026 altera o n. 4/2026',pend=rejRef+' no
 const cal=(id,titulo,tipo,data,fonte,historico,falta)=>{const d=ateDia(data),fim=tipo==='fim-de-tolerancia';return{id,titulo,tipo,data,dias:d,situacao:d<0?(fim?'encerrado':'vigente'):(fim?'vigente':'proximo'),pronto:!falta||d<0,pendente:falta&&d>=0?pend:'',fonte,historico}};
 const calendario=[
  cal('TOL','Sem IBS/CBS a NFS-e ainda não é rejeitada pelo Sistema Nacional','fim-de-tolerancia','2026-12-31','https://www.contabeis.com.br/noticias/78630/nfs-e-veja-prazos-para-informar-ibs-e-cbs-em-2026/',[],false),
- cal('GER','IBS/CBS obrigatórios na NFS-e: serviços em geral, bens imateriais, condomínios e locações','obrigatoriedade','2027-01-01',FEN,[{de:'2026-12-01',para:'2027-01-01',ato:ATO}],true),
- cal('DEM','IBS/CBS obrigatórios na NFS-e: demais hipóteses','obrigatoriedade','2027-03-01',FEN,[{de:'2026-12-01',para:'2027-03-01',ato:ATO}],true),
+ cal('GER0','IBS/CBS obrigatórios na NFS-e: serviços sujeitos ao ISS da lista da LC 116','obrigatoriedade','2026-10-01','https://www.gov.br/nfse/pt-br/noticias/cgnfs-e-informa-ato-conjunto-rfb-cgibs-no-7-2026-atualiza-o-cronograma-de-obrigatoriedade-de-emissao-da-nfs-e-para-ibs-e-cbs',[],true),
+ cal('GER','IBS/CBS obrigatórios na NFS-e: bens imateriais, locações, condomínios e parte do Simples Nacional','obrigatoriedade','2027-01-01',FEN,[{de:'2026-12-01',para:'2027-01-01',ato:ATO}],true),
+ cal('DEM','IBS/CBS obrigatórios na NFS-e: plataformas digitais e demais casos do Simples Nacional','obrigatoriedade','2027-03-01',FEN,[{de:'2026-12-01',para:'2027-03-01',ato:ATO}],true),
  cal('CBS','CBS passa a valer de verdade (alíquota de referência menos 0,1 p.p.); PIS/Cofins extintos','informativo','2027-01-01','https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm',[],false)];
 const prox=calendario.find(c=>c.pendente);
 if(prox)geral('R16','Alta',prox.id,{texto:'Prazo da Reforma em '+prox.data.split('-').reverse().join('/')+': faltam '+prox.dias+' dia(s). Pendente: '+pend,familia:'Calendário',culpa:'Cliente',correcao:'Revisar os cadastros (NBS e cClassTrib) antes da data.'});
