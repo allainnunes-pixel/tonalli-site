@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mcffb5aVxZKshKmMBpnC279+oha8Bw6vpuVHjoytcXg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Demonstração do Vigia NFS-e, com empresas e notas inventadas."><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AJGIsFRUxuT93jrXXkQQBlBXrp7T6xBa2QgCc3Ygq2w='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Demonstração do Vigia NFS-e, com empresas e notas inventadas."><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vigia NFS-e · Centro de Comando</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22tcoral%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff3d12%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff8a3d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%22%23ff4a1c%22%20d%3D%22M%207.00%2053.00%20Q%207.00%2057.00%2011.00%2057.00%20L%2013.00%2057.00%20Q%2017.00%2057.00%2017.00%2053.00%20L%2017.00%2033.40%20Q%2017.00%2031.00%2014.94%2032.23%20L%209.06%2035.77%20Q%207.00%2037.00%207.00%2039.40%20L%207.00%2053.00%20Z%20M%2023.00%2051.50%20Q%2023.00%2055.50%2027.00%2055.50%20L%2031.00%2055.50%20Q%2035.00%2055.50%2035.00%2051.50%20L%2035.00%2021.70%20Q%2035.00%2019.30%2032.94%2020.53%20L%2025.06%2025.27%20Q%2023.00%2026.50%2023.00%2028.90%20L%2023.00%2051.50%20Z%20M%2040.50%2050.00%20Q%2040.50%2054.00%2044.50%2054.00%20L%2051.50%2054.00%20Q%2055.50%2054.00%2055.50%2050.00%20L%2055.50%208.90%20Q%2055.50%206.50%2053.44%207.73%20L%2042.56%2014.27%20Q%2040.50%2015.50%2040.50%2017.90%20L%2040.50%2050.00%20Z%22/%3E%3C/svg%3E">
 <style>
 :root{--bg:#060b13;--bg2:#081120;--card:rgba(16,32,58,.66);--card2:rgba(22,42,74,.72);--ln:rgba(233,188,79,.20);--ln2:rgba(233,188,79,.34);--t1:#eef5ff;--t2:#9db4d0;--t3:#8aa2c0;--pop:#0b1830;
@@ -9,24 +9,24 @@ html.claro{--bg:#f6f1e7;--bg2:#fbf8f1;--card:#fbf8f1;--card2:#ffffff;--ln:#ddd2b
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
 body{background:linear-gradient(180deg,var(--bg2),var(--bg) 60%) fixed;color:var(--t1);font:14.5px/1.5 'Manrope','Segoe UI',system-ui,sans-serif;min-height:100vh}
 html.claro body{background:var(--bg)}
-h1,h2,h3,.kpi b{font-family:'Sora',Manrope,'Segoe UI Variable Text','Segoe UI',sans-serif}
+h1,h2,h3,.kpi b{font-family:'Sora','Manrope',sans-serif}
 a{color:var(--goldtxt)}
 :focus-visible{outline:2px solid var(--gold3);outline-offset:2px}html.claro :focus-visible{outline-color:#8a6a12}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold2);color:#1a1204;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(8,17,32,.97);border-bottom:1px solid var(--ln);color:#eef5ff}
 .top:after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:1px;background:var(--grad);opacity:.6}
 .tlogo{display:flex;align-items:center;gap:11px;flex:none}.tlogo svg{flex:none}.tlogo svg path{fill:url(#tcoral)}
-.tlogo .nome{font-family:Sora,'Segoe UI Variable Display','Segoe UI',sans-serif;font-weight:800;font-size:1.22rem;letter-spacing:.14em;color:#eef5ff;line-height:1.1}
+.tlogo .nome{font-family:'Sora',sans-serif;font-weight:800;font-size:1.22rem;letter-spacing:.14em;color:#eef5ff;line-height:1.1}
 .tlogo .nome em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tlogo small{display:block;font-family:'IBM Plex Mono',Consolas,monospace;font-size:.58rem;letter-spacing:.18em;color:#9db4d0;font-weight:400}
+.tlogo small{display:block;font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.18em;color:#9db4d0;font-weight:400}
 .tsep{width:1px;height:34px;background:var(--ln);flex:none}
 .top h1{font-weight:700;font-size:18px;letter-spacing:-.015em;margin:0;color:#eef5ff}.top h1 span{color:#9db4d0;font-weight:400}
 .sp{flex:1}
 .live{display:flex;align-items:center;gap:8px;color:#9db4d0;font-size:12px}
 .dot{width:8px;height:8px;border-radius:50%;background:#34d399;flex:none}
-.base{font:500 11px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.06em;color:#f3dfae;border:1px solid rgba(233,188,79,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.pill-nl{background:rgba(201,151,28,.18);color:#f3dfae;border:1px solid rgba(233,188,79,.45);font:500 11px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap;cursor:pointer}
-button,select,.chip{font-family:Manrope,'Segoe UI Variable Text','Segoe UI',sans-serif;font-weight:700;font-size:13px;border-radius:11px;background:transparent;border:1px solid var(--btnbd);color:var(--t1);padding:7px 14px;cursor:pointer}
+.base{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#f3dfae;border:1px solid rgba(233,188,79,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill-nl{background:rgba(201,151,28,.18);color:#f3dfae;border:1px solid rgba(233,188,79,.45);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap;cursor:pointer}
+button,select,.chip{font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;border-radius:11px;background:transparent;border:1px solid var(--btnbd);color:var(--t1);padding:7px 14px;cursor:pointer}
 button:hover,select:hover,.chip:hover{border-color:var(--gold);background:var(--hov)}
 .top button{color:#eef5ff;border-color:rgba(233,188,79,.32)}.top button:hover{background:rgba(22,42,74,.9)}
 select option{background:var(--pop);color:var(--t1)}
@@ -43,7 +43,7 @@ select option{background:var(--pop);color:var(--t1)}
 .menu svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .menu a[aria-current=page] svg{stroke:var(--goldtxt)}
 .menu .mn{flex:1;min-width:0}
-.cnt{min-width:22px;text-align:center;font:700 11px 'IBM Plex Mono',Consolas,monospace;background:var(--gold2);color:#1a1204;border-radius:99px;padding:2px 7px}
+.cnt{min-width:22px;text-align:center;font:700 11px 'IBM Plex Mono',monospace;background:var(--gold2);color:#1a1204;border-radius:99px;padding:2px 7px}
 .cnt.c{background:var(--crit);color:#fff}
 .veu{display:none}
 main{min-width:0}main:focus{outline:none}
@@ -71,9 +71,9 @@ main{min-width:0}main:focus{outline:none}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:6px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;position:relative;min-width:0}
 html:not(.claro) .card{backdrop-filter:blur(8px)}
-.card h3{font:500 11px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtxt);margin:0 0 12px}
+.card h3{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtxt);margin:0 0 12px}
 .card p{margin:0 0 8px;color:var(--t2)}
-.sec{font:500 11px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin:20px 0 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.sec{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin:20px 0 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 .sec:first-of-type{margin-top:4px}.sec b{color:var(--goldtxt);font-weight:500}
 .s2,.gk{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
 .kpi{background:var(--card2);overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
@@ -90,7 +90,7 @@ svg text{fill:var(--t2);font-size:11px}
 .be{grid-template-columns:minmax(160px,46%) 1fr 54px}.lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb b{margin-right:6px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{font:500 11px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);text-align:left;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);text-align:left;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
 tr[data-al],tr[data-er]{cursor:pointer}tr[data-al]:hover td,tr[data-er]:hover td{background:var(--hov)}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
@@ -105,23 +105,23 @@ tr[data-al]:not(.lido) td{font-weight:600}tr.lido td{opacity:.62;font-weight:400
 .vazio{padding:18px 8px;color:var(--t3);text-align:center}
 .aviso{border:1px dashed var(--ln2);border-radius:12px;padding:12px 14px;color:var(--t2);background:var(--card)}
 .od{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border-left:4px solid var(--sc);cursor:pointer;transition:transform .15s}
-.od:hover{transform:translateY(-2px)}.od .n{font:800 20px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif;color:var(--sc)}.od.lido{opacity:.62}
+.od:hover{transform:translateY(-2px)}.od .n{font:800 20px 'Sora',sans-serif;color:var(--sc)}.od.lido{opacity:.62}
 .od .pt{font-weight:700;margin:2px 0}.od small{color:var(--t2)}
 .pl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;padding:6px 12px;margin:4px 8px 4px 0}
 .pl i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:11px;color:#0b0b0b}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.novo{font-size:10px;background:rgba(201,151,28,.2);color:var(--goldtxt);border:1px solid var(--ln2);border-radius:99px;padding:1px 8px;margin-left:6px;font-family:'IBM Plex Mono',Consolas,monospace}
+.novo{font-size:10px;background:rgba(201,151,28,.2);color:var(--goldtxt);border:1px solid var(--ln2);border-radius:99px;padding:1px 8px;margin-left:6px;font-family:'IBM Plex Mono',monospace}
 .xlsb{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:14px;background:#123c26;border:1px solid #1f6b43;color:#e9fff3}
 .xlsb:hover{background:#174a30;border-color:#21a366}.xlsb span{display:flex;flex-direction:column;line-height:1.15;text-align:left}.xlsb small{color:#7fe0ab;font-weight:500}
 html.claro .xlsb{background:#e3f4ea;color:#0e3b22;border-color:#7fc6a0}html.claro .xlsb small{color:#1d7a4a}
-#faixa{position:relative;z-index:97;background:repeating-linear-gradient(135deg,#ffc933 0 18px,#f2b400 18px 36px);color:#1a1300;font:700 13px Manrope,'Segoe UI Variable Text','Segoe UI',sans-serif;text-align:center;padding:6px 12px;letter-spacing:.3px}
+#faixa{position:relative;z-index:97;background:repeating-linear-gradient(135deg,#ffc933 0 18px,#f2b400 18px 36px);color:#1a1300;font:700 13px 'Manrope',sans-serif;text-align:center;padding:6px 12px;letter-spacing:.3px}
 #faixa[hidden]{display:none}
-.foot{color:var(--t3);font:400 10.5px 'IBM Plex Mono',Consolas,monospace;margin-top:18px}
+.foot{color:var(--t3);font:400 10.5px 'IBM Plex Mono',monospace;margin-top:18px}
 ul.lst{margin:0;padding-left:18px;color:var(--t2)}ul.lst li{margin:4px 0}
 #tip{position:fixed;pointer-events:none;background:var(--pop);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--t1);opacity:0;transition:opacity .1s;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:280px}
 .modal{position:fixed;inset:0;background:rgba(5,10,20,.72);z-index:98;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .mbox{background:var(--pop);color:var(--t1);border:1px solid var(--ln2);border-radius:18px;width:min(1100px,94vw);max-height:84vh;overflow:auto;padding:20px 24px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.mh b{font:700 18px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.mh b{font:700 18px 'Sora',sans-serif}
 .mb td:first-child{white-space:nowrap}
 .passos{margin:0;padding-left:20px}.passos li{margin:0 0 6px;line-height:1.45}.passos li::marker{color:var(--goldtxt);font-weight:700}
 #aprSair{display:none;position:fixed;top:14px;right:14px;z-index:70;background:var(--pop)}
@@ -147,7 +147,7 @@ body.apres .shell{grid-template-columns:1fr;max-width:1700px}body.apres .kpi b{f
  .card{padding:14px}.kpi b{overflow-wrap:anywhere}
  .tw{overflow:visible}table.fch,table.fch tbody,table.fch tr,table.fch td{display:block;width:100%}table.fch tr:has(th){display:none}
  table.fch tr{border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:0 0 10px}table.fch td{border:0;padding:5px 0;text-align:left;overflow-wrap:anywhere}
- table.fch td[data-l]::before{content:attr(data-l);display:block;font:500 10.5px 'IBM Plex Mono',Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:2px}
+ table.fch td[data-l]::before{content:attr(data-l);display:block;font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:2px}
  .mbox{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:0 14px 24px}.mh{position:sticky;top:0;background:var(--pop);padding:12px 0;z-index:2}
  #ddb:not(.fch),#ddb:not(.fch) tbody,#ddb:not(.fch) tr,#ddb:not(.fch) td{display:block;width:100%}#ddb:not(.fch) tr{border-bottom:1px solid var(--ln);padding:8px 0}#ddb:not(.fch) td{border:0;padding:2px 0;overflow-wrap:anywhere}
  .bcuida{display:block;width:100%;margin:8px 0 0}
@@ -155,7 +155,7 @@ body.apres .shell{grid-template-columns:1fr;max-width:1700px}body.apres .kpi b{f
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
-<div id="faixa" role="status">DEMONSTRAÇÃO · empresas, notas e números inventados · <a href="https://tonalli.com.br/" style="color:inherit">voltar ao site</a></div>
+<div id="faixa" role="status">DEMONSTRAÇÃO · empresas, notas e números inventados · <a href="/" style="color:inherit">voltar ao site</a></div>
 <header class="top"><button id="bMenu" type="button" aria-label="Abrir ou fechar o menu de guias" aria-expanded="false" aria-controls="menu">☰ Menu</button>
 <span class="tlogo" role="img" aria-label="TONALLI"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tcoral" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3d12"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path fill="#ff4a1c" d="M 7.00 53.00 Q 7.00 57.00 11.00 57.00 L 13.00 57.00 Q 17.00 57.00 17.00 53.00 L 17.00 33.40 Q 17.00 31.00 14.94 32.23 L 9.06 35.77 Q 7.00 37.00 7.00 39.40 L 7.00 53.00 Z M 23.00 51.50 Q 23.00 55.50 27.00 55.50 L 31.00 55.50 Q 35.00 55.50 35.00 51.50 L 35.00 21.70 Q 35.00 19.30 32.94 20.53 L 25.06 25.27 Q 23.00 26.50 23.00 28.90 L 23.00 51.50 Z M 40.50 50.00 Q 40.50 54.00 44.50 54.00 L 51.50 54.00 Q 55.50 54.00 55.50 50.00 L 55.50 8.90 Q 55.50 6.50 53.44 7.73 L 42.56 14.27 Q 40.50 15.50 40.50 17.90 L 40.50 50.00 Z"/></svg><span><span class="nome">TON<em>ALLI</em></span><small>SISTEMAS E TECNOLOGIA</small></span></span><i class="tsep" aria-hidden="true"></i><h1>Vigia NFS-e <span>· Centro de Comando</span></h1>
 <span class="sp"></span><span class="base" id="base" hidden></span><span class="live"><span class="dot"></span><span id="upd"></span></span><button class="pill-nl" id="nlh" type="button" hidden title="Alertas ainda não abertos"></button><button id="bApr" type="button" title="Tela cheia, só os números principais">Apresentação</button><button id="tema" type="button" aria-label="Alternar tema claro ou escuro">Tema claro</button></header>
@@ -252,7 +252,6 @@ const humano=t=>{if(t==null)return t;const u=[];return String(t).replace(/https?
  .replace(/\besta (no ar|cancelado|parado|fora)\b/g,'está $1')
  .replace(/[A-Za-z]+/g,w=>{const k=ACC[w.toLowerCase()];return !k||/[A-Z]/.test(w.slice(1))?w:(w[0]!==w[0].toLowerCase()?k[0].toUpperCase()+k.slice(1):k)})
  .replace(/\u0001(\d+)\u0001/g,(m,i)=>u[+i])};
-if(D.cuidados)D.alertas.forEach(a=>{if(Object.prototype.hasOwnProperty.call(D.cuidados,a.chave))a.cuida=D.cuidados[a.chave]});
 D.alertas.forEach(a=>{a.texto=humano(a.texto);a.correcao=humano(a.correcao)});D.errosRef.forEach(e=>{e.correcao=humano(e.correcao)});
 if(!D.versoes||typeof D.versoes!=='object')D.versoes={};
 window.D=D;
@@ -430,7 +429,7 @@ function vErros(f){const P=dadosP(f);
  if(!P.er)return semFonte('Não disponível nesta fonte de dados: o histórico de rejeições vem do banco do RM.');
  const L=agrupaErros(P.er),tot=L.reduce((x,e)=>x+e.qtd,0),mx=Math.max(1,...L.map(e=>e.qtd));
  return`<p class="t2" style="margin-top:0">Período ${br(P.a)} a ${br(P.b)}. Cada ocorrência é uma vez em que a prefeitura devolveu a nota com rejeição ou inconsistência; a mesma nota pode repetir.</p><div class="grid">`+
- `<div class="card s3"><h3>Ocorrências</h3><b style="font:800 34px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif">${fmt(tot)}</b><br><small class="mut">${fmt(L.length)} erro(s) diferente(s)</small></div>`+
+ `<div class="card s3"><h3>Ocorrências</h3><b style="font:800 34px Sora">${fmt(tot)}</b><br><small class="mut">${fmt(L.length)} erro(s) diferente(s)</small></div>`+
  `<div class="card s12"><h3>Erros do período</h3><div class="tw"><table>${th(['Código','Motivo','Como corrigir','De quem é','Ocorrências','Última'])}${L.map((e,i)=>`<tr data-er="${i}" tabindex="0"><td><b>${esc(e.cod||'—')}</b></td><td>${esc(e.motivo||e.msg)}</td><td class="t2">${esc(e.ref?e.ref.correcao:SEMREF)}</td><td>${esc(e.ref?e.ref.culpa:'A analisar')}</td><td class="r"><b>${fmt(e.qtd)}</b><div class="track" style="margin-top:4px;min-width:60px"><div class="fill" style="width:${e.qtd/mx*100}%;background:var(--crit)"></div></div></td><td>${br(e.ult)}</td></tr>`).join('')||`<tr><td colspan="6" class="vazio">Nenhuma rejeição no período.</td></tr>`}</table></div></div></div>`}
 
 const QR={doc_ausente:['Documento ausente','CPF/CNPJ em branco'],doc_invalido:['Documento com dígito inválido','CPF ou CNPJ que não passa na conferência dos dígitos'],doc_repetido:['Documento repetido','Mesmo CPF/CNPJ em mais de um cadastro'],nasc_ausente:['Nascimento ausente','Data de nascimento em branco'],end_incompleto:['Endereço incompleto','Rua, número, bairro, UF ou município em branco'],cep_invalido:['CEP ausente ou incompleto','CEP em branco ou sem 8 dígitos'],mun_inexistente:['Município inexistente','Município que não consta na tabela de municípios'],email_ausente:['E-mail ausente','E-mail em branco'],email_invalido:['E-mail com formato inválido','E-mail sem @ ou domínio, ou com espaço']};
@@ -445,10 +444,10 @@ function qSec(k,f){const Q=D.qualidade&&D.qualidade[k],d=QDEF[k];
  const lista=(Q.lista||[]).filter(r=>okE(r[0],r[1],f)&&(!sel.r||r[3].includes(sel.r)));
  const rotulo=id=>(k==='alunos'&&id==='doc_ausente')?'CPF ausente':(k==='alunos'&&id==='doc_invalido')?'CPF com dígito inválido':(k==='tomadores'&&id==='doc_ausente')?'CPF/CNPJ ausente':(k==='tomadores'&&id==='doc_invalido')?'CPF/CNPJ com dígito inválido':(QR[id]||[id])[0];
  return`<div class="sec"><b>${d.t}</b></div><p class="t2" style="margin:0 0 10px">${esc(d.crit)}</p><div class="grid">`+
- `<div class="card s3"><h3>Cadastros avaliados</h3><b style="font:800 32px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif">${fmt(A.total)}</b></div>`+
- `<div class="card s3"><h3>Com alguma pendência</h3><b style="font:800 32px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif;color:${A.comProblema?'var(--serious)':'var(--good)'}">${fmt(A.comProblema)}</b><br><small class="mut">${fpct(pct(A.comProblema,A.total))} dos avaliados</small></div>`+
- `<div class="card s3"><h3>Sem pendência</h3><b style="font:800 32px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif;color:var(--good)">${A.total?fpct(pct(ok,A.total)):'—'}</b><br><small class="mut">${fmt(ok)} cadastro(s)</small></div>`+
- (A.naoAvaliados?`<div class="card s3"><h3>Documento não avaliado</h3><b style="font:800 32px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif">${fmt(A.naoAvaliados)}</b><br><small class="mut">${esc(d.nao)}</small></div>`:'')+
+ `<div class="card s3"><h3>Cadastros avaliados</h3><b style="font:800 32px Sora">${fmt(A.total)}</b></div>`+
+ `<div class="card s3"><h3>Com alguma pendência</h3><b style="font:800 32px Sora;color:${A.comProblema?'var(--serious)':'var(--good)'}">${fmt(A.comProblema)}</b><br><small class="mut">${fpct(pct(A.comProblema,A.total))} dos avaliados</small></div>`+
+ `<div class="card s3"><h3>Sem pendência</h3><b style="font:800 32px Sora;color:var(--good)">${A.total?fpct(pct(ok,A.total)):'—'}</b><br><small class="mut">${fmt(ok)} cadastro(s)</small></div>`+
+ (A.naoAvaliados?`<div class="card s3"><h3>Documento não avaliado</h3><b style="font:800 32px Sora">${fmt(A.naoAvaliados)}</b><br><small class="mut">${esc(d.nao)}</small></div>`:'')+
  `<div class="card s6"><h3>Pendências por tipo</h3><div class="tw"><table>${th(['Pendência','O que conferimos','Cadastros','%'])}${ids.map(id=>`<tr><td><b>${esc(rotulo(id))}</b></td><td class="t2">${esc((QR[id]||['',''])[1])}</td><td class="r"><b>${fmt(A.r[id])}</b></td><td class="r">${fpct(pct(A.r[id],A.total))}</td></tr>`).join('')}</table></div></div>`+
  `<div class="card s6"><h3>Por coligada e filial</h3><div class="tw"><table>${th(['Empresa · filial','Avaliados','Com pendência','%'])}${grupos.map(g=>`<tr><td><div class="empresa"><b>${esc(nCol(g.col))}</b><small>${esc(nFil(g.col,g.fil))}</small></div></td><td class="r">${fmt(g.total)}</td><td class="r"><b>${fmt(g.comProblema)}</b></td><td class="r">${fpct(pct(g.comProblema,g.total))}</td></tr>`).join('')||`<tr><td colspan="4" class="vazio">Nenhum cadastro avaliado no filtro.</td></tr>`}</table></div><small class="mut">Um mesmo cadastro pode aparecer em mais de uma filial; o total ao lado conta cada cadastro uma vez.</small></div>`+
  `<div class="card s12"><h3>Lista para correção</h3><div class="tools"><select data-qsel="${k}" aria-label="Filtrar por pendência"><option value="">Todas as pendências</option>${ids.filter(id=>A.r[id]>0).map(id=>`<option value="${id}" ${sel.r===id?'selected':''}>${esc(rotulo(id))} (${fmt(A.r[id])})</option>`).join('')}</select><span class="mut">${fmt(Math.min(sel.n,lista.length))} de ${fmt(lista.length)}${Q.listaTotal>(Q.lista||[]).length?` · a lista traz os primeiros ${fmt((Q.lista||[]).length)} de ${fmt(Q.listaTotal)} cadastros com pendência`:''}</span></div>`+
@@ -467,7 +466,7 @@ function vCert(f){const C=Array.isArray(D.certificados)?certsF(f).slice().sort((
  `<div class="card s12"><h3>Pendências do ambiente</h3><div class="tw"><table>${th(['Gravidade','Regra','Empresa · filial','O que houve','Como corrigir'])}${A.map(a=>`<tr data-al="${esc(a.chave)}" class="${LIDO[a.chave]?'lido':''}" tabindex="0"><td>${sevPill(a)}</td><td>${esc(a.regra)}</td><td><div class="empresa"><b>${esc(nCol(a.coligada))}</b><small>${esc(nFil(a.coligada,a.filial))}</small></div></td><td>${esc(a.texto)}</td><td class="t2">${esc(a.correcao)}</td></tr>`).join('')||`<tr><td colspan="5" class="vazio">Nenhuma pendência de ambiente.</td></tr>`}</table></div></div></div>`}
 
 function cVersoes(v){const s=v.sit||{nome:'Não lida',cor:'av',motivo:'A versão do RM não veio nesta coleta.',acao:'Conferir no RM, em Ambiente, Sobre o RM.'},
- c=(tam,tit,num,sel,por,fazer,pe)=>`<div class="card ${tam}"><h3>${tit}</h3><b style="font:800 26px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif">${num}</b> ${sel}<p style="margin-top:10px"><b>Motivo:</b> ${esc(por)}</p><p><b>O que fazer:</b> ${esc(fazer)}</p><small class="mut">${esc(pe)}</small></div>`;
+ c=(tam,tit,num,sel,por,fazer,pe)=>`<div class="card ${tam}"><h3>${tit}</h3><b style="font:800 26px Sora">${num}</b> ${sel}<p style="margin-top:10px"><b>Motivo:</b> ${esc(por)}</p><p><b>O que fazer:</b> ${esc(fazer)}</p><small class="mut">${esc(pe)}</small></div>`;
  return c('s6','Versão do RM',esc(v.rm||'—'),pill(s.cor,esc(s.nome),s.motivo),s.motivo,s.acao,`Recomendada: ${v.rmRef||'—'} ou superior · atual: ${v.rmUltima||'—'}${v.conferido?' · tabela conferida em '+v.conferido:''}`)+
  c('s6','Versão do TSS','—',pill('av','Não lida','O Vigia ainda não lê a versão do TSS'),'O Vigia ainda não lê a versão do TSS. Ela é diferente da versão do RM.','Conferir no servidor do TSS, pasta bin/appserver: campo Release do console.log, ou appserver.ini.',`Mínima para a NFS-e Nacional: ${v.tssMin||'—'}`)}
 
@@ -479,8 +478,8 @@ function vReforma(){const C=D.calendario||[],v=D.versoes||{};
   return`<tr><td>${pill(est[0],est[1])}</td><td><b>${br(c.data)}</b><br><small class="mut">${quando}</small></td><td>${esc(c.titulo)} ${hist}${c.pendente?`<br><small class="t2">Pendente: ${esc(c.pendente)}</small>`:''}</td><td>${/^https?:\/\//i.test(c.fonte||'')?`<a href="${esc(c.fonte)}" target="_blank" rel="noopener">fonte</a>`:'—'}</td></tr>`}).join('');
  return`<p class="t2" style="margin-top:0">Acompanha os prazos da Reforma Tributária na NFS-e e a versão do sistema. Esta guia não confere valores de IBS/CBS.</p><div class="grid">`+
  cVersoes(v)+
- `<div class="card s6"><h3>Notas rejeitadas por motivo da Reforma</h3><b style="font:800 34px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif;color:${rej?'var(--crit)':'var(--good)'}">${fmt(rej)}</b><br><small class="mut">alertas abertos de rejeição ligados à Reforma</small></div>`+
- `<div class="card s6"><h3>Pendências da Reforma</h3><b style="font:800 34px Sora,'Segoe UI Variable Display','Segoe UI',sans-serif;color:${A.length?'var(--serious)':'var(--good)'}">${fmt(A.length)}</b><br><small class="mut">prazos e versão que pedem ação</small></div>`+
+ `<div class="card s6"><h3>Notas rejeitadas por motivo da Reforma</h3><b style="font:800 34px Sora;color:${rej?'var(--crit)':'var(--good)'}">${fmt(rej)}</b><br><small class="mut">alertas abertos de rejeição ligados à Reforma</small></div>`+
+ `<div class="card s6"><h3>Pendências da Reforma</h3><b style="font:800 34px Sora;color:${A.length?'var(--serious)':'var(--good)'}">${fmt(A.length)}</b><br><small class="mut">prazos e versão que pedem ação</small></div>`+
  `<div class="card s12"><h3>Calendário · situação em ${br(HOJE)}</h3>${C.length?`<div class="tw"><table>${th(['Sua situação','Data','Obrigação','Fonte'])}${rows}</table></div><small class="mut">Se o governo adiar um prazo, a data é atualizada pelo Vigia. Confirme sempre no ato oficial.</small>`:vazio('Calendário não carregado.')}</div>`+
  (A.length?`<div class="card s12"><h3>Pendências</h3><div class="tw"><table>${th(['Gravidade','Regra','O que houve','Como corrigir'])}${A.map(a=>`<tr data-al="${esc(a.chave)}" class="${LIDO[a.chave]?'lido':''}" tabindex="0"><td>${sevPill(a)}</td><td>${esc(a.regra)}</td><td>${esc(a.texto)}</td><td class="t2">${esc(a.correcao)}</td></tr>`).join('')}</table></div></div>`:'')+`</div>`}
 
@@ -532,7 +531,7 @@ function rota(foco){let id=(location.hash||'').slice(1);if(!GUIAS.some(g=>g.id==
 function refiltra(){salva();montaSelects();aplicaFiltros();render()}
 
 const tip=$('#tip');
-document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=esc(t.dataset.tip).replace(/&lt;(\/?b|br)&gt;/g,'<$1>');tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.opacity=0});
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.opacity=0});
 $('#fCol').onchange=e=>{S.col=e.target.value;S.fil='';refiltra()};
 $('#fFil').onchange=e=>{S.fil=e.target.value;if(S.fil)S.col=S.fil.split('|')[0];refiltra()};
 $$('.chip[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;S.sev.has(s)?S.sev.delete(s):S.sev.add(s);salva();aplicaFiltros();render()});

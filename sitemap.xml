@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://tonalli.com.br/</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/multiverso/</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/erros-rejeicao-nfse.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://tonalli.com.br/Politica_Privacidade.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://tonalli.com.br/Termos_de_Uso.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://tonalli.com.br/apresentacao/</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://tonalli.com.br/proposta/</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://tonalli.com.br/consultores/</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://tonalli.com.br/</loc></url>
+<url><loc>https://tonalli.com.br/vigia-nfse/</loc></url>
+<url><loc>https://tonalli.com.br/vigia-nfse/seguranca/</loc></url>
+<url><loc>https://tonalli.com.br/vigia-nfse/planos/</loc></url>
+<url><loc>https://tonalli.com.br/vigia-nfse/perguntas/</loc></url>
+<url><loc>https://tonalli.com.br/conteudo/</loc></url>
+<url><loc>https://tonalli.com.br/erros-rejeicao-nfse.html</loc></url>
+<url><loc>https://tonalli.com.br/reforma-tributaria-nfse/</loc></url>
+<url><loc>https://tonalli.com.br/quem-somos/</loc></url>
+<url><loc>https://tonalli.com.br/consultores/</loc></url>
+<url><loc>https://tonalli.com.br/contato/</loc></url>
+<url><loc>https://tonalli.com.br/Politica_Privacidade.html</loc></url>
+<url><loc>https://tonalli.com.br/Termos_de_Uso.html</loc></url>
+<url><loc>https://tonalli.com.br/multiverso/</loc></url>
 </urlset>
