@@ -90,3 +90,5 @@ figcaption{font-size:.92rem;color:var(--suave);margin-top:12px}.noite figcaption
 .sol-wa .sol-rotulo{max-width:0;overflow:hidden;white-space:nowrap;background:#128c4b;color:#fff;font-weight:800;font-size:.9rem;border-radius:999px;padding:10px 0;transition:max-width .3s ease,padding .3s ease,margin .3s ease}
 .sol-wa:hover .sol-rotulo,.sol-wa:focus-visible .sol-rotulo{max-width:230px;padding:10px 16px;margin-right:10px}
 @media(max-width:560px){.sol-wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.sol-wa .sol-btn{width:56px;height:56px}}
+@media(max-width:860px){.rod{padding-bottom:104px}}
+@media(max-width:600px){.priv:not([hidden])~.sol-wa{bottom:var(--priv,170px)}}
