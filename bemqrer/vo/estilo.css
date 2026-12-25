@@ -28,7 +28,7 @@ h2{font-size:clamp(2.200rem,9vw,4rem);line-height:1.080;color:var(--sol);text-wr
 .move .bandeiras i{animation:venta 2.400s ease-in-out infinite alternate}.move .bandeiras i:nth-child(3n){animation-duration:3.100s}.move .bandeiras i:nth-child(3n+1){animation-duration:2.700s;animation-delay:-1s}
 
 /* capa */
-#capa{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:14px;padding:146px 20px max(22px,env(safe-area-inset-bottom));text-align:center;background:var(--mata) var(--toalha)}
+#capa{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:14px;padding:146px 20px calc(env(safe-area-inset-bottom) + 38px);text-align:center;background:var(--mata) var(--toalha)}
 #capa::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,transparent 40%,rgba(4,18,12,.55));pointer-events:none}
 #capa>*{position:relative}
 #capa .bandeiras{position:absolute;top:58px}
@@ -51,6 +51,14 @@ h2{font-size:clamp(2.200rem,9vw,4rem);line-height:1.080;color:var(--sol);text-wr
 .regra{position:relative;max-width:760px;margin:auto;padding:96px 22px 46px}
 .regra p{margin-top:.8em;font-size:1.300rem}
 .manu{font-family:Capra,Georgia,serif;font-size:1.300rem;color:var(--rosa)}
+
+/* a musica: o palco da quermesse, com luzinha em volta */
+.regra{padding-top:142px}
+.regra .bandeiras{left:50%;right:auto;top:58px;width:100vw;translate:-50% 0}
+.palanque{margin:0 -8px 38px}
+.luzes{padding:18px;background:radial-gradient(circle,#fff8dc 0 2.300px,#f4b62f 3px 4.300px,rgba(244,182,47,.3) 5px,transparent 8.500px) 0 0/18px 18px round,var(--vinho);border-radius:5px;box-shadow:0 18px 30px -12px rgba(0,0,0,.75)}
+.palanque .m-aviso{margin:14px 8px 0;font-size:1.100rem}
+.palanque figcaption{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;margin:18px 8px 0;font-size:1.250rem;line-height:1.420;color:var(--rosa2)}
 
 /* o bingo */
 #bingo{position:relative;display:flex;flex-direction:column;gap:12px;max-width:1240px;margin:auto;padding:10px 14px 30px}
@@ -150,12 +158,14 @@ footer p{margin-top:18px}footer p a{display:inline-flex;align-items:center;min-h
 .miudo{max-width:38em;margin-inline:auto;font-size:1.050rem;line-height:1.450;color:#d5dccb}
 
 @media (max-height:700px) and (max-width:700px){#capa{padding-top:126px;gap:8px}.medalha{width:min(44vw,28svh)}}
+@media (max-height:640px) and (max-width:899px){#capa{gap:5px;padding-top:124px;padding-bottom:36px}.medalha{width:min(42vw,23svh)}.medalha img{border-width:5px;outline-width:3px;outline-offset:3px}#capa>p{font-size:1.120rem}#capa .botao{min-height:48px;padding:6px 28px 9px}}
 @media (min-width:900px){
   body{font-size:1.300rem}
   #capa{display:grid;grid-template:"t m" auto "p m" auto "b m" auto/1.250fr 1fr;justify-items:start;align-content:center;gap:26px clamp(30px,5vw,90px);padding:120px clamp(40px,8vw,140px) 40px;text-align:left}
   #capa h1{grid-area:t}.medalha{grid-area:m;align-self:center;justify-self:center;width:min(34vw,54svh)}#capa>p{grid-area:p;font-size:1.700rem}#abrir{grid-area:b}
   .dos{font-size:clamp(4rem,min(7.600vw,13svh),7.600rem)}.bolas b{--t:clamp(64px,min(8.400vw,15svh),128px)}
-  .regra{max-width:1000px;padding:150px 40px 70px}.regra p{max-width:32em;font-size:1.500rem}
+  .regra{display:grid;grid-template:auto auto auto auto/1fr 1.100fr;column-gap:64px;max-width:1240px;padding:190px 40px 80px}.regra p{max-width:32em;font-size:1.450rem}.regra>*{grid-column:1}
+  .palanque{grid-area:1/2/5/3;margin:0;align-self:center}.palanque figcaption{margin:20px 0 0}
   #bingo{--entra:-60vw;display:grid;grid-template:"p m" auto "p c" auto "p t" 1fr/1.200fr 1fr;gap:20px clamp(30px,4vw,70px);padding:20px 40px 60px;align-items:start}
   .palco{grid-area:p}.mesa{grid-area:m}.comando{grid-area:c;position:static;margin:0;padding:6px 0 0;background:none}#todas{grid-area:t;align-self:start;justify-self:center}
   .js #pedras:not(.lista)>li{--entra:-60vw}

@@ -16,7 +16,7 @@ h2{font-weight:700;font-size:clamp(2.700rem,12.500vw,5.600rem);line-height:.96;l
 
 /* capa: a porta com o quadro de ferramentas */
 #capa{perspective:1700px}
-#capa .folha{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);justify-items:center;align-items:center;gap:min(2.200svh,20px);padding:66px 18px max(24px,env(safe-area-inset-bottom));border:solid #6b4122;border-width:0 9px 9px;background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,150,.34),transparent 60%,rgba(40,18,4,.42)),var(--furos),var(--eucatex);transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#capa .folha{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);justify-items:center;align-items:center;gap:min(2.200svh,20px);padding:66px 18px calc(env(safe-area-inset-bottom) + 38px);border:solid #6b4122;--toca-fundo:#241c14;--toca-tinta:#f3e4b4;border-width:0 9px 9px;background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,150,.34),transparent 60%,rgba(40,18,4,.42)),var(--furos),var(--eucatex);transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #capa h1{padding:.22em .7em .26em;text-wrap:balance;font-weight:700;font-size:min(2.150rem,8.200vw,4.600svh);line-height:1.050;letter-spacing:-.01em;color:#fff;background:radial-gradient(circle at 10px 50%,#dfe4ea 0 3px,rgba(0,0,0,.5) 3.500px 4.500px,transparent 5px),radial-gradient(circle at calc(100% - 10px) 50%,#dfe4ea 0 3px,rgba(0,0,0,.5) 3.500px 4.500px,transparent 5px),linear-gradient(#3069cc,var(--azul2));border-radius:5px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 8px rgba(30,12,0,.5);text-align:center}
 .quadro{width:100%;height:100%;max-width:560px;overflow:visible}
 .quadro text{font:400 27px Pincel,cursive;fill:var(--tinta);transform:rotate(-3deg);transform-origin:322px 236px}
@@ -34,6 +34,17 @@ h2{font-weight:700;font-size:clamp(2.700rem,12.500vw,5.600rem);line-height:.96;l
 .abre>div{padding:34px 20px 64px}
 .abre h2{color:#ffa66f}
 .abre p{max-width:24em;margin-top:.85em;font-size:1.420rem;line-height:1.380}
+
+/* a musica: o radio da oficina, na chapa de eucatex */
+.radio{padding:20px 14px 28px;color:var(--tinta);background:radial-gradient(90% 120% at 50% 0,rgba(255,214,150,.36),transparent 70%),var(--furos),var(--eucatex);border:solid #6b4122;border-width:9px 0}
+.radio>.fita{margin:0 0 12px 2px;font-size:1.800rem;rotate:-2deg}
+.visor{padding:9px 9px 0;background:linear-gradient(#45454e,#1f1f24 22%);border-radius:9px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 14px 20px -8px rgba(40,18,0,.9)}
+.dial{display:block;width:100%;height:auto}
+.dial text{font:700 15px Barlow,sans-serif;fill:#f3e4b4;text-anchor:middle}
+.dial path{fill:none;stroke:#f3e4b4;stroke-width:1.500}.dial .agulha{stroke:#ff7a3a;stroke-width:3.500}
+.radio .m-aviso,.radio figcaption{margin:16px 4px 0;padding:14px 18px 16px;background:var(--papel);box-shadow:0 5px 9px rgba(60,30,0,.35)}
+.radio .m-aviso{padding:9px 18px 11px;font-size:1.150rem}
+.radio figcaption{font-size:1.300rem;line-height:1.340;rotate:.6deg}
 
 /* o gaveteiro */
 #gavetas{padding:34px 12px 26px;color:var(--tinta);background:linear-gradient(#eef2f4,var(--parede))}
@@ -159,8 +170,9 @@ footer p{margin-top:18px}footer p a{display:inline-flex;align-items:center;min-h
   #capa .folha{grid-template:1fr auto auto 1fr/minmax(0,5fr) minmax(0,7fr);column-gap:60px;row-gap:34px;padding:50px 60px;border-width:0 16px 16px}
   #capa h1{grid-area:1/1;align-self:end;font-size:min(4.200rem,4.600vw)}#capa .fita{grid-area:2/1;font-size:min(3rem,3.500vw)}#capa .puxador{grid-area:3/1}
   #capa .quadro{grid-area:1/2/5/3;max-width:none;max-height:76svh}
-  .abre{display:grid;grid-template-columns:7fr 5fr;align-items:center}
-  .abre img{height:min(92svh,900px)}.abre>div{padding:40px 60px}.abre p{font-size:1.700rem}
+  .abre{display:grid;grid-template:auto 1fr/7fr 5fr;align-items:start}
+  .abre img{grid-row:1/span 2;position:sticky;top:0;height:min(100svh,1000px)}.abre>div{padding:44px 48px 60px}.abre>div>p{font-size:1.600rem}.abre h2{font-size:min(5.600rem,6vw)}
+  .radio{padding:26px 34px 34px;border-width:0 0 9px 9px}
   #gavetas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:end;padding:90px max(40px,calc(50vw - 640px)) 80px}
   .movel,#bancada{width:100%;max-width:none}.vao{height:124px}.larga{height:138px}
   .gav{padding-block:18px 17px}.gav .fita,.caixa h3 .fita{font-size:1.500rem}.gav i{width:100px;height:21px}.larga .fita{font-size:2rem}#recado{font-size:1.800rem;top:30px;right:26px}

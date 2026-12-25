@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 var d = document, $ = function (i) { return d.getElementById(i); }, todos = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
-var F = window.BEMQRER || {}, calmo = Presente.calmo, G = Presente.gente, trilha = $('trilha');
+var F = window.BEMQRER || {}, calmo = Presente.calmo, G = Presente.gente;
 function aoVer(el, fn, limite) { if (!('IntersectionObserver' in window)) { fn(true); return; } new IntersectionObserver(function (e) { fn(e[e.length - 1].isIntersecting); }, { threshold: limite || .2 }).observe(el); }
 
 /* ---------- QR Codes: endereco certo onde quer que a pasta esteja ---------- */
@@ -31,9 +31,57 @@ todos('[data-qr]').forEach(function (q) { q.innerHTML = BemQR.svg(BemQR.endereco
 /* aberto direto do PC (dois cliques), pasta nao abre sozinha */
 if (location.protocol === 'file:') todos('a[href$="/"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href') + 'index.html'); });
 
+/* ---------- a musica: a lista de famosas e o tocador do YouTube. Cada musica tem uma lampada, e acende a que esta no tocador ---------- */
+var BULBO = '<svg class="bulbo" viewBox="0 -2 4 4" aria-hidden="true"><circle class="halo" cx="2" r="3.200" fill="url(#halo)"/><g transform="rotate(-90)"><path class="soq" d="M-.5-.4h1V1h-1z"/><path class="vid" d="M-.46.85C-1.200 1.450-1.250 3.100 0 3.150C1.250 3.100 1.200 1.450.46.850z"/></g></svg>';
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function cancao(m) { return m.nome + (m.de ? ', ' + m.de : ''); }
+function Radio(caixa, op) {
+  var quadro = caixa.querySelector('.musica'), lista = caixa.querySelector('.cordao'), capa = quadro.querySelector('.m-play'), som = Musica.nova(quadro, null), r = { som: som, atual: null, ouviu: false };
+  function acende() { todos('li', lista).forEach(function (l) { var esta = !!r.atual && r.atual.id === l.dataset.id; l.classList.toggle('esta', esta); l.firstChild.setAttribute('aria-pressed', String(esta)); }); }
+  function linha(m) { return '<li data-id="' + m.id + '"><button class="toca" type="button" aria-pressed="false">' + BULBO + '<span><b>' + esc(m.nome) + '</b>' + (m.de ? '<small>' + esc(m.de) + '</small>' : '') + '</span></button>' + (op.quero ? '<a class="quero-essa" href="#pedir">Quero essa</a>' : '') + '</li>'; }
+  /* o que esta escrito no lencol, antes de tocar e para quem ouve a tela */
+  r.poe = function (m) {
+    r.atual = m; quadro.classList.toggle('vazia', !m); if (m) { capa.querySelector('b').textContent = m.nome; capa.querySelector('span').textContent = (m.de ? m.de + ', ' : '') + 'no YouTube'; capa.setAttribute('aria-label', cancao(m) + '. Tocar pelo YouTube'); som.troca(m.id, cancao(m)); }
+    acende(); if (op.aoPor) op.aoPor(m); return r;
+  };
+  r.mostra = function (ms) { r.lista = ms; lista.innerHTML = ms.map(linha).join(''); acende(); return r; };
+  /* a do link colado entra perto de onde a pessoa colou: no fim da lista no celular, no alto dela no computador */
+  r.junta = function (m) { var outras = r.lista.filter(function (x) { return x.id !== m.id; }); return r.mostra(matchMedia('(min-width:960px)').matches ? [m].concat(outras) : outras.concat(m)); };
+  r.para = function () { if (!som.paused) { som.pause(); barras(); } return r; };
+  r.toca = function (m) {
+    if (r.atual && r.atual.id === m.id && !som.paused) return r.para();
+    if (!r.atual || r.atual.id !== m.id) r.poe(m); r.ouviu = true;
+    var q = som.tela.getBoundingClientRect(); if (q.top < 62 || q.bottom > innerHeight) op.aVista ? op.aVista() : quadro.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' });
+    som.play('vista'); return r;
+  };
+  lista.addEventListener('click', function (e) {
+    var l = e.target.closest('li'), m = l && r.lista.filter(function (x) { return x.id === l.dataset.id; })[0]; if (!m) return;
+    if (e.target.closest('.quero-essa')) op.quero(m); else r.toca(m);
+  });
+  som.addEventListener('play', function () { r.ouviu = true; barras(); }); som.addEventListener('pause', barras);
+  som.addEventListener('erro', function (n) {
+    barras(); if (r.atual && r.atual.colada) som.diz(n === 101 || n === 150 ? 'O YouTube não deixou esse vídeo tocar aqui. Tenta outra gravação da mesma música.' : n === 2 || n === 100 ? 'Não achei esse vídeo. Confere o link.' : 'Esse vídeo não abriu aqui.', true);
+    else som.diz('Essa não abriu aqui. Tenta outra.', true);
+  });
+  return r;
+}
+function barras() { [hero, teste].forEach(function (p) { if (p) p.barra(); }); }
+function tocando(r) { return function (m) { return !!(m && r.atual && r.atual.id === m.id && !r.som.paused); }; }
+var hero, teste, grupo = 'amor', radio = Radio($('radio'), {
+  quero: function (m) { radio.para(); pedida = m; form.elements.musica.value = cancao(m); mostra(); },
+  aVista: function () { $('radio').scrollIntoView({ block: 'start', behavior: calmo ? 'auto' : 'smooth' }); }
+});
+function abreGrupo(g) {
+  grupo = g; todos('[data-grupo]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.grupo === g)); }); radio.mostra(CANCOES[g]); if (!radio.ouviu) radio.poe(CANCOES[g][0]);
+}
+todos('[data-grupo]').forEach(function (b) { b.onclick = function () { abreGrupo(b.dataset.grupo); }; });
+abreGrupo('amor');
+/* saiu da parte das musicas, para de tocar: som sem botao a vista ninguem sabe desligar */
+aoVer($('musicas'), function (v) { if (!v) radio.para(); }, .05);
+
 /* ---------- abertura: o celular e o varal que passa por tras dele ---------- */
 var fone1 = $('fone1'), pausa = $('pausa'), parado = calmo, naTela = true, ordem = ['amor', 'mae', 'bicho'], agora = 'amor';
-var hero = Presente(fone1, G.amor, { som: trilha, aoTocar: function () { para(true); }, aoAcabar: function () { gente(ordem[(ordem.indexOf(agora) + 1) % 3]); } });
+hero = Presente(fone1, G.amor, { ouve: function (m) { if (tocando(radio)(m)) return radio.para(); abreGrupo(agora); radio.toca(m); }, tocando: tocando(radio), aoTocar: function () { para(true); }, aoAcabar: function () { gente(ordem[(ordem.indexOf(agora) + 1) % 3]); } });
 d.documentElement.classList.add('vivo');
 function para(sim) { parado = sim; pausa.setAttribute('aria-pressed', String(sim)); pausa.setAttribute('aria-label', sim ? 'Continuar o celular' : 'Pausar o celular'); hero.passeia(!sim && naTela); }
 function gente(q) { agora = q; $('abre-este').href = { amor: 'casal/', mae: 'mae/', bicho: 'pet/' }[q] + (location.protocol === 'file:' ? 'index.html' : ''); todos('[data-quem]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.quem === q)); }); hero.apaga().troca(G[q]); setTimeout(function () { hero.acende().passeia(!parado && naTela); }, 420); }
@@ -73,20 +121,25 @@ estica(); addEventListener('load', estica); if (d.fonts && d.fonts.ready) d.font
 var espera; addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(function () { estica(); hero.refaz(); teste.refaz(); ceuPeca(); }, 160); });
 setTimeout(function () { varal.classList.add('aceso'); setTimeout(function () { hero.acende().passeia(!parado); }, calmo ? 0 : antes * 110); }, calmo ? 0 : 800);
 aoVer(fone1, function (v) { naTela = v; hero.passeia(v && !parado); });
-(function () { var t = d.querySelector('.topo'), f = function () { t.classList.toggle('desceu', scrollY > 24 + (d.querySelector('.previa').offsetHeight || 0)); }; addEventListener('scroll', f, { passive: true }); f(); })();
+(function () { var t = d.querySelector('.topo'), f = function () { t.classList.toggle('desceu', scrollY > 24 + d.querySelector('.previa').offsetHeight + $('faixa-ano').offsetHeight); }; addEventListener('scroll', f, { passive: true }); f(); })();
 
-/* ---------- a trilha: um som so, dois botoes ---------- */
-var ouvir = $('ouvir'), onda = ouvir.querySelector('.onda');
-/* desenho do volume de cada gravacao (40 barras, base 36) e a duracao em segundos */
-var FAIXAS = { casal: ['npirpkrvluvmuvtsuksturqarontrhqxpzvke610', 96], mae: ['2403dkjgbddga9a31hfli0zjdghbjahahheib663', 166], pedido: ['jkoghqtkpovrxtyvrxqvwwrvzouxsrwrzzwwojb0', 117], amigos: ['hjkjokivuswxutzuvzxvvuwwvwvspvuuoljlllm0', 135] }, faixa = 'casal';
-function desenhaOnda() { onda.innerHTML = FAIXAS[faixa][0].split('').map(function (c, i) { return '<i style="--h:' + Math.round(14 + parseInt(c, 36) * 2.45) + '%;--i:' + i + '"></i>'; }).join(''); }
-desenhaOnda();
-function toca() { trilha.dono = ouvir; trilha.volume = .8; var r = trilha.play(); if (r && r.catch) r.catch(function () {}); }
-todos('[data-faixa]').forEach(function (b) { b.onclick = function () { if (faixa !== b.dataset.faixa) { faixa = b.dataset.faixa; trilha.src = faixa + '/trilha.m4a'; desenhaOnda(); todos('[data-faixa]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); } toca(); }; });
-ouvir.onclick = function () { if (trilha.paused) toca(); else trilha.pause(); };
-function botoesDoSom() { var toca = !trilha.paused; ouvir.setAttribute('aria-pressed', String(toca)); todos('.tocador').forEach(function (b) { b.setAttribute('aria-pressed', String(toca && trilha.dono !== ouvir && b.closest('.fone') === trilha.dono.caixa)); }); }
-trilha.addEventListener('play', botoesDoSom); trilha.addEventListener('pause', botoesDoSom);
-trilha.addEventListener('timeupdate', function () { var n = trilha.currentTime / (trilha.duration || FAIXAS[faixa][1]) * onda.children.length; [].forEach.call(onda.children, function (b, i) { b.classList.toggle('foi', i < n); }); });
+/* ---------- o link que a pessoa cola ---------- */
+function idDoYouTube(t) { var m = t.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:\S*?&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i); return m ? m[1] : ''; }
+$('colar').onsubmit = function (e) {
+  e.preventDefault(); var x = $('c-link').value.trim(), id = idDoYouTube(x), n = $('n-colar'), a; n.textContent = ''; n.classList.toggle('ruim', !id);
+  if (id) { $('c-link').value = ''; $('c-link').blur(); folhaVolta(); if (radio.atual && radio.atual.id === id && !radio.som.paused) return; var m = radio.lista.filter(function (y) { return y.id === id; })[0] || { id: id, nome: 'A música do seu link', de: '', colada: true }; if (m.colada) radio.junta(m); radio.toca(m); return; }
+  if (!x) { n.textContent = 'Falta o link. No YouTube, toca em Compartilhar e depois em Copiar link.'; return; }
+  n.textContent = (/spotify|deezer|apple\.com/i.test(x) ? 'Aqui só toca do YouTube. Procura a mesma música lá' : 'Isso não parece link do YouTube. Lá, toca em Compartilhar e depois em Copiar link') + '. Se preferir, '; a = d.createElement('a'); a.href = '#pedir'; a.textContent = 'escreve o nome no pedido'; n.append(a, '.');
+  a.onclick = function () { pedida = null; form.elements.musica.value = x.slice(0, 160); mostra(); };
+};
+/* enquanto a pessoa escreve, o lencol solta do alto da tela: no celular o teclado ja ocupa metade */
+/* enquanto a pessoa cola, a folha do tocador sai da frente. So volta quando o toque termina: antes disso ela cobriria o botao Tocar no celular baixo */
+var voltaFolha = 0;
+function folhaVolta() { clearTimeout(voltaFolha); $('radio').classList.remove('colando'); }
+$('colar').addEventListener('focusin', function () { clearTimeout(voltaFolha); $('radio').classList.add('colando'); });
+$('colar').addEventListener('focusout', function () { clearTimeout(voltaFolha); voltaFolha = setTimeout(folhaVolta, 400); });
+/* o nome verdadeiro do video so da pra saber depois que ele abre */
+radio.som.addEventListener('play', function () { var m = radio.atual, t = m && m.colada && radio.som.titulo; if (t && t !== m.nome) { m.nome = t; radio.mostra(radio.lista); } });
 
 /* ---------- agora com voces ---------- */
 var CAPITAIS = 'Aracaju,-10.91,-37.07,Maceio;Belém,-1.46,-48.49,Belem;Belo Horizonte,-19.92,-43.94;Boa Vista,2.82,-60.67,Boa_Vista;Brasília,-15.79,-47.88;Campo Grande,-20.47,-54.62,Campo_Grande;Cuiabá,-15.6,-56.1,Cuiaba;Curitiba,-25.43,-49.27;Florianópolis,-27.59,-48.55;Fortaleza,-3.73,-38.52,Fortaleza;Goiânia,-16.69,-49.25;João Pessoa,-7.12,-34.86,Fortaleza;Macapá,.03,-51.07,Belem;Maceió,-9.67,-35.74,Maceio;Manaus,-3.12,-60.02,Manaus;Natal,-5.79,-35.21,Fortaleza;Palmas,-10.18,-48.33,Araguaina;Porto Alegre,-30.03,-51.23;Porto Velho,-8.76,-63.9,Porto_Velho;Recife,-8.05,-34.88,Recife;Rio Branco,-9.97,-67.81,Rio_Branco;Rio de Janeiro,-22.91,-43.17;Salvador,-12.97,-38.5,Bahia;São Luís,-2.53,-44.3,Fortaleza;São Paulo,-23.55,-46.63;Teresina,-5.09,-42.8,Fortaleza;Vitória,-20.32,-40.34'.split(';').map(function (c) { c = c.split(','); return [c[0], +c[1], +c[2], 'America/' + (c[3] || 'Sao_Paulo')]; });
@@ -112,15 +165,18 @@ var TIPOS = {
   outra: { rotulo: 'Faz', data: 'Qual foi o dia importante?', para: 'Nome de quem vai ganhar', ceuFrase: NOITE, fim: 'Era isso que eu queria te falar.', pedido: 'outra pessoa',
     ideias: ['Eu podia ter mandado um áudio. Achei pouco.', 'Você fez uma coisa por mim e nem lembra. Eu lembro o dia e a roupa.', 'Tem gente que muda a semana da gente num cafezinho. Foi numa quinta.'] }
 };
-var ft = $('teste'), PASSOS = ['quem', 'nomes', 'data', 'fotos', 'frase', 'pronto'], passo = 0, vazio = { quem: 'amor', foto: 'n', luz: CENARIO.noite.luz, alt: CENARIO.noite.alt, titulo: 'Faltam vocês.', sub: CENARIO.noite.vaga, rotulo: 'Juntos há', desde: '2023-08-19', hora: '00:00', horaCeu: '21:00', lugar: Presente.BH, legendas: ['uma foto sua aqui', 'outra aqui', 'e a preferida aqui'], carta: '', fim: 'Era isso.' };
-var teste = Presente($('fone2'), vazio, { som: trilha, aoTocar: function () { teste.passeia(false); }, aoFechar: function () { teste.passeia(true); $('cheia').focus(); } }).acende();
-hero.caixa = fone1; teste.caixa = $('fone2');
+var ft = $('teste'), PASSOS = ['quem', 'nomes', 'data', 'fotos', 'frase', 'musica', 'pronto'], ULTIMO = PASSOS.length - 1, passo = 0, vazio = { quem: 'amor', foto: 'n', luz: CENARIO.noite.luz, alt: CENARIO.noite.alt, titulo: 'Faltam vocês.', sub: CENARIO.noite.vaga, rotulo: 'Juntos há', desde: '2023-08-19', hora: '00:00', horaCeu: '21:00', lugar: Presente.BH, legendas: ['uma sua aqui', 'outra aqui', 'e a preferida aqui'], carta: '', fim: 'Era isso.' };
+var radioT = Radio($('tmusica'), { aoPor: function (m) { $('testar').classList.toggle('com-musica', !!m); if (teste) teste.leve({ musica: m }); } }), grupoT = '';
+teste = Presente($('fone2'), vazio, { ouve: function (m) { radioT.toca(m); }, tocando: tocando(radioT), aoTocar: function () { teste.passeia(false); }, aoFechar: function () { teste.passeia(true); $('cheia').focus(); } }).acende();
+/* as famosas mudam com a pessoa. Trocou de pessoa, a musica escolhida cai fora */
+function famosas() { var g = { amigo: 'amigos', outra: 'todos' }[valor('tquem')] || valor('tquem') || 'amor'; if (g === grupoT) return; grupoT = g; radioT.para().poe(null).mostra(CANCOES[g].slice(0, 6)); }
+aoVer($('testar'), function (v) { if (!v) radioT.para(); }, .05);
 function campo(n) { return ft.elements[n]; }
 function valor(n) { return campo(n).value.trim(); }
 function tipo() { return TIPOS[valor('tquem')] || TIPOS.amor; }
 function cenario() { return CENARIO[tipo().cena || 'noite']; }
 function lampadas(svg, n, i0) { svg.innerHTML = fio([[-6, 8], [130, 30], [270, 30], [406, 6]], Array.apply(0, { length: n }).map(function (_, i) { return .1 + i * .8 / (n - 1); }), 5.6, 5.6, i0 || 0, 2); }
-lampadas($('luzes'), 5);
+lampadas($('luzes'), ULTIMO);
 todos('#luzes .lamp').forEach(function (l) { l.style.setProperty('--i', 0); });
 $('tlugar').innerHTML = CAPITAIS.map(function (c, i) { return '<option value="' + i + '"' + (c[0] === 'Belo Horizonte' ? ' selected' : '') + '>' + c[0] + '</option>'; }).join('');
 campo('tdata').max = new Date(Date.now() - 108e5).toISOString().slice(0, 10);
@@ -138,16 +194,19 @@ function pessoa() {
 }
 function erro(p, t) { var n = p.querySelector('.nota'); if (!n.dataset.antes) n.dataset.antes = n.textContent; n.textContent = t || n.dataset.antes; n.classList.toggle('ruim', !!t); }
 function mostraPasso(n, foco) {
-  passo = n; todos('[data-passo]', ft).forEach(function (f) { f.hidden = f.dataset.passo !== PASSOS[n]; });
+  passo = n; var p = PASSOS[n]; todos('[data-passo]', ft).forEach(function (f) { f.hidden = f.dataset.passo.split(' ').indexOf(p) < 0; }); if (p === 'musica') famosas(); else if (p !== 'pronto') radioT.para(); if (p === 'pronto' && !radioT.atual) $('tmusica').hidden = true;
+  $('testar').classList.toggle('na-musica', p === 'musica'); $('testar').classList.toggle('no-pronto', p === 'pronto');
   todos('#luzes .lamp').forEach(function (l, i) { l.parentNode === $('luzes') && l.classList.toggle('ligada', i < n); });
-  $('quantas').textContent = n === 0 ? 'Nenhuma luz acesa ainda' : n === 1 ? '1 luz acesa, faltam 4' : n < 5 ? n + ' luzes acesas, falta' + (n === 4 ? ' 1' : 'm ' + (5 - n)) : 'As 5 luzes acesas';
-  $('tvolta').hidden = n === 0; $('tvolta').textContent = n === 5 ? 'Mudar alguma coisa' : 'Voltar'; $('tsegue').hidden = n === 5; $('tsegue').textContent = n === 4 ? 'Acender' : 'Próxima';
+  $('quantas').textContent = n === 0 ? 'Nenhuma luz acesa ainda' : n === 1 ? '1 luz acesa, faltam ' + (ULTIMO - 1) : n < ULTIMO ? n + ' luzes acesas, falta' + (n === ULTIMO - 1 ? ' 1' : 'm ' + (ULTIMO - n)) : 'As ' + ULTIMO + ' luzes acesas';
+  $('tvolta').hidden = n === 0; $('tvolta').textContent = n === ULTIMO ? 'Mudar alguma coisa' : 'Voltar'; $('tsegue').hidden = n === ULTIMO; $('tsegue').textContent = n === ULTIMO - 1 ? 'Acender' : 'Próxima';
   if (foco) naPergunta();
 }
-/* no celular a tela para com o presente em cima e a pergunta embaixo; no computador os dois ja cabem */
+/* no celular a tela para com o presente em cima e a pergunta embaixo; no computador desce so o bastante pra aparecerem os botoes */
 function naPergunta(vem) {
-  var alvo = ft.querySelector('[data-passo="' + PASSOS[passo] + '"]').querySelector('legend,h3'), y = d.querySelector('.bancada').getBoundingClientRect().top; alvo.tabIndex = -1; alvo.focus({ preventScroll: true });
-  if (innerWidth < 960 && Math.abs(y - 68) > (vem ? 4 : 30)) scrollTo({ top: scrollY + y - 68, behavior: calmo ? 'auto' : 'smooth' });
+  var q = ft.querySelector('[data-passo="' + PASSOS[passo] + '"]'), alvo = q.querySelector('legend,h3') || q, y = d.querySelector('.bancada').getBoundingClientRect().top; alvo.tabIndex = -1; alvo.focus({ preventScroll: true });
+  if (innerWidth < 960) { if (Math.abs(y - 68) > (vem ? 4 : 30)) scrollTo({ top: scrollY + y - 68, behavior: calmo ? 'auto' : 'smooth' }); return; }
+  var alto = alvo.getBoundingClientRect().top - 96, falta = $('anda').getBoundingClientRect().bottom + 22 - innerHeight, k = alto < 0 ? alto : Math.max(0, Math.min(alto, falta));
+  if (k) scrollBy({ top: k, behavior: calmo ? 'auto' : 'smooth' });
 }
 todos('a[href="#testar"]').forEach(function (a) { a.addEventListener('click', function (e) { if (innerWidth < 960) { e.preventDefault(); naPergunta(true); } }); });
 if (location.hash === '#testar') addEventListener('load', function () { setTimeout(function () { naPergunta(true); }, 60); });
@@ -157,12 +216,12 @@ function segue() {
   if (p === 'nomes') teste.leve(textos(), 'capa');
   if (p === 'data') { var x = campo('tdata').value; if (!x) return erro(caixa, 'Falta o dia. Se não lembrar, chuta: dá pra mudar depois.'); if (x > campo('tdata').max || x < '1920-01-01') return erro(caixa, 'Essa data não deu certo. Confere o ano.'); erro(caixa); doDia('ceu'); }
   if (p === 'fotos') teste.vai('carta');
-  if (p === 'frase') { teste.passeia(false).apaga().vai('capa'); setTimeout(function () { teste.acende().passeia(true); }, calmo ? 0 : 650); }
+  if (p === 'musica') { teste.passeia(false).apaga().vai('capa'); setTimeout(function () { teste.acende().passeia(true); }, calmo ? 0 : 650); }
   mostraPasso(passo + 1, true);
 }
 function doDia(cena) { var x = campo('tdata').value; if (!x || x > campo('tdata').max || x < '1920-01-01') return; var t = textos(); t.desde = x; t.lugar = CAPITAIS[+valor('tlugar')]; teste.leve(t, cena); if (cena === 'ceu') teste.vai('ceu'); }
-ft.onsubmit = function (e) { e.preventDefault(); if (passo < 5) segue(); };
-$('tvolta').onclick = function () { teste.passeia(false).acende(); if (passo === 5) teste.vai('capa'); mostraPasso(passo === 5 ? 0 : passo - 1, true); };
+ft.onsubmit = function (e) { e.preventDefault(); if (passo < ULTIMO) segue(); };
+$('tvolta').onclick = function () { teste.passeia(false).acende(); if (passo === ULTIMO) teste.vai('capa'); mostraPasso(passo === ULTIMO ? 0 : passo - 1, true); };
 todos('.fichas label', ft.querySelector('[data-passo=quem]')).forEach(function (l) { l.addEventListener('click', function (e) { if (e.target.tagName !== 'INPUT' || e.detail) setTimeout(function () { if (passo === 0) segue(); }, 180); }); });
 campo('tquem').forEach(function (r) { r.addEventListener('change', pessoa); });
 ['tde', 'tpara'].forEach(function (n) { campo(n).addEventListener('input', function () { teste.leve(textos(), 'capa'); }); });
@@ -192,14 +251,28 @@ $('tfotos').onchange = function () {
 todos('[name=tvaral]').forEach(function (r) { r.onchange = function () { teste.passeia(false).muda({ varal: r.value }, 'capa'); teste.passeia(true); }; });
 $('cheia').onclick = function () { teste.cheia(true); };
 d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('fone2').classList.contains('cheia')) teste.cheia(false); });
-aoVer($('fone2'), function (v) { if (passo === 5 && !$('fone2').classList.contains('cheia')) teste.passeia(v); });
+aoVer($('fone2'), function (v) { if (passo === ULTIMO && !$('fone2').classList.contains('cheia')) teste.passeia(v); });
 
-/* ---------- exemplos: cada celular mostra as tres telas uma vez quando aparece ---------- */
-todos('.vitrine').forEach(function (v) {
-  var relogios = [], viu = false;
-  function roda() { relogios.forEach(clearTimeout); relogios = []; if (calmo) return; [1, 2, 0].forEach(function (k, n) { relogios.push(setTimeout(function () { v.style.setProperty('--k', k); }, 1500 * (n + 1))); }); }
+/* ---------- exemplos: cada celular mostra as tres telas uma vez quando aparece. So troca para foto que ja chegou, senao a tela ficaria preta na internet lenta ---------- */
+todos('.vitrine:not(.abajur)').forEach(function (v) {
+  var relogios = [], viu = false, fotos = v.querySelectorAll('img');
+  function roda() { relogios.forEach(clearTimeout); relogios = []; if (calmo) return; fotos.forEach(function (f) { f.loading = 'eager'; }); [1, 2, 0].forEach(function (k, n) { relogios.push(setTimeout(function () { if (fotos[k].naturalWidth) v.style.setProperty('--k', k); }, 1500 * (n + 1))); }); }
   aoVer(v, function (s) { if (s && !viu) { viu = true; roda(); } }, .55); v.parentNode.addEventListener('mouseenter', roda); v.parentNode.addEventListener('focus', roda);
 });
+
+/* ---------- o presente de verdade: o endereco mora no config.js, e desligado la nao sobra nem o link ---------- */
+if (F.exemploReal.ligado) {
+  todos('[data-real]').forEach(function (a) { a.href = F.exemploReal.link; });
+  (function (s) { s.add(new Option('da Duda, com o abajur'), s.options[1]); })(d.querySelector('[name=jeito]'));
+}
+
+/* ---------- cartao de Ano Novo: doze luzes no alto, como no cartao. O pedido e pelo Instagram, quando ele existir no config.js ---------- */
+(function () {
+  var s = $('fio-ano'), DOZE = Array.apply(0, { length: 12 }).map(function (_, i) { return .05 + i * .9 / 11; }); if (!s.clientWidth) return;
+  function estende() { var W = s.clientWidth, g = innerWidth >= 960; s.setAttribute('viewBox', '0 0 ' + W + ' 110'); s.innerHTML = fio([[-12, 16], [W * .3, g ? 92 : 56], [W * .7, g ? 92 : 56], [W + 12, 10]], DOZE, g ? 7.5 : 4.4, g ? 7.5 : 4.4, 0, g ? 2.6 : 2); }
+  estende(); addEventListener('resize', estende); aoVer(s, function (v) { if (v) s.classList.add('aceso'); }, .6);
+  if (F.instagram) { var a = d.createElement('a'); a.className = 'botao ouro'; a.href = 'https://www.instagram.com/' + F.instagram + '/'; a.rel = 'noopener'; a.textContent = 'Pedir no Instagram'; $('ano-insta').replaceChildren(a); }
+})();
 
 /* ---------- o que vai dentro ---------- */
 var LAPINHA = G.amor;
@@ -222,14 +295,28 @@ var tic; aoVer($('rolando'), function (v) { clearInterval(tic); if (v) { rola();
 /* ---------- precos: o plano indicado tem as luzes acesas ---------- */
 todos('[data-luzes]').forEach(function (s) { lampadas(s, +s.dataset.luzes); aoVer(s, function (v) { if (v) s.classList.add('aceso'); }, .6); });
 
+/* ---------- mini video: toca aqui mesmo. Um som por vez: ele cala a musica e a musica cala ele ---------- */
+(function () {
+  var caixa = $('filme'), filme = caixa.querySelector('video'), capa = caixa.querySelector('.m-play');
+  filme.controls = false;
+  capa.addEventListener('click', function () { caixa.classList.add('m-on'); filme.controls = true; filme.focus({ preventScroll: true }); var p = filme.play(); if (p && p.catch) p.catch(function () {}); });
+  filme.addEventListener('play', function () { radio.para(); radioT.para(); });
+  filme.addEventListener('ended', function () { if (d.fullscreenElement === filme) d.exitFullscreen(); caixa.classList.remove('m-on'); filme.controls = false; filme.load(); });
+  [radio, radioT].forEach(function (r) { r.som.addEventListener('play', function () { filme.pause(); }); });
+  aoVer(caixa, function (v) { if (!v) filme.pause(); }, .05);
+})();
+
 /* ---------- pedido: so monta a mensagem ---------- */
-var form = $('pedido'), msg = $('mensagem'), aviso = $('aviso'), doTeste = '';
+var form = $('pedido'), msg = $('mensagem'), aviso = $('aviso'), doTeste = '', pedida = null;
 function v(n) { return form.elements[n].value.trim(); }
 function texto() {
   var l = ['Oi! Quero um BemQRer.', 'É pra ' + v('quem') + (v('nome') ? ': ' + v('nome') : '') + '.'];
   if (v('de')) l.push('Meu nome é ' + v('de') + '.');
   if (v('jeito')) l.push('Gostei do jeito: ' + v('jeito') + '.');
+  var filme = form.elements.video.checked, preco = (v('plano').match(/(\d+),(\d+)/) || [])[0];
   l.push(v('plano') ? 'Plano: ' + v('plano') + '.' : 'Ainda não escolhi o plano.');
+  if (filme) l.push('Com mini vídeo, mais R$ 9,90.' + (preco ? ' Total: R$ ' + (+preco.replace(',', '.') + 9.9).toFixed(2).replace('.', ',') + '.' : ''));
+  if (v('musica')) l.push('Música: ' + v('musica') + (pedida && v('musica') === cancao(pedida) ? ' (https://youtu.be/' + pedida.id + ')' : '') + '.');
   if (v('data')) l.push('Preciso até ' + v('data').split('-').reverse().join('/') + '.');
   if (doTeste) l.push(doTeste);
   if (v('historia')) l.push('Um pedacinho da história: ' + v('historia'));
@@ -245,8 +332,10 @@ form.onsubmit = function (e) {
   window.open('https://wa.me/' + F.whatsapp + '?text=' + encodeURIComponent(texto()), '_blank', 'noopener');
 };
 todos('[data-plano]').forEach(function (a) { a.addEventListener('click', function () { form.elements.plano.value = a.dataset.plano; mostra(); }); });
+todos('[data-video]').forEach(function (a) { a.addEventListener('click', function () { form.elements.video.checked = true; mostra(); }); });
 $('quero').addEventListener('click', function () {
   form.elements.quem.value = tipo().pedido; form.elements.nome.value = valor('tpara'); form.elements.de.value = valor('tde'); if (valor('tfrase')) form.elements.historia.value = valor('tfrase'); if (v('de') || v('historia')) $('mais').open = true;
+  if (radioT.atual) { pedida = radioT.atual; form.elements.musica.value = cancao(pedida); } radioT.para();
   doTeste = 'No teste eu usei o dia ' + campo('tdata').value.split('-').reverse().join('/') + ', em ' + CAPITAIS[+valor('tlugar')][0] + ', com ' + { noite: 'lâmpadas', festa: 'bandeirinhas', manha: 'margaridas' }[valor('tvaral')] + ' no varal.'; mostra();
 });
 form.elements.data.min = new Date(Date.now() - 108e5).toISOString().slice(0, 10);

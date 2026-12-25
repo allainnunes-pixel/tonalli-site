@@ -20,10 +20,11 @@
 <link rel="preload" href="assets/img/gente/a-capa.webp" as="image">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/presente.css">
+<link rel="stylesheet" href="assets/musica.css">
 <link rel="stylesheet" href="assets/entra.css">
 <script src="config.js"></script>
-<script>/* menos movimento para quem pede no aparelho; na previa o movimento fica ligado, para conferir */
-document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
+<script>/* menos movimento para quem pede no aparelho; na previa o movimento fica ligado, para conferir. O aviso do cartao de Ano Novo so existe ate o dia marcado no config.js, e o presente de verdade so aparece se estiver ligado la */
+document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQRER.anoNovo.ligado&&new Date()<new Date(BEMQRER.anoNovo.ate+'T23:59:59-03:00')?' tem-ano':'')+(BEMQRER.exemploReal.ligado?' tem-real':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
 <script src="assets/entra.js"></script>
 </head>
 <body>
@@ -36,9 +37,11 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
 
 <aside class="previa" hidden><p><strong>Prévia, fora do ar.</strong> <a href="#vende">O que falta decidir</a></p></aside>
 
+<p class="faixa-ano do-ano" id="faixa-ano"><a href="#ano-novo">Cartão de Ano Novo de graça até 31/12</a></p>
+
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="BemQRer, início"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#margarida"/></svg><span>Bem<b>QR</b>er</span></a>
-  <nav aria-label="Partes da página"><a href="#exemplos">Exemplos</a><a href="#como">Como funciona</a><a href="#precos">Preços</a><a href="#perguntas">Perguntas</a></nav>
+  <nav aria-label="Partes da página"><a href="#exemplos">Exemplos</a><a href="#musicas">Músicas</a><a href="#como">Como funciona</a><a href="#precos">Preços</a><a href="#perguntas">Perguntas</a></nav>
   <a class="atalho" href="#precos">Preços</a>
   <a class="botao ouro mini" href="#testar">Testar</a>
 </header>
@@ -48,9 +51,9 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
     <svg class="fio-grande" id="fio-grande" aria-hidden="true"></svg>
     <div class="dizer" data-fila="9">
       <h1 data-vem="esq">A história de vocês num QR Code.</h1>
-      <p class="sub" data-vem="esq">É um site de presente, feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e o céu da noite que você escolher.</p>
+      <p class="sub" data-vem="esq">É um site de presente, feito pra uma pessoa só. Ela aponta a câmera e lá estão as fotos, a carta, o céu da noite que você escolher e a música de vocês.</p>
       <p class="botoes" data-vem="esq"><a class="botao ouro" href="#testar">Testar com os nossos nomes</a><a class="botao vazado" href="casal/">Abrir um pronto</a></p>
-      <p class="linha" data-vem="esq">A partir de R$&nbsp;19,90, com 1 ano no ar. O exemplo do celular é o Completo, de R$&nbsp;29,90. Você só paga depois de ver pronto.</p>
+      <p class="linha" data-vem="esq">Por R$&nbsp;19,90, fica 1 mês no ar. Por R$&nbsp;29,90, fica pra sempre, como o exemplo do celular. Você só paga depois de ver pronto.</p>
     </div>
     <div class="mostra">
       <div class="fone" id="fone1" data-vem="dir"><div class="tela aceso"><div class="cena capa ativa"><img class="foto" src="assets/img/gente/a-capa.webp" width="760" height="1139" alt="Um casal de rosto colado, debaixo de um varal de lâmpadas." fetchpriority="high"><div class="letreiro"><p class="nomes"><span style="--t:2.64em">Nina &amp; Caio</span></p><p class="sub">19 de agosto de 2023</p></div></div></div></div>
@@ -62,7 +65,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
   <section class="testar so-js" id="testar" aria-labelledby="t-testar">
     <div class="chamar">
       <h2 id="t-testar" data-vem="dir">Agora com vocês</h2>
-      <p data-vem="dir" style="--d:1">Cinco perguntas rápidas. Cada resposta acende uma luz, e o presente vai aparecendo no celular.</p>
+      <p data-vem="dir" style="--d:1">Seis perguntas rápidas. Cada resposta acende uma luz, e o presente vai aparecendo no celular.</p>
     </div>
     <div class="bancada">
       <div class="fone" id="fone2" data-vem="esq"></div>
@@ -93,6 +96,18 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
           <button class="ideia" id="ideia" type="button">Travou? Pega uma ideia</button>
         </fieldset>
 
+        <h3 data-passo="musica" hidden>Qual música toca?</h3>
+        <div class="radio curto" id="tmusica" data-passo="musica pronto" hidden>
+      <figure class="musica lencol vazia" data-yt="2Vv-BfVoq4g" data-nome="Perfect, Ed Sheeran">
+        <div class="pano"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener" aria-label="Perfect, Ed Sheeran. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Perfect</b><span>Ed Sheeran, no YouTube</span></a><p class="m-vazio">Escolhe uma, que ela toca aqui.</p></div><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg></div>
+        <p class="m-aviso" role="status"></p>
+      </figure>
+          <div data-passo="musica" hidden>
+            <ul class="cordao" aria-label="Músicas"></ul>
+            <p class="nota">Toca pelo YouTube. No seu presente pode ser qualquer uma de lá, não só estas.</p>
+          </div>
+        </div>
+
         <div data-passo="pronto" hidden>
           <h3>Tá aceso.</h3>
           <p>É só um começo. O de verdade a gente monta, com a história toda.</p>
@@ -108,8 +123,21 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
   <section class="exemplos" id="exemplos" aria-labelledby="t-ex">
     <div class="chamar">
       <h2 id="t-ex" data-vem="esq">Abre um e vê como é</h2>
-      <p data-vem="dir">São exemplos do Completo. A gente inventou as pessoas e a história, e as fotos são de banco de imagens. O seu sai com a história de verdade. Se der, abre com som.</p>
+      <p data-vem="dir">São exemplos do Completo. Se der, abre com som: a música toca pelo YouTube.</p>
     </div>
+    <div class="corda um do-real" id="de-verdade" data-cena>
+      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 8C180 54 380 52 600 42S1010 30 1210 8" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <article class="pendurado" data-cena>
+        <a class="print" data-real target="_blank" rel="noopener" aria-label="Abrir o presente da Duda, em outra aba"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine abajur"><img src="assets/img/real-1.webp" width="600" height="1067" loading="lazy" alt="Tela do presente da Duda: um abajur com uma cordinha, e o pedido, Duda, acende a luz."><img src="assets/img/real-2.webp" width="600" height="1067" loading="lazy" alt=""></span></a>
+        <div class="um-diz">
+          <h3>Este é de verdade</h3>
+          <p>É da Duda. Ela puxa a cordinha do abajur, a luz acende e começa o primeiro encontro, hora por hora. Depois vem a estrada, a música dos dois, a carta, e até a cachorra pede a palavra.</p>
+          <a class="botao ouro" data-real target="_blank" rel="noopener">Abrir o da Duda</a>
+          <p class="nota">Quem fez foi um de nós, do BemQRer, pro primeiro Natal dos dois. As fotos e a história são deles. O vídeo do encontro, dentro da página, não vem nos planos.</p>
+        </div>
+      </article>
+    </div>
+    <p class="estes" data-vem="esq">Nestes aqui a gente inventou as pessoas e a história, e as fotos são de banco de imagens. O seu sai com a história de verdade.</p>
     <div class="corda" data-cena>
       <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 12C200 62 420 58 610 40S1000 62 1210 10" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
       <article class="pendurado" data-cena>
@@ -161,9 +189,44 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
     <p class="tambem" data-vem="esq">Também dá pra filho, sogra, professora, afilhado e pra pedir desculpa.</p>
   </section>
 
+  <section class="ano do-ano" id="ano-novo" aria-labelledby="t-ano">
+    <svg class="luzes" id="fio-ano" aria-hidden="true"></svg>
+    <svg class="orla" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#050a15" d="M0 90V52C70 30 130 18 205 40C262 57 300 74 380 80C520 88 640 86 760 78C850 72 905 40 975 30C1050 20 1130 40 1200 58V90z"/><path fill="#ffd98a" d="M42 62h2v2h-2zM71 55h2v2h-2zM96 66h2v2h-2zM118 46h2v2h-2zM139 58h2v2h-2zM163 49h2v2h-2zM187 63h2v2h-2zM205 53h2v2h-2zM232 68h2v2h-2zM258 73h2v2h-2zM292 79h2v2h-2zM874 74h2v2h-2zM902 62h2v2h-2zM927 70h2v2h-2zM948 53h2v2h-2zM969 61h2v2h-2zM988 44h2v2h-2zM1012 57h2v2h-2zM1034 39h2v2h-2zM1059 66h2v2h-2zM1083 51h2v2h-2zM1110 60h2v2h-2zM1142 55h2v2h-2zM1171 69h2v2h-2z"/></svg>
+    <div class="ano-diz">
+      <h2 id="t-ano" data-vem="esq">Cartão de Ano Novo de graça</h2>
+      <p data-vem="esq" style="--d:1">A pessoa acende doze luzes, uma pra cada mês de 2027. A cada luz, o relógio anda. Deu meia-noite, vêm os fogos, a música e o seu recado.</p>
+      <p data-vem="esq" style="--d:2"><a class="botao ouro" href="ano-novo/">Abrir o de exemplo</a></p>
+    </div>
+    <div class="ano-mostra" data-vem="dir"><a class="print" href="ano-novo/" aria-label="Abrir o cartão de Ano Novo"><span class="vitrine"><img src="assets/img/ano-1.webp" width="600" height="1298" loading="lazy" alt="Tela do cartão: fogos no céu de uma praia, o ano de 2027 em cima do mar e feliz ano novo, Bia."><img src="assets/img/ano-2.webp" width="600" height="1298" loading="lazy" alt="Tela do cartão: cinco luzes acesas de doze, e o relógio em 23:53."><img src="assets/img/ano-3.webp" width="600" height="1298" loading="lazy" alt="Tela do cartão: o recado escrito à mão, numa folha pendurada."></span></a></div>
+    <div class="ano-pede" data-vem="esq">
+      <h3>Pra mandar o seu</h3>
+      <p>Pede no nosso Instagram até 31 de dezembro. A gente responde com o link pra você montar no celular: pra quem é, o recado, quem assina e a música. Fica pronto na hora, e você manda pra quem quiser.</p>
+      <p id="ano-insta"><span class="aviso-demo">O nosso Instagram abre em breve.</span></p>
+      <p class="nota">Não precisa comprar nada, seguir nem marcar ninguém. O cartão fica no ar pelo menos até 31 de janeiro, e quem tiver o link consegue ler.</p>
+    </div>
+  </section>
+
+  <section class="musicas" id="musicas" aria-labelledby="t-mus">
+    <div class="chamar">
+      <h2 id="t-mus" data-vem="esq">A música de vocês</h2>
+      <p data-vem="dir">Toca numa pra ouvir. A que você escolher começa quando a pessoa abre o presente, e vai tocando enquanto ela lê.</p>
+    </div>
+    <div class="radio" id="radio" data-cena>
+      <div class="grupos so-js" role="group" aria-label="Músicas pra quem"><button type="button" data-grupo="amor" aria-pressed="true">Meu amor</button><button type="button" data-grupo="casar" aria-pressed="false">Casamento</button><button type="button" data-grupo="mae" aria-pressed="false">Mãe</button><button type="button" data-grupo="pai" aria-pressed="false">Pai</button><button type="button" data-grupo="amigos" aria-pressed="false">Amigos</button><button type="button" data-grupo="avos" aria-pressed="false">Avós</button><button type="button" data-grupo="bicho" aria-pressed="false">Bicho</button></div>
+      <figure class="musica lencol" data-yt="2Vv-BfVoq4g" data-nome="Perfect, Ed Sheeran">
+        <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="em-pe" d="M-10 6C220 44 400 46 600 46S980 44 1210 6"/><path class="deitado" d="M-10 4C130 46 520 50 660 16S1060 46 1210 2"/></svg>
+        <div class="pano"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener" aria-label="Perfect, Ed Sheeran. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Perfect</b><span>Ed Sheeran, no YouTube</span></a></div><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg></div>
+        <p class="m-aviso" role="status"></p>
+      </figure>
+      <ul class="cordao so-js" aria-label="Músicas famosas"></ul>
+      <form class="colar so-js" id="colar" novalidate><label for="c-link">Não está aqui? Cola o link do YouTube</label><div><input id="c-link" type="text" inputmode="url" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="botao vazado" type="submit">Tocar</button></div><p class="nota" id="n-colar" role="status"></p></form>
+      <p class="nota">São vídeos do canal do artista ou da gravadora, no tocador do YouTube. Às vezes passa um anúncio antes, e ele é do YouTube, não nosso. Quando você toca numa música, o YouTube recebe dados do seu aparelho. Está tudo na página de <a href="privacidade/index.html#youtube">privacidade</a>.</p>
+    </div>
+  </section>
+
   <section class="dentro" id="dentro" aria-labelledby="t-dentro">
     <h2 id="t-dentro" data-vem="esq">O que vai dentro</h2>
-    <p class="abre" data-vem="dir">Fotos, carta e trilha vêm em qualquer plano. Contador e céu também, se você quiser. A brincadeira só vem no Completo.</p>
+    <p class="abre" data-vem="dir">Fotos, carta e música vêm em qualquer plano. Contador e céu também, se você quiser. A brincadeira só vem no Completo.</p>
     <div class="mesa">
       <article class="peca p-fotos">
         <div class="varalzinho" data-cena aria-hidden="true"><svg class="fio-largo" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M-5 6C120 40 260 44 330 34S520 34 605 4" fill="none" stroke="#6d80a3" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>
@@ -188,11 +251,6 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
         <div class="segredos" id="segredos" data-vem="esq"><img src="assets/img/gente/n-3.webp" width="720" height="468" loading="lazy" alt="Duas cadeiras de acampamento vazias perto da fogueira, debaixo de um varal de lâmpadas."><p id="segredo" class="so-js" aria-live="polite">Toca numa lâmpada.</p></div>
         <h3 data-vem="esq">Alguma coisa pra descobrir</h3><p data-vem="esq" style="--d:1">Uma brincadeira tirada da história de vocês. Nesta foto, cada lâmpada guarda uma frase. Nos exemplos tem Saturno pra achar no céu, gaveta que emperra e cachorro pra interrogar.</p>
       </article>
-      <article class="peca p-trilha">
-        <button class="ouvir" id="ouvir" type="button" aria-pressed="false" data-cena><span class="bola"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="vai" fill="currentColor" d="M7 4.500v15l12-7.500z"/><path class="para" fill="currentColor" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></span><span class="onda" aria-hidden="true"></span><span class="some">Ouvir a música</span></button>
-        <div class="faixas so-js" role="group" aria-label="Escolher a música" data-vem="dir"><button type="button" data-faixa="casal" aria-pressed="true">Piano</button><button type="button" data-faixa="mae" aria-pressed="false">Violão</button><button type="button" data-faixa="pedido" aria-pressed="false">Cordas</button><button type="button" data-faixa="amigos" aria-pressed="false">Ukulele</button></div>
-        <h3 data-vem="dir">Uma trilha, à sua escolha</h3><p data-vem="dir" style="--d:1">Toca quando o presente abre. Todas são de uso livre. Se quiser, vai também um botão que abre a música de vocês no aplicativo onde ela está.</p>
-      </article>
     </div>
   </section>
 
@@ -203,7 +261,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
         <li data-vem="esq"><h3>Você chama no WhatsApp</h3><p>Conta pra quem é e pra quando.</p></li>
         <li data-vem="esq"><h3>Manda as fotos e a história</h3><p>Pode ser em áudio, do jeito que sair. Conta o detalhe bobo, que é o que a pessoa vai lembrar.</p></li>
         <li data-vem="esq"><h3>Vê a prévia</h3><p>A gente monta e te manda um link de prévia. Não ficou bom, a gente ajusta, até duas vezes.</p></li>
-        <li data-vem="esq"><h3>Gostou, paga no Pix</h3><p>Um Pix só, com o resumo do pedido por escrito antes. Aí você recebe o link definitivo e o QR Code por mensagem. Nada chega pelo correio. Não gostou, não paga.</p></li>
+        <li data-vem="esq"><h3>Gostou, paga no Pix</h3><p>Uma vez só, com o resumo do pedido por escrito antes. Aí você recebe o link definitivo e o QR Code por mensagem. Nada chega pelo correio. Não gostou, não paga.</p></li>
       </ol>
     </div>
     <figure class="entrega">
@@ -215,30 +273,46 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
 
   <section class="precos" id="precos" aria-labelledby="t-precos">
     <h2 id="t-precos" data-vem="esq">Quanto custa</h2>
-    <p class="abre-preco" data-vem="dir">Um Pix só, depois de ver pronto. Nada é cobrado sozinho depois.</p>
-    <p class="aviso-demo so-demo" data-vem="dir">Os pedidos ainda não abriram. Estes são os preços previstos.</p>
+    <p class="abre-preco" data-vem="dir">Um pagamento só, no Pix, depois de ver pronto. Não tem mensalidade nem renovação.</p>
+    <p class="aviso-demo so-demo" data-vem="dir">Os pedidos ainda não abriram. Quando abrirem, os preços são estes.</p>
     <div class="planos">
       <article class="destaque" data-vem="esq">
         <svg class="luzes" viewBox="0 0 400 56" aria-hidden="true" data-luzes="7"></svg>
         <h3>Completo</h3>
         <p class="valor"><span>R$</span> 29<span>,90</span></p>
-        <p class="rev">preço a confirmar</p>
-        <ul><li>5 anos no ar</li><li>até 30 fotos, com legenda sua</li><li>carta, contador, trilha e o céu do dia que você escolher</li><li>uma brincadeira tirada da história de vocês</li><li>até 3 trocas por ano, de foto ou de texto</li><li>link, QR Code e cartão pronto pra imprimir</li></ul>
+        <p class="com-video"><a href="#mini-video">Com mini vídeo, mais R$ 9,90</a></p>
+        <ul><li>no ar pra sempre</li><li>até 30 fotos, com legenda sua</li><li>carta, contador, a música de vocês e o céu do dia que você escolher</li><li>uma brincadeira tirada da história de vocês</li><li>até 3 trocas depois de pronto, de foto ou de texto</li><li>link, QR Code e cartão pronto pra imprimir</li></ul>
         <a class="botao ouro" href="#pedir" data-plano="Completo, R$ 29,90">Quero o Completo</a>
         <p class="nota">É o que a gente indica. Os exemplos são deste, e cada um usa só o que combina com a história.</p>
       </article>
       <article data-vem="dir">
         <h3>Básico</h3>
         <p class="valor"><span>R$</span> 19<span>,90</span></p>
-        <p class="rev">preço a confirmar</p>
-        <ul><li>1 ano no ar</li><li>até 10 fotos, com legenda sua</li><li>carta, contador, trilha e o céu do dia que você escolher</li><li>link e QR Code</li></ul>
+        <p class="com-video"><a href="#mini-video">Com mini vídeo, mais R$ 9,90</a></p>
+        <ul><li>1 mês no ar</li><li>até 10 fotos, com legenda sua</li><li>carta, contador, a música de vocês e o céu do dia que você escolher</li><li>link e QR Code</li></ul>
         <a class="botao" href="#pedir" data-plano="Básico, R$ 19,90">Quero o Básico</a>
-        <p class="nota">Não leva brincadeira, trocas nem cartão. Pra continuar depois de 1 ano, R$&nbsp;9,90 por ano, se você quiser. Pra ficar mais de 2 anos, o Completo sai mais barato.</p>
+        <p class="nota">O mês conta do dia em que você recebe o QR Code. Depois disso ele sai do ar. Não leva brincadeira, trocas nem cartão pra imprimir.</p>
       </article>
+      <div class="extra" id="mini-video" data-vem="esq">
+        <div class="extra-diz">
+          <h3>Mini vídeo</h3>
+          <p class="valor"><span>+ R$</span> 9<span>,90</span></p>
+          <p>As fotos do presente viram um vídeo em pé, de uns 30 segundos, pra mandar no WhatsApp ou postar. Vai junto do Completo ou do Básico.</p>
+        </div>
+        <figure class="lencol filme" id="filme">
+          <svg class="fio-filme" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q50 19 100 5"/></svg>
+          <div class="pano"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><div class="m-tela"><video src="assets/video/nina-e-caio.mp4" poster="assets/video/nina-e-caio.webp" width="720" height="1280" preload="none" playsinline controls aria-label="Mini vídeo da Nina e do Caio: as fotos deles num varal de luzes, com os nomes, a data e uma frase"></video><button class="m-play so-js" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Ver com som</b><span>33 segundos</span></button></div><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg></div>
+        </figure>
+        <div class="extra-tem">
+          <ul><li>de 4 a 8 fotos, com legenda sua</li><li>os nomes, a data e a sua frase, com letra de mão</li><li>as fotos entram no ritmo da trilha</li></ul>
+          <a class="botao" href="#pedir" data-video>Quero com mini vídeo</a>
+          <p class="nota">Você vê antes de pagar, igual ao site. A trilha do vídeo é de uso livre: a música famosa toca só dentro do presente, pelo YouTube.</p>
+        </div>
+      </div>
     </div>
     <dl class="quem-vende">
-      <div><dt>Quando fica pronto</dt><dd><span class="prazo">A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o Pix volta.</dd></div>
-      <div class="aberta"><dt>Quem vende</dt><dd><span class="vende"></span> O Pix vai pra esse nome.</dd></div>
+      <div><dt>Quando fica pronto</dt><dd><span class="prazo">O mais rápido possível. A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o dinheiro volta.</dd></div>
+      <div class="aberta"><dt>Quem vende</dt><dd><span class="vende"></span> O pagamento vai pra esse nome.</dd></div>
       <div class="so-demo"><dt>Quem vende</dt><dd>Nome, CNPJ e contato entram aqui antes do primeiro pedido.</dd></div>
     </dl>
   </section>
@@ -247,15 +321,15 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
     <div class="chamada-perg"><h2 id="t-perg" data-vem="esq">Perguntas</h2><p id="duvida" class="com-zap" hidden>Não achou a sua? <a href="#pedir" data-oi="Oi! Tenho uma dúvida sobre o BemQRer.">Pergunta no WhatsApp</a></p></div>
     <div class="respostas">
       <details data-vem="dir"><summary>E se eu não gostar da prévia?</summary><p>Não paga nada. Se quiser, a gente ajusta e te mostra de novo, até duas vezes.</p></details>
-      <details data-vem="esq"><summary>Quanto tempo demora?</summary><p><span class="prazo">A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o Pix volta.</p></details>
+      <details data-vem="esq"><summary>Quanto tempo demora?</summary><p><span class="prazo">O mais rápido possível. A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o dinheiro volta.</p></details>
       <details data-vem="dir"><summary>A pessoa precisa baixar alguma coisa?</summary><p>Não. Ela aponta a câmera do celular pro QR Code e o presente abre no navegador. Quem não tem câmera boa abre pelo link.</p></details>
-      <details data-vem="esq"><summary>Por quanto tempo fica no ar?</summary><p>No Básico, 1 ano. No Completo, 5 anos. A gente avisa 30 dias antes de vencer. Pra continuar, R$&nbsp;9,90 por ano. Se não renovar, o QR Code para de abrir.</p></details>
-      <details data-vem="dir"><summary>E se um dia o BemQRer acabar?</summary><p>Você recebe o aviso 90 dias antes, uma cópia do site pra guardar e, de volta, o dinheiro dos anos que faltarem.</p></details>
+      <details data-vem="esq"><summary>Por quanto tempo fica no ar?</summary><p>No Completo, pra sempre. Você paga uma vez, e não tem renovação. No Básico, 1 mês, contado do dia em que você recebe o QR Code. Depois disso ele sai do ar e o QR Code para de abrir. Se é pra guardar, escolhe o Completo.</p></details>
+      <details data-vem="dir"><summary>E se um dia o BemQRer acabar?</summary><p>Você recebe o aviso 90 dias antes e uma cópia do site pra guardar, que abre no computador. O QR Code é que para de funcionar.</p></details>
       <details data-vem="esq"><summary>Quem consegue ver?</summary><p>Quem tiver o link ou o QR Code. A página pede pros buscadores não mostrarem, mas ela não tem senha. Então não coloque nada que outra pessoa não possa ver.</p></details>
-      <details data-vem="dir"><summary>Dá pra colocar a nossa música?</summary><p>Dá pra colocar um botão que abre a música de vocês no aplicativo onde ela está. Lá pode ter propaganda ou pedir cadastro, e isso é com eles. Dentro da página toca uma das nossas, que são livres. Música de artista tem dono.</p></details>
-      <details data-vem="esq"><summary>Posso mudar alguma coisa depois?</summary><p>No Completo, sim: até 3 trocas por ano. Cada troca é uma foto ou um trecho do texto, e a que sobrar não passa pro ano seguinte. É só chamar. No Básico, as mudanças vão até a entrega. Erro nosso a gente conserta sempre.</p></details>
-      <details data-vem="dir"><summary>Posso desistir depois de pagar?</summary><p>Pode, em até 7 dias depois de receber o QR Code. É só escrever no mesmo WhatsApp. A gente confirma, devolve o Pix inteiro, tira o site do ar e apaga as fotos.</p></details>
-      <details data-vem="esq"><summary>O que acontece com as minhas fotos?</summary><p>No teste desta página, nada: elas não saem do seu aparelho. No pedido, servem pra montar o seu site e mais nada. Passam pelo WhatsApp, pela inteligência artificial que ajuda a gente a montar e pela empresa que hospeda a página. Só viram propaganda com o sim por escrito seu e de quem aparece. Se você não comprar ou não renovar, são apagadas em até 30 dias. Quer apagar antes, é só pedir. Está tudo na página de <a href="privacidade/">privacidade</a>.</p></details>
+      <details data-vem="dir"><summary>Dá pra colocar a nossa música?</summary><p>Dá, e pode ser de artista famoso. Ela toca dentro do presente, no tocador do YouTube, e continua enquanto a pessoa desce a página. Só precisa estar no YouTube e o dono deixar tocar em outros sites, e isso a gente confere antes. Às vezes passa um anúncio antes da música, e em alguns celulares a pessoa precisa tocar no play. Quem vai ganhar mora fora do Brasil? Avisa, porque tem música que não toca lá. Se um dia o vídeo sair do YouTube, é só chamar, que a gente troca sem mudar o QR Code. No mini vídeo ela não entra: ele leva uma trilha de uso livre.</p></details>
+      <details data-vem="esq"><summary>Posso mudar alguma coisa depois?</summary><p>No Completo, sim: até 3 trocas, quando você precisar. Cada troca é uma foto ou um trecho do texto. É só chamar. No Básico, as mudanças vão até a entrega. Erro nosso a gente conserta sempre.</p></details>
+      <details data-vem="dir"><summary>Posso desistir depois de pagar?</summary><p>Pode, em até 7 dias depois de receber o QR Code. É só escrever no mesmo WhatsApp. A gente confirma, devolve tudo o que você pagou, tira o site do ar e apaga as fotos.</p></details>
+      <details data-vem="esq"><summary>O que acontece com as minhas fotos?</summary><p>No teste desta página, nada: elas não saem do seu aparelho. No pedido, servem pra montar o seu site e mais nada. Passam pelo WhatsApp, pela inteligência artificial que ajuda a gente a montar e pela empresa que hospeda a página. Só viram propaganda com o sim por escrito seu e de quem aparece. Se você não comprar, ou quando o site sair do ar, são apagadas em até 30 dias. Quer apagar antes, é só pedir. Está tudo na página de <a href="privacidade/">privacidade</a>.</p></details>
       <details data-vem="dir"><summary>Tem alguma regra?</summary><p>Quem compra tem 18 anos ou mais. Foto de menor de 18, só com o sim por escrito do pai, da mãe ou do responsável. Nudez, ofensa e brincadeira pra humilhar, não. Você garante que pode usar as fotos que mandar. E quem aparece no site pode pedir pra sair: a gente tira do ar e avisa quem comprou.</p></details>
     </div>
   </section>
@@ -271,6 +345,8 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
         <label>Nome de quem vai ganhar <input name="nome" type="text" maxlength="40" autocomplete="off"></label>
         <label>Preciso até <input name="data" type="date"></label>
         <label>Plano <select name="plano"><option value="">ainda não sei</option><option>Básico, R$ 19,90</option><option>Completo, R$ 29,90</option></select></label>
+        <label class="longa quero-video"><input name="video" type="checkbox"> <span>Com mini vídeo, mais R$ 9,90</span></label>
+        <label class="longa">Música de vocês <input name="musica" type="text" maxlength="160" autocomplete="off"></label>
         <details class="mais longa" id="mais"><summary>Adiantar a conversa, se quiser</summary><div>
           <label>Seu nome <input name="de" type="text" maxlength="40" autocomplete="off"></label>
           <label>Gostei mais do jeito <select name="jeito"><option value="">ainda não sei</option><option>do Caio, com o varal e o céu</option><option>da mãe, com o caderno</option><option>do Téo, com o processo</option><option>da Carol, com a palavra cruzada</option><option>do Rafa, com o álbum de figurinhas</option><option>do Seu Osvaldo, com as gavetas</option><option>dos avós, com o bingo</option></select></label>
@@ -287,18 +363,19 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
 <footer>
   <p class="marca"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#margarida"/></svg><span>Bem<b>QR</b>er</span></p>
   <p class="lema">Quer bem? Mostra.</p>
-  <p id="vende" class="aberta">Quem vende: <span class="vende"></span> O Pix vai pra esse nome.</p>
+  <p id="vende" class="aberta">Quem vende: <span class="vende"></span> O pagamento vai pra esse nome.</p>
   <p class="so-demo">Esta página é uma demonstração. Os pedidos ainda não abriram.</p>
   <p id="links"><a href="privacidade/">Privacidade</a> <a href="assets/LICENCAS.txt">Licenças</a></p>
   <p class="rev" id="falta"></p>
-  <p>Fotos dos exemplos: de uso livre, de Pavel Danilyuk, Elina Fairytale e Helena Lopes, no Pexels, e de Jonathan Borba, Vitaly Gariev, Hasan Mrad e Junior REIS, no Unsplash. As pessoas e os cachorros das fotos não têm ligação com o BemQRer. QR Code é marca registrada da DENSO WAVE INCORPORATED.</p>
+  <p>Fotos dos exemplos inventados: de uso livre, de Pavel Danilyuk, Elina Fairytale e Helena Lopes, no Pexels, e de Jonathan Borba, Vitaly Gariev, Hasan Mrad e Junior REIS, no Unsplash. As pessoas e os cachorros das fotos não têm ligação com o BemQRer. QR Code é marca registrada da DENSO WAVE INCORPORATED.</p>
 </footer>
 
-<audio id="trilha" src="casal/trilha.m4a" loop preload="none"></audio>
 <script src="assets/qr.js"></script>
 <script src="assets/ceu.js"></script>
 <script src="assets/presente.js"></script>
 <script src="assets/comum.js"></script>
+<script src="assets/cancoes.js"></script>
+<script src="assets/musica.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

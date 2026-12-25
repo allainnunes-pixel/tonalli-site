@@ -16,7 +16,7 @@ h2{font-size:clamp(3.300rem,15.500vw,6.600rem);text-wrap:balance}
 .fio{min-height:44px;text-decoration:underline;text-underline-offset:.3em}
 
 /* capa de revista */
-#capa{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:24px;padding:0 20px max(26px,env(safe-area-inset-bottom));background:var(--papel) var(--jornal);box-shadow:12px 0 40px rgba(0,0,0,.55);--s:min(12.800vw,7svh)}
+#capa{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:24px;padding:0 20px calc(env(safe-area-inset-bottom) + 38px);background:var(--papel) var(--jornal);box-shadow:12px 0 40px rgba(0,0,0,.55);--s:min(12.800vw,7svh)}
 .retrato{position:absolute;inset:0 0 auto;overflow:hidden;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
 .retrato img{width:132%;max-width:none;margin-left:-19%;filter:contrast(1.120)}
 .titulo{position:relative}
@@ -43,12 +43,21 @@ h2{font-size:clamp(3.300rem,15.500vw,6.600rem);text-wrap:balance}
 .js.aberto #capa{transform:perspective(1500px) rotateY(-104deg);transform-origin:0 50%;transition:transform 1.350s cubic-bezier(.5,.05,.3,1)}
 
 /* a abertura */
-.abre{display:grid;gap:34px;max-width:1240px;margin:auto;padding:104px 22px 50px}
+.abre{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;max-width:1240px;margin:auto;padding:104px 22px 50px}
 .abre p{margin-top:1em;font-size:1.260rem;line-height:1.500}
 .abre .mao{font-size:2.300rem}
 .abre figure{margin:0 -22px}
 img{filter:contrast(1.060)}
 .abre img,.erros img{width:100%;mix-blend-mode:multiply}
+
+/* a musica: foto de jornal, com o nome dela na cruzada */
+.jornal .m-tela{border-top:2px solid var(--tinta);min-height:202px}
+.abre .jornal{margin:24px -22px 26px}
+.jornal .celas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin:0;padding:2px;font:400 1.350rem/1 Gochi,"Comic Sans MS",cursive;background:var(--tinta)}
+.celas b,.celas i{display:grid;place-items:center;aspect-ratio:1}
+.celas b{padding-top:.06em;font-weight:400;color:var(--grafite);background:var(--claro)}
+.jornal .m-aviso,.jornal figcaption{margin:12px 22px 0;font-size:1.120rem;line-height:1.400}
+.jornal figcaption{font-weight:600;color:var(--cinza)}
 
 /* sete erros */
 .erros{max-width:1320px;margin:auto;padding:30px 0 40px;text-align:center}
@@ -140,9 +149,11 @@ img{filter:contrast(1.060)}
 #resposta .acoes{display:grid;gap:14px;max-width:420px;margin:26px auto 0}
 #resposta .botao{min-height:66px;font-size:1.450rem;padding:14px 20px}
 #resposta .botao:hover{background:var(--claro);color:var(--tinta)}
-#sim{display:grid;justify-items:center;gap:20px;outline:0}
-#sim svg{width:min(62vw,250px);overflow:visible;filter:drop-shadow(0 16px 14px rgba(90,60,0,.35))}
+#sim{display:grid;justify-items:center;gap:20px;outline:0;scroll-margin-top:28px}
+#sim>svg{width:min(44vw,24svh,250px);overflow:visible;filter:drop-shadow(0 16px 14px rgba(90,60,0,.35))}
 #sim h2{font-size:clamp(3.300rem,16vw,6.400rem)}
+#sim>div{width:100%;min-width:0;max-width:560px}
+#sim .jornal{margin:20px 0 26px}#sim .jornal .celas{margin:0;font-size:1.700rem}#sim .jornal figcaption{margin:12px 0 0;font-size:1.250rem;color:var(--tinta)}#sim .jornal .m-aviso{margin:12px 0 0}
 #sim p{margin-top:.9em;font-size:1.350rem;line-height:1.450;text-wrap:balance}
 #sim .mao{font-size:2.200rem}
 .so-olhar,.olhar .so-sim,.olhar .joia{display:none}.olhar .so-olhar{display:inline}
@@ -163,7 +174,7 @@ footer p{margin-top:18px}footer p a{display:inline-flex;align-items:center;min-h
   .retrato{inset:0 0 0 38%;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
   .retrato img{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 22%}
   .titulo{grid-column:1}.titulo p{font-size:1.450rem;top:calc(var(--s)*4 + 20px)}
-  #abrir{width:400px;height:66px;font-size:1.550rem;grid-column:1}
+  #abrir{width:400px;height:66px;font-size:1.550rem;grid-column:1}#capa>p.m-toca{left:clamp(40px,6vw,110px);right:auto;bottom:22px;padding:0}
   .abre{grid-template-columns:1.050fr 1fr;align-items:center;gap:70px;padding:130px 40px 80px}
   .abre p{font-size:1.400rem;max-width:27em}.abre .mao{font-size:2.800rem}.abre figure{margin:0}
   .erros{padding:50px 40px 80px}.erros>div{grid-template-columns:1fr 1fr;padding:4px;margin:30px 0}.erros p{font-size:1.700rem}
@@ -177,5 +188,6 @@ footer p{margin-top:18px}footer p a{display:inline-flex;align-items:center;min-h
   .chapas i{background-image:url(img/cor-pc.webp);background-position:50% 30%}
   .carta{padding:60px clamp(40px,5vw,90px)}.carta p{font-size:1.450rem;max-width:26em}
   #resposta .acoes{grid-template-columns:auto auto;justify-content:center;max-width:none}#resposta .botao{padding:14px 40px}
-  #sim{grid-template-columns:auto 1fr;gap:60px;text-align:left;align-items:center}#sim svg{width:270px}
+  #sim{grid-template-columns:auto 1fr;gap:60px;text-align:left;align-items:center}#sim>svg{width:270px}
+  .abre .jornal{margin:24px 0 26px;max-width:560px}
 }

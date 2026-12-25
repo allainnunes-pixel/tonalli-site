@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Corre que falta pouco</title>
+<meta name="description" content="Tem um cartão de Ano Novo aqui pra você. Abre com som.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060d1b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corre que falta pouco">
+<meta property="og:description" content="Tem um cartão de Ano Novo aqui pra você. Abre com som.">
+<meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/ano-novo.jpg">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fontes/playwrite-br.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="../assets/musica.css">
+<script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
+</head>
+<body>
+
+<p class="exemplo">Exemplo <a href="../index.html#ano-novo">Voltar pro BemQRer</a></p>
+<button id="som" type="button" aria-pressed="false" aria-label="Som da página">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="onda" d="M15 9.200a4 4 0 0 1 0 5.600M17.400 6.800a7.400 7.400 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path class="mudo" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="lampada" viewBox="0 0 40 62"><path class="soq" d="M20 0v8M13 7h14v13H13zM13 11.500h14M13 15.500h14"/><path class="vid" d="M14.500 20C5 27 3.500 35 5.500 42C8 51 13.500 56 20 56S32 51 34.500 42C36.500 35 35 27 25.500 20z"/><path class="fil" d="M14 43l3.500-11 2.500 7 2.500-7L26 43"/></symbol>
+  <symbol id="pregador" viewBox="0 0 9 25"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#8b95a6"/></symbol>
+</defs></svg>
+
+<header id="capa" data-some="700" data-toca="vista">
+  <div class="chama">
+    <h1><span data-para>Bia</span>, corre que falta pouco.</h1>
+    <div class="pe"><button id="abrir" class="botao" type="button">Tô indo</button>
+    <p class="m-toca">Tem som, e música pelo YouTube.</p></div>
+  </div>
+  <div class="cortado">
+    <p>O link deste cartão veio cortado.</p>
+    <p>Pede pra quem te mandou copiar o link inteiro e mandar de novo. Ele é comprido mesmo.</p>
+  </div>
+</header>
+
+<main id="pagina" tabindex="-1">
+  <section class="virada" id="virada" aria-labelledby="feliz">
+    <canvas id="fogos" aria-hidden="true"></canvas>
+    <div class="cordas so-js" id="cordas" role="group" aria-label="Doze luzes, uma pra cada mês de 2027"></div>
+    <div class="livre">
+      <figure class="musica lencol" data-yt="rBrd_3VMC3c" data-nome="What a Wonderful World, Louis Armstrong">
+        <svg class="corda-lencol" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2C120 18 280 18 400 2"/></svg>
+        <div class="pano"><svg class="prega" aria-hidden="true"><use href="#pregador"/></svg><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=rBrd_3VMC3c" target="_blank" rel="noopener" aria-label="What a Wonderful World, Louis Armstrong. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>What a Wonderful World</b><span>Louis Armstrong</span></a></div><svg class="prega" aria-hidden="true"><use href="#pregador"/></svg></div>
+        <p class="m-aviso" role="status"></p>
+      </figure>
+    </div>
+    <p class="hora" id="hora" aria-hidden="true">2027</p>
+    <div class="mar" id="mar">
+      <svg class="orla" id="orla" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 90V52C70 30 130 18 205 40C262 57 300 74 380 80C520 88 640 86 760 78C850 72 905 40 975 30C1050 20 1130 40 1200 58V90z"/></svg>
+      <div class="brilhos" id="brilhos" aria-hidden="true"></div>
+      <p class="dica so-js" id="dica" role="status"></p>
+      <button class="fio so-js" id="tudo" type="button">Acender tudo</button>
+      <h2 class="feliz" id="feliz">Feliz ano novo, <span data-para>Bia</span>!</h2>
+      <button class="botao so-js" id="ler" type="button">Ler o recado</button>
+    </div>
+  </section>
+
+  <section class="leitura" id="leitura" tabindex="-1" aria-label="O recado">
+    <svg class="corda-folha" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3C120 17 280 17 400 3"/></svg>
+    <blockquote class="folha" id="folha">
+      <svg class="prega" aria-hidden="true"><use href="#pregador"/></svg><svg class="prega" aria-hidden="true"><use href="#pregador"/></svg>
+      <p id="recado">Em 2026 a gente marcou onze cafés e tomou dois. Em 2027 eu passo aí com o pão de queijo, e você só precisa abrir a porta.</p>
+      <p class="assina" id="assina">Tati</p>
+    </blockquote>
+    <button class="fio so-js" id="de-novo" type="button">Ver a virada de novo</button>
+  </section>
+</main>
+
+<footer>
+  <a class="botao" id="mandar" href="../index.html#ano-novo">Quero mandar um</a>
+  <p><a href="../index.html">Feito com BemQRer</a></p>
+  <p class="miudo"><span class="so-exemplo">Este cartão é um exemplo. Os nomes e o recado são inventados.</span><span class="so-cartao">O recado mora dentro do link: quem tiver o link, lê.</span> Música: <span id="qual">What a Wonderful World, Louis Armstrong</span>. Ela <a href="../privacidade/index.html#youtube">toca pelo YouTube</a>.</p>
+</footer>
+
+<audio id="trilha" src="../amigos/trilha.m4a" loop preload="none"></audio>
+<script src="../config.js"></script>
+<script src="../assets/cancoes.js"></script>
+<script src="dados.js"></script>
+<script>Cartao.poe()</script>
+<script src="../assets/musica.js"></script>
+<script src="../assets/base.js"></script>
+<script src="virada.js"></script>
+</body>
+</html>

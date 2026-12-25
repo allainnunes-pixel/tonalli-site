@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/presente.jpg">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fontes/playwrite-br.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/musica.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
 <script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
@@ -35,6 +36,7 @@
     </div>
   </div>
   <button id="abrir" class="botao" type="button">Já lavei</button>
+  <p class="m-toca">Abre com música, pelo YouTube.</p>
 </header>
 
 <main id="pagina" tabindex="-1">
@@ -42,8 +44,13 @@
 
   <section class="folha rosto" data-lados data-fila="9">
     <h2 class="titulo">Pastel de domingo</h2>
-    <p class="mao">Rende uma família inteira e o vizinho que apareceu.</p>
     <p class="mao">Tempo de preparo: a manhã toda, com a televisão ligada.</p>
+    <figure class="musica tele" data-yt="sWhy1VcvvgY" data-nome="Trem-Bala, Ana Vilela" data-parado>
+      <svg class="antena" viewBox="0 0 120 34" aria-hidden="true"><path d="M58 34C50 24 36 12 25 5M61 34c8-9 20-19 34-28M22 3l5 4M93 3.500l5 4M48 34c4-6 20-7 25 0"/></svg>
+      <div class="caixa"><svg class="caixa-tv" viewBox="0 0 300 272" preserveAspectRatio="none" aria-hidden="true"><path d="M14 4C96 2 212 5 288 3.500c7 .5 9 5 8.500 12C298 92 295 182 296.500 258c-.5 8-5 11-12 10.500C202 270 94 267.500 15 269c-8 0-11.500-4-11-12C2 180 5 90 3.500 15 3.500 8 7 4 14 4z"/><path d="M9 7c92 2 190-3 284 1M294 10c-2 86 3 170-1 256"/></svg><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=sWhy1VcvvgY" target="_blank" rel="noopener" aria-label="Trem-Bala, Ana Vilela. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Trem-Bala</b><span>Ana Vilela</span></a></div><svg class="botoes-tv" viewBox="0 0 280 40" aria-hidden="true"><path d="M10 12h92M10 20.500l92-.5M11 29l90-.5"/><path d="M196 20c0-9 6-13 13-12.500s13 6 12.500 13-6 12.500-13 12-12.500-6-12.500-12.500zM209 20l5-7M242 20c0-9 6-13 13-12.500s13 6 12.500 13-6 12.500-13 12-12.500-6-12.500-12.500zM255 20l-8-3"/></svg></div>
+      <figcaption><svg class="pes" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M52 0C48 11 43 20 37 31M57 0c-3 11-6 19-9 29M248 0c4 11 9 20 15 31M243 0c3 11 6 19 9 29"/></svg><em class="nota">deixa nesse canal</em><p class="m-aviso" role="status"></p></figcaption>
+    </figure>
+    <p class="mao">Rende uma família inteira e o vizinho que apareceu.</p>
     <p class="vao">Mãe, a receita é da senhora. Eu só passei a limpo e escrevi do lado o que a senhora nunca anotou.</p>
     <p>É pros seus 60 anos.</p>
     <p class="mao assina">Lívia</p>
@@ -174,10 +181,11 @@
 <footer>
   <a class="botao" href="../index.html?jeito=mae#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Elina Fairytale.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Elina Fairytale. A música é da Ana Vilela e <a href="../privacidade/index.html#youtube">toca pelo YouTube</a>.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/musica.js"></script>
 <script src="pagina.js"></script>
 </body>
 </html>

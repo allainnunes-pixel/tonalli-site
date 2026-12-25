@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monta o seu cartão de Ano Novo | BemQRer</title>
+<meta name="description" content="De graça até 31 de dezembro. Você escreve o recado, escolhe a música e manda o link.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060d1b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monta o seu cartão de Ano Novo">
+<meta property="og:description" content="De graça até 31 de dezembro. Você escreve o recado, escolhe a música e manda o link.">
+<meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/ano-novo.jpg">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fontes/playwrite-br.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="estilo.css">
+<script src="../../config.js"></script>
+<script>/* aqui nao entra a classe js: no estilo do cartao ela esconde o que so aparece depois da meia-noite */
+document.documentElement.className=(BEMQRER.anoNovo.ligado&&new Date()<new Date(BEMQRER.anoNovo.ate+'T23:59:59-03:00')?'vale':'acabou')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="lampada" viewBox="0 0 40 62"><path class="soq" d="M20 0v8M13 7h14v13H13zM13 11.500h14M13 15.500h14"/><path class="vid" d="M14.500 20C5 27 3.500 35 5.500 42C8 51 13.500 56 20 56S32 51 34.500 42C36.500 35 35 27 25.500 20z"/><path class="fil" d="M14 43l3.500-11 2.500 7 2.500-7L26 43"/></symbol>
+  <symbol id="pregador" viewBox="0 0 9 25"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#8b95a6"/></symbol>
+</defs></svg>
+
+<div class="virada monta" id="monta">
+  <header><a class="casa" href="../../index.html#ano-novo" aria-label="BemQRer, página principal"><img src="../../assets/icone.svg" width="30" height="30" alt=""><span>Bem<b>QR</b>er</span></a></header>
+  <div class="varal" id="varal" aria-hidden="true"><svg viewBox="0 0 600 100" preserveAspectRatio="none"><path d="M0 2Q300 110 600 4"/></svg></div>
+
+  <main>
+    <div class="aberta">
+      <h1>Monta o seu cartão de Ano Novo</h1>
+      <p class="abre">De graça até 31 de dezembro. Escreve direto na folha: é assim que a pessoa vai ler.</p>
+      <noscript><p class="abre">Pra montar o link, esta página precisa do JavaScript ligado no navegador.</p></noscript>
+
+      <form id="f" novalidate autocomplete="off">
+        <div class="folha">
+          <svg class="prega" aria-hidden="true"><use href="#pregador"/></svg><svg class="prega" aria-hidden="true"><use href="#pregador"/></svg>
+          <div class="campo"><label for="para">Pra quem é</label><input id="para" name="para" type="text" placeholder="nome ou apelido" autocapitalize="words" enterkeyhint="next" aria-describedby="e-para"><p class="erro" id="e-para" aria-live="polite"></p></div>
+          <div class="campo"><label for="recado">O recado <span id="n-recado">até 240 letras</span></label><textarea id="recado" name="recado" rows="4" placeholder="o que você quer dizer" aria-describedby="n-recado e-recado"></textarea><p class="erro" id="e-recado" aria-live="polite"></p></div>
+          <div class="campo"><label for="de">Quem assina</label><input id="de" name="de" type="text" placeholder="o seu nome" autocapitalize="words" enterkeyhint="done" aria-describedby="e-de"><p class="erro" id="e-de" aria-live="polite"></p></div>
+        </div>
+        <p class="ajuda">Travou no recado? Conta uma coisa que vocês viveram em 2026 e outra que você quer em 2027.</p>
+        <div class="escolhe"><label for="musica">A música da meia-noite</label><select id="musica" name="musica"></select><a id="ouvir" href="https://www.youtube.com/watch?v=rBrd_3VMC3c" target="_blank" rel="noopener">Ouvir no YouTube</a></div>
+        <button class="botao" type="submit">Montar o cartão</button>
+      </form>
+
+      <section class="pronto" id="pronto" aria-labelledby="t-pronto" hidden>
+        <h2 id="t-pronto" tabindex="-1">O cartão pra <span id="nome"></span> tá pronto.</h2>
+        <div class="manda">
+          <a class="botao" id="ver" href="../index.html">Ver como ficou</a>
+          <a class="botao vazado" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <button class="botao vazado" id="copiar" type="button">Copiar o link</button>
+        </div>
+        <p class="feito" id="feito" role="status"></p>
+        <p class="na-mao" id="na-mao" hidden></p>
+        <p>Manda no dia 31, lá pelas 23h48. É a hora que o relógio do cartão marca quando abre.</p>
+        <p>Quer mudar alguma coisa? Muda na folha, que o link muda junto. O que já foi mandado fica como estava.</p>
+        <p>O recado não passa pela gente. Ele vai dentro do próprio link, e quem tiver o link consegue ler. O cartão abre pelo menos até 31 de janeiro.</p>
+      </section>
+    </div>
+
+    <div class="fechada">
+      <h1>O cartão de graça foi até 31 de dezembro.</h1>
+      <p class="abre">Os que já foram feitos continuam abrindo.</p>
+      <a class="botao" href="../../index.html">Conhecer o BemQRer</a>
+    </div>
+  </main>
+
+  <footer class="mar">
+    <svg class="orla" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 90V52C70 30 130 18 205 40C262 57 300 74 380 80C520 88 640 86 760 78C850 72 905 40 975 30C1050 20 1130 40 1200 58V90z"/></svg>
+    <p>O cartão é de graça pra você conhecer o BemQRer, um site de presente com as fotos, a carta e a música de vocês.</p>
+    <p><a href="../../index.html#exemplos">Ver os exemplos</a> <a href="../../privacidade/index.html#cartao">Privacidade</a></p>
+  </footer>
+</div>
+
+<script src="../../assets/cancoes.js"></script>
+<script src="../dados.js"></script>
+<script src="fazer.js"></script>
+</body>
+</html>

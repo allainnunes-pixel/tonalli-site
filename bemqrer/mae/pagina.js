@@ -4,13 +4,16 @@ var d=document,raiz=d.documentElement,$=function(i){return d.getElementById(i)};
 var calmo=raiz.classList.contains('calmo');
 
 /* ---------- som ---------- */
-var trilha=$('trilha'),som=$('som'),ligado=false,rampa=0;
+var trilha=window.Musica?Musica('trilha'):$('trilha'),som=$('som'),ligado=false,rampa=0;
 function volume(alvo,tempo,fim){clearInterval(rampa);var de=trilha.volume,p=0,n=Math.max(1,tempo/60);
   rampa=setInterval(function(){p++;try{trilha.volume=Math.max(0,Math.min(1,de+(alvo-de)*p/n))}catch(e){}if(p>=n){clearInterval(rampa);if(fim)fim()}},60)}
-function tocar(){ligado=true;som.setAttribute('aria-pressed','true');try{trilha.volume=0}catch(e){}
-  var p=trilha.play();if(p&&p.catch)p.catch(function(){});volume(.8,1800)}
-function calar(){ligado=false;som.setAttribute('aria-pressed','false');volume(0,500,function(){trilha.pause()})}
-som.onclick=function(){ligado?calar():tocar()};
+function marca(liga){ligado=liga;som.setAttribute('aria-pressed',String(liga))}
+function tocar(ja){marca(true);try{trilha.volume=0}catch(e){}
+  var p=trilha.play(ja);if(p&&p.catch)p.catch(function(){});volume(.8,1800)}
+function calar(){marca(false);volume(0,500,function(){trilha.pause()})}
+som.onclick=function(){ligado?calar():tocar(true)};
+/* a pessoa tambem pode parar e voltar no proprio tocador */
+trilha.addEventListener('play',function(){marca(true)});trilha.addEventListener('pause',function(){if(!d.hidden)marca(false)});
 d.addEventListener('visibilitychange',function(){if(!ligado)return;d.hidden?trilha.pause():trilha.play().catch(function(){})});
 
 /* ---------- capa ---------- */

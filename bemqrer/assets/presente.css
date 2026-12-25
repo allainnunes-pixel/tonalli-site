@@ -88,13 +88,16 @@
 .revelada.inteira img{height:clamp(4.600em,7.580em/var(--r),10.800em)}
 .r3.inteira{--alt:min(11.200em,15.280em/var(--r));left:calc(10em - var(--alt)*var(--r)/2 - .46em);top:min(19.700em,100cqh - 18.400em);width:calc(var(--alt)*var(--r) + .92em)}
 .r3.inteira img{height:var(--alt)}
-/* barra de baixo: trilha e passos */
+/* barra de baixo: a musica e os passos */
 .tocador{position:absolute;z-index:7;left:1em;right:1em;bottom:1em;display:flex;align-items:center;gap:.7em;height:3.100em;padding:0 1em 0 .45em;font:500 1em/1 Gabarito,sans-serif;text-align:left;color:#eef5ff;background:rgba(24,40,74,.94);border:0;border-radius:9em;cursor:pointer}
 .tocador::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}
 .tocador .bola{display:grid;place-items:center;flex:none;width:2.200em;height:2.200em;color:#1a1204;background:#e9bc4f;border-radius:50%}
 .tocador svg{width:1.100em;height:1.100em}
 .tocador .para{display:none}.tocador[aria-pressed=true] .para{display:block}.tocador[aria-pressed=true] .vai{display:none}
-.tocador .texto{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* o artista so aparece se couber inteiro: senao cai pra linha de baixo, que fica escondida */
+.tocador .texto{flex:1;display:flex;flex-wrap:wrap;min-width:0;height:1.300em;line-height:1.300;white-space:nowrap;overflow:hidden}
+.tocador .texto b{flex:none;max-width:100%;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tocador.muda{cursor:default;color:#b3c4df}.tocador.muda .bola{color:#b3c4df;background:#2b4273}
 .passos{display:flex;gap:.32em}
 .passos i{width:.5em;height:.5em;border-radius:50%;background:#5c7099;transition:background .3s,box-shadow .3s}
 .passos i.foi{background:#ffe7a8;box-shadow:0 0 .6em .1em rgba(255,215,120,.75)}
@@ -102,14 +105,22 @@
 .vira.volta{left:0;width:32%;min-width:44px}.vira.passa{right:0;width:66%}
 .vira:focus-visible{outline-offset:-6px;border-radius:2.300em}
 
-/* tela cheia, no celular de quem visita */
-.fone.cheia{position:fixed;z-index:100;inset:0;margin:0!important;--w:100vw!important;width:100vw;height:100vh;height:100dvh;padding:0;border-radius:0;box-shadow:none;background:#081120}
+/* tela cheia: o resto da pagina sai. Com musica, o tocador do YouTube fica logo abaixo do presente (de pe) ou ao lado (deitado), sem nada por cima */
+.so-presente{--alto:100vh;--som:0px;background:#081120}
+@supports (height:100dvh){.so-presente{--alto:100dvh}}
+.so-presente body>:not(main):not(svg),.so-presente main>:not(.testar),.so-presente .testar>.chamar,.so-presente #teste>:not(.radio),.so-presente .radio>:not(.musica),.so-presente .lencol>:not(.pano),.so-presente .prega{display:none!important}
+.so-presente .testar{display:block;padding:0;background:#081120}
+.so-presente .com-musica{--som:max(200px,56.250vw)}
+.so-presente .bancada{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0 4vw;height:var(--alto);margin:0}
+.so-presente #teste{flex:none;display:block;width:100%;min-height:0;margin:0}
+.so-presente .curto,.so-presente .musica,.so-presente .pano{display:block;max-width:none;margin:0!important;padding:0!important}.so-presente .pano::before{content:none}
+.fone.cheia{--w:min(100vw,(var(--alto) - var(--som))/1.600)!important;flex:none;width:var(--w);height:calc(var(--alto) - var(--som));margin:0!important;padding:0;border-radius:0;box-shadow:none;background:#081120}
+@media (min-aspect-ratio:1/1){.so-presente .bancada{flex-direction:row}.so-presente .com-musica{--som:0px}.so-presente #teste{width:min(46vw,680px)}.so-presente .testar:not(.com-musica) #teste{display:none}.fone.cheia{--w:min(46vw,var(--alto)*.46)!important}}
 .cheia .tela{width:100%;height:100%;border-radius:0}
 .fecha{display:none}
 .cheia .fecha{display:grid;place-items:center;position:absolute;z-index:9;top:max(10px,env(safe-area-inset-top));right:10px;width:46px;height:46px;color:#eef5ff;background:rgba(8,17,32,.78);border:0;border-radius:50%;cursor:pointer}
 .cheia .fecha svg{width:20px;height:20px}
 .cheia .tocador{bottom:max(1em,env(safe-area-inset-bottom))}
-@media (min-width:560px){.fone.cheia{--w:min(100vw,46vh)!important;width:var(--w);left:50%;right:auto;transform:translateX(-50%);box-shadow:0 0 0 100vmax #081120}}
 
 /* outros varais */
 [data-varal=festa] .tela{background:#2a1238}
@@ -120,7 +131,7 @@
 [data-varal=manha] .nomes,[data-varal=manha] .ceu .legenda b,.fone[data-varal=manha] .fim-cena p{color:#0b1a33}
 [data-varal=manha] .letreiro .sub,[data-varal=manha] .bloco .rotulo,[data-varal=manha] .bloco .relogio,[data-varal=manha] .ceu .legenda span{color:#3a4c6e}
 [data-varal=manha] .bloco .n{color:#1f4fa8}[data-varal=manha] .bloco .n i{color:#0b1a33}
-[data-varal=manha] .tocador{color:#0b1a33;background:rgba(255,255,255,.95)}
+[data-varal=manha] .tocador{color:#0b1a33;background:rgba(255,255,255,.95)}[data-varal=manha] .tocador.muda .bola{color:#3a4c6e;background:#d5e1f3}
 [data-varal=manha] .passos i{background:#a9bbd8}[data-varal=manha] .passos i.foi{background:#d99a17;box-shadow:none}
 
 .calmo .ativa .revelada,.calmo .ativa canvas,.calmo .ativa .folha-carta b{animation:none!important}

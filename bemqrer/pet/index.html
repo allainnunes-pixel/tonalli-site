@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/presente.jpg">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fontes/special-elite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/musica.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
 <script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
@@ -53,9 +54,19 @@
     <p class="bilhete" aria-hidden="true">Téo, lê até o fim.<br>Bruna</p>
     <button id="abrir" class="botao" type="button">Abrir o processo</button>
   </div>
+  <p class="m-toca">Abre com música, pelo YouTube.</p>
 </header>
 
 <main id="pagina" tabindex="-1">
+
+  <section class="doc escuta">
+    <header><h2>Escuta autorizada</h2><p>prova A</p></header>
+    <figure class="musica prova" data-yt="wDoDYEFIMas" data-nome="The Pink Panther Theme, Henry Mancini">
+      <div class="gravador"><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=wDoDYEFIMas" target="_blank" rel="noopener" aria-label="The Pink Panther Theme, Henry Mancini. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>The Pink Panther Theme</b><span>Henry Mancini</span></a></div><p class="k7"><span>cozinha, 3h12</span></p></div>
+      <p class="m-aviso" role="status"></p>
+      <figcaption>É isto que toca na cabeça do réu quando alguém abre a geladeira.</figcaption>
+    </figure>
+  </section>
 
   <section class="doc ficha" data-vem="esq">
     <header><h2>Ficha de identificação</h2><p>fls. 1</p></header>
@@ -131,6 +142,16 @@
     <p class="dito achou">Aí você achou.</p>
   </section>
 
+  <section class="doc defesa">
+    <h2>Pedido da defesa</h2>
+    <p>Que esta música toque antes da sentença.</p>
+    <figure class="musica prova" data-yt="oat0l_Dau2Y" data-nome="Amigo Estou Aqui, Zé da Viola" data-trilha="trilha2">
+      <div class="gravador"><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=oat0l_Dau2Y" target="_blank" rel="noopener" aria-label="Amigo Estou Aqui, Zé da Viola. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Amigo Estou Aqui</b><span>Zé da Viola</span></a></div></div>
+      <p class="m-aviso" role="status"></p>
+    </figure>
+    <p class="carimbo azul">Deferido</p>
+  </section>
+
   <section class="doc carta" aria-labelledby="t-carta" data-vem="esq">
     <h2 id="t-carta">Era só por uma noite</h2>
     <p>Téo,</p>
@@ -170,11 +191,12 @@
 <footer>
   <a class="botao" href="../index.html?jeito=pet#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Helena Lopes. Nenhum frango foi recuperado.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Helena Lopes. As músicas são do Henry Mancini e do Zé da Viola e <a href="../privacidade/index.html#youtube">tocam pelo YouTube</a>. Nenhum frango foi recuperado.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
 <audio id="trilha2" src="trilha-final.m4a" loop preload="none"></audio>
+<script src="../assets/musica.js"></script>
 <script src="pagina.js"></script>
 </body>
 </html>

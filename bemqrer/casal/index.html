@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/presente.jpg">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fontes/playwrite-br.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/musica.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
 <script>(function(q){document.documentElement.className='js'+(/[?&]aberto=1/.test(q)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')})(location.search)</script>
@@ -34,8 +35,18 @@
   <div class="fala antes">
     <h1>Caio, apaga a luz do quarto.</h1>
     <button id="abrir" class="botao" type="button">Apaguei</button>
+    <p class="m-toca">Abre com música, pelo YouTube.</p>
   </div>
-  <p class="fala depois">Agora sim.<span>Desce devagar.</span></p>
+  <div class="fala depois">
+    <p class="agora">Agora sim.</p>
+    <figure class="musica lencol" data-yt="yKNxeF4KMsY" data-nome="Yellow, Coldplay">
+      <svg class="corda" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2C120 18 280 18 400 2"/></svg>
+      <div class="pano"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#8b95a6"/></svg><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=yKNxeF4KMsY" target="_blank" rel="noopener" aria-label="Yellow, Coldplay. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Yellow</b><span>Coldplay</span></a></div><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#8b95a6"/></svg></div>
+      <p class="m-aviso" role="status"></p>
+      <figcaption>Tocou no seu carro, na volta da serra. Eu fingi que não sabia a letra.</figcaption>
+    </figure>
+    <p class="desce">Desce devagar.</p>
+  </div>
 </header>
 
 <main id="pagina" tabindex="-1">
@@ -113,11 +124,12 @@
 <footer>
   <a class="botao" href="../index.html?jeito=casal#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Pavel Danilyuk. O mapa mostra o céu de verdade daquela hora e daquele lugar.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Pavel Danilyuk. A música é do Coldplay e <a href="../privacidade/index.html#youtube">toca pelo YouTube</a>. O mapa mostra o céu de verdade daquela hora e daquele lugar.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
 <script src="../assets/ceu.js"></script>
+<script src="../assets/musica.js"></script>
 <script src="pagina.js"></script>
 </body>
 </html>

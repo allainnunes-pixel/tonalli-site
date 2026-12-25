@@ -26,7 +26,7 @@ html:not(.js) #som{display:none}
 
 /* capa */
 #capa{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--noite)}
-#foto-capa{position:absolute;left:0;top:0;width:100%;height:76%;object-fit:cover;object-position:38% 0;-webkit-mask-image:linear-gradient(#000 64%,transparent);mask-image:linear-gradient(#000 64%,transparent)}
+#foto-capa{position:absolute;left:0;top:0;width:100%;height:76vh;height:max(76svh,426px);object-fit:cover;object-position:38% 0;-webkit-mask-image:linear-gradient(#000 64%,transparent);mask-image:linear-gradient(#000 64%,transparent)}
 .js #foto-capa{filter:brightness(var(--b,.1)) saturate(var(--s,.35));transition:filter .75s}
 .aberto #foto-capa{--b:1;--s:1}
 #lampadas i{position:absolute;width:0;height:0;opacity:0;transition:opacity .4s}
@@ -38,11 +38,26 @@ html:not(.js) #som{display:none}
 #capa h1{max-width:9em;font-size:clamp(2.250rem,10.800vw,3.300rem);line-height:1.420;color:#fff7e2}
 #capa .botao{margin-top:20px;min-width:180px}
 .antes{transition:opacity .6s,visibility 0s .6s}.aberto .antes{opacity:0;visibility:hidden}
-.depois{font:300 clamp(2.200rem,10.500vw,3.200rem)/1.450 Mao,cursive;color:#fff7e2;opacity:0;transition:opacity 1.200s .3s}
-.depois span{display:block;margin-top:.55em;font-size:.52em;line-height:1.800;color:var(--luz)}
-.depois{pointer-events:none} /* transparente e por cima do botao: nao pode pegar o toque */
-.pronta .depois{opacity:1}
+.antes .m-toca{margin-top:14px;color:#dbe4f3}
+.depois{visibility:hidden;opacity:0;transition:opacity .6s} /* escondido ate abrir: fica por cima do botao */
+.aberto .depois{visibility:visible}.pronta .depois{opacity:1}
+.agora{font:300 clamp(2.200rem,10.500vw,3.200rem)/1.450 Mao,cursive;color:#fff7e2;text-shadow:0 2px 14px rgba(5,10,20,.85)}
+.desce{margin-top:12px;font:300 1.200rem/1.800 Mao,cursive;color:var(--luz)}
 html:not(.js) .antes .botao{display:none}html:not(.js) .depois{display:none}
+
+/* a musica: um lencol pendurado no varal, como cinema de acampamento */
+.lencol{max-width:max(340px,min(540px,62vh));max-width:max(340px,min(540px,62svh));margin:4px -10px 0;padding-top:10px}
+.corda{position:absolute;left:-12px;top:0;width:calc(100% + 24px);height:20px;overflow:visible}
+.corda path{fill:none;stroke:#c9a968;stroke-width:2;vector-effect:non-scaling-stroke}
+.pano{position:relative;padding:15px 9px 19px}
+.pano::before{content:"";position:absolute;inset:0;background:linear-gradient(97deg,rgba(60,50,30,.26),transparent 7% 30%,rgba(60,50,30,.13) 38%,transparent 47% 70%,rgba(60,50,30,.15) 79%,transparent 88%,rgba(60,50,30,.28)),#efe8d6;clip-path:polygon(0 1.500%,4% 0,50% 1.800%,96% 0,100% 1.500%,99.200% 50%,100% 97%,94% 99.200%,86% 97.200%,77% 99.700%,68% 97.600%,58% 100%,47% 97.800%,37% 99.800%,27% 97.500%,17% 99.500%,8% 97.400%,0 99%,.8% 50%)}
+.lencol .prega{position:absolute;z-index:2;top:-15px;left:9%;width:10px;height:27px}.lencol .prega:last-child{left:auto;right:9%}
+.lencol .m-aviso{margin:10px 10px 0;color:var(--luz)}
+.lencol figcaption{margin:12px 10px 0;max-width:24em;font-size:1.120rem;line-height:1.420;color:#e6ecf7}
+.pronta .pano{transform-origin:50% 0;animation:solta-pano .8s cubic-bezier(.3,1.200,.5,1) backwards}
+@keyframes solta-pano{from{transform:perspective(900px) rotateX(-82deg)}}
+/* aberta, a capa passa um pouco da tela: o lencol fica no pe e o recado chama pra descer */
+@media (max-aspect-ratio:999/1000){.aberto #capa{height:calc(100vh + 126px);height:calc(100svh + 126px)}.aberto #foto-capa{-webkit-mask-image:linear-gradient(#000 48%,transparent 94%);mask-image:linear-gradient(#000 48%,transparent 94%)}}
 
 /* o poste */
 .trilho{position:relative;height:270vh;height:270svh}
@@ -136,7 +151,7 @@ footer p{margin-top:22px}footer a:not(.botao){display:inline-block;padding:10px 
   #foto-capa{height:100%;object-position:50% 34%;-webkit-mask-image:linear-gradient(#000 70%,transparent 104%);mask-image:linear-gradient(#000 70%,transparent 104%)}
   #capa .fala{left:max(var(--lado),6vw);bottom:9svh}
   #capa::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(75deg,rgba(5,10,20,.9),transparent 46%);pointer-events:none}
-  #capa h1,.depois{font-size:min(5vw,9svh)}
+  #capa h1,.agora{font-size:min(5vw,9svh)}.desce{font-size:min(2.100vw,3.800svh)}
 }
 @media (min-width:820px){
   :root{--lado:7vw}body{font-size:1.300rem}

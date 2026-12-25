@@ -1,6 +1,6 @@
 /* BemQRer: o que todo presente tem igual. Som, capa, barulhinhos e sorteio.
    Entra no fim da pagina, antes do pagina.js, que usa tudo pelo nome BQ:
-   BQ.$('id')  BQ.todos('.x')  BQ.aoAbrir(f)  BQ.aoVer(peca, f)  BQ.toc(...)  BQ.chia(...)  BQ.mostra(peca) */
+   BQ.$('id')  BQ.todos('.x')  BQ.aoAbrir(f)  BQ.aoVer(peca, f)  BQ.toc(...)  BQ.chia(...)  BQ.mostra(peca)  BQ.troca(trilha) */
 var BQ = (function () {
 'use strict';
 var d = document, raiz = d.documentElement, calmo = raiz.classList.contains('calmo'), direto = raiz.classList.contains('direto');
@@ -8,18 +8,26 @@ function $(i) { return d.getElementById(i); }
 function todos(s, r) { return [].slice.call((r || d).querySelectorAll(s)); }
 
 /* ---------- trilha ---------- */
-var trilha = $('trilha'), som = $('som'), ligado = false, rampa = 0, ctx = null;
+/* com o musica.js na pagina, trilha e o tocador do YouTube. Sem ele, e o <audio> */
+/* na capa, data-toca="vista": a musica so comeca quando o tocador aparecer, e enquanto isso ninguem e chamado para ele */
+var trilha = window.Musica ? Musica('trilha') : $('trilha'), som = $('som'), modo = $('capa').dataset.toca, ligado = false, rampa = 0, ctx = null;
 function volume(alvo, tempo, fim) {
   clearInterval(rampa); var de = trilha.volume, p = 0, n = Math.max(1, tempo / 60);
   rampa = setInterval(function () { p++; try { trilha.volume = Math.max(0, Math.min(1, de + (alvo - de) * p / n)); } catch (e) {} if (p >= n) { clearInterval(rampa); if (fim) fim(); } }, 60);
 }
-function tocar() {
-  ligado = true; som.setAttribute('aria-pressed', 'true'); try { trilha.volume = 0; } catch (e) {}
-  var p = trilha.play(); if (p && p.catch) p.catch(function () {}); volume(.75, 1800);
+function marca(liga) { ligado = liga; som.setAttribute('aria-pressed', String(liga)); }
+function tocar(ja) {
+  marca(true); try { trilha.volume = 0; } catch (e) {}
+  var p = trilha.play(ja); if (p && p.catch) p.catch(function () {}); volume(.75, 1800);
 }
-function calar() { ligado = false; som.setAttribute('aria-pressed', 'false'); volume(0, 500, function () { trilha.pause(); }); }
-som.onclick = function () { ligado ? calar() : tocar(); };
-d.addEventListener('visibilitychange', function () { if (!ligado) return; d.hidden ? trilha.pause() : trilha.play().catch(function () {}); });
+function calar() { marca(false); volume(0, 500, function () { trilha.pause(); }); }
+som.onclick = function () { ligado ? calar() : tocar(true); };
+/* a pessoa tambem pode parar e voltar no proprio tocador */
+function escuta(t) { t.ouvida = true; t.addEventListener('play', function () { trilha = t; marca(true); }); t.addEventListener('pause', function () { if (!d.hidden && t === trilha) marca(false); }); }
+escuta(trilha);
+/* outra musica no meio da pagina. Com o som desligado ela so fica esperando o toque */
+function troca(t) { var antes = trilha; if (t === antes) return; if (!t.ouvida) escuta(t); if (!ligado) return; clearInterval(rampa); antes.pause(); trilha = t; tocar('vista'); }
+d.addEventListener('visibilitychange', function () { if (!ligado) return; d.hidden ? trilha.pause() : trilha.play(modo).catch(function () {}); });
 
 /* ---------- barulhinhos: feitos na hora, so com o som ligado ---------- */
 function mesa() {
@@ -46,7 +54,7 @@ var fila = [], capa = $('capa');
 function aoAbrir(f) { raiz.classList.contains('aberto') ? f() : fila.push(f); }
 $('abrir').onclick = function () {
   if (raiz.classList.contains('aberto')) return;
-  tocar(); raiz.classList.add('aberto'); scrollTo(0, 0); $('pagina').focus({ preventScroll: true });
+  tocar(modo); raiz.classList.add('aberto'); scrollTo(0, 0); $('pagina').focus({ preventScroll: true });
   setTimeout(function () { capa.classList.add('foi'); }, calmo ? 60 : +capa.dataset.some || 2400);
   fila.forEach(function (f) { f(); });
 };
@@ -70,5 +78,5 @@ function sorte(s) { return function () { s = s * 16807 % 2147483647; return (s -
 /* aberto com dois cliques no computador, "pasta/" precisa virar "pasta/index.html" */
 if (location.protocol === 'file:') todos('a[href$="/"]').forEach(function (a) { a.href += 'index.html'; });
 
-return { $: $, todos: todos, raiz: raiz, calmo: calmo, direto: direto, toc: toc, chia: chia, aoAbrir: aoAbrir, aoVer: aoVer, mostra: mostra, sorte: sorte };
+return { $: $, todos: todos, raiz: raiz, calmo: calmo, direto: direto, toc: toc, chia: chia, aoAbrir: aoAbrir, aoVer: aoVer, mostra: mostra, sorte: sorte, troca: troca, trilha: trilha };
 })();

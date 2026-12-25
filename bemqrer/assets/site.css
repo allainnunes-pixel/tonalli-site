@@ -13,7 +13,7 @@ a{color:inherit}ul,ol{list-style:none}p,li{text-wrap:pretty}
 button,input,select,textarea{font:inherit;color:inherit}
 fieldset{border:0;min-width:0}
 :focus-visible{outline:3px solid #1f66c9;outline-offset:3px;border-radius:6px}
-.topo :focus-visible,.abertura :focus-visible,.testar :focus-visible,.exemplos :focus-visible,.pedir :focus-visible,footer :focus-visible{outline-color:var(--ouro2)}
+.topo :focus-visible,.abertura :focus-visible,.testar :focus-visible,.exemplos :focus-visible,.musicas :focus-visible,.pedir :focus-visible,footer :focus-visible{outline-color:var(--ouro2)}
 input[type=date]:focus-within{outline:3px solid var(--ouro2);outline-offset:3px}
 [hidden]{display:none!important}
 html:not(.js) .so-js{display:none!important}
@@ -30,7 +30,7 @@ html:not(.revisao) .rev{display:none}.revisao{--barra:42px}
 .previa{padding:9px var(--lado);font-size:1rem;line-height:1.350;color:#1a1204;background:#ffd76b}
 
 /* topo */
-.topo{position:sticky;z-index:20;top:0;display:flex;align-items:center;gap:12px;height:62px;padding:0 var(--lado);color:var(--neve);background:var(--noite);transition:background .25s}
+.topo{position:sticky;z-index:20;top:0;display:flex;align-items:center;gap:12px;height:62px;padding:0 var(--lado);color:var(--neve);background:var(--noite);transition:background .25s,translate .25s}
 .js .topo:not(.desceu){background:none}
 .marca{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:1.500rem;font-weight:800;letter-spacing:-.025em;text-decoration:none}
 .marca b{font-weight:900;color:var(--ouro)}
@@ -121,6 +121,81 @@ textarea{display:block;resize:vertical}
 .pendurado>.botao{margin-top:16px;color:var(--tinta);background:var(--neve)}.pendurado>.botao:hover{background:var(--ouro2)}
 .tambem{margin-top:44px;max-width:36em;font-size:1.250rem;line-height:1.400;font-weight:500}
 
+/* o presente de verdade: maior que os outros, com a luz do abajur caindo em volta. So aparece com exemploReal.ligado no config.js */
+html:not(.tem-real) .do-real{display:none!important}
+.um{display:block;overflow:visible;isolation:isolate;margin-top:26px}
+.um .fio-largo{width:100%}
+.um .pendurado{padding-top:34px}
+.um .print{margin:0 auto}
+.um .print::before{content:"";position:absolute;z-index:-1;inset:-26% -75% -20%;background:radial-gradient(closest-side,rgba(255,196,108,.36),rgba(255,184,86,.13) 52%,transparent);transition:opacity .6s 1.750s}
+.abajur{aspect-ratio:600/1067}
+.abajur img{transform:none;transition:opacity .16s 1.750s}
+.um-diz{position:relative;max-width:520px;margin:0 auto}
+.um h3{margin-top:30px;font-size:clamp(2.150rem,9.200vw,2.500rem);line-height:1.060}
+.um-diz p{margin-top:12px;font-size:1.200rem;line-height:1.440;color:#dbe5f5}
+.um .botao{margin-top:20px}
+.um-diz .nota{margin-top:18px;font-size:1.020rem;line-height:1.420;color:var(--nevoa)}
+.estes{margin-top:60px;padding:0 var(--lado);max-width:40em;font-size:1.180rem;line-height:1.420;color:#cbd8ee}
+.estes+.corda{margin-top:26px}
+
+/* cartao de Ano Novo: a praia do cartao, e o mar dela vira o fundo da secao de baixo. So aparece ate o dia marcado no config.js */
+html:not(.tem-ano) .do-ano{display:none!important}.tem-ano{--barra:46px}
+.faixa-ano{background:#ffd76b}
+.faixa-ano a{display:block;padding:10px var(--lado) 12px;font-weight:600;font-size:1.050rem;line-height:1.300;text-align:center;color:#1a1204;text-underline-offset:4px}
+.ano{--mar:84px;position:relative;isolation:isolate;padding:104px var(--lado) calc(var(--mar) + 66px);color:var(--neve);background:linear-gradient(var(--noite),#0b1830 40%,#16305a);overflow:clip}
+.ano::before,.ano::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:var(--mar);background:linear-gradient(#1b3866,var(--noite2))}
+.ano::after{background:radial-gradient(26% 78% at 50% 0,rgba(255,224,155,.5),transparent) 0 0/19% 100%,radial-gradient(22% 60% at 50% 0,rgba(255,214,130,.4),transparent) 4vw 0/31% 100%}
+.ano .orla{position:absolute;z-index:-1;left:0;bottom:calc(var(--mar) - 1px);width:100%;height:max(56px,7.500vw)}
+.ano .luzes{position:absolute;left:0;top:0;height:110px}.ano .arame{stroke:#3b5080}
+.ano p{max-width:29em;font-size:1.180rem;line-height:1.450;color:#d3dff2}
+.ano h2+p{margin-top:14px}.ano-diz p+p{margin-top:20px}
+.ano-mostra{display:grid;justify-items:center;margin:38px 0 40px}
+.ano h3{font-size:1.700rem}.ano h3+p{margin-top:8px}
+.ano .nota{margin-top:14px;font-size:1.050rem;color:#c3d0e6}
+#ano-insta .botao{margin-top:18px}
+
+/* a musica: um lencol no varal passa o video, e do lado desce um cordao de luz, uma lampada por musica */
+.musicas{padding:78px var(--lado) 88px;color:var(--neve);background:var(--noite2)}
+.grupos{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.grupos button{min-height:44px;padding:9px 16px 10px;font-weight:600;font-size:1.080rem;line-height:1.250;color:#e3ecfa;background:#1b3160;border:0;border-radius:999px;cursor:pointer;transition:background .15s}
+.grupos button:hover{background:#27437f}.grupos button[aria-pressed=true]{color:#1a1204;background:var(--ouro)}
+.lencol{--m-fundo:#101a30;--m-tinta:#eef5ff;--m-seta:var(--ouro);--m-fundo-seta:#1a1204}
+.lencol .pano{position:relative;padding:15px 9px 19px}
+.lencol .pano::before{content:"";position:absolute;inset:0;background:linear-gradient(97deg,rgba(60,50,30,.26),transparent 7% 30%,rgba(60,50,30,.13) 38%,transparent 47% 70%,rgba(60,50,30,.15) 79%,transparent 88%,rgba(60,50,30,.28)),#efe8d6;clip-path:polygon(0 1.500%,4% 0,50% 1.800%,96% 0,100% 1.500%,99.200% 50%,100% 97%,94% 99.200%,86% 97.200%,77% 99.700%,68% 97.600%,58% 100%,47% 97.800%,37% 99.800%,27% 97.500%,17% 99.500%,8% 97.400%,0 99%,.8% 50%)}
+.lencol .prega{top:-15px;left:9%;width:12px;height:33px;margin:0}.lencol .prega:last-child{left:auto;right:9%}
+.lencol .m-aviso{padding:4px 4px 0;color:var(--ouro2)}
+.radio>.musica{position:sticky;z-index:5;top:62px;margin:16px -8px 0;padding-top:28px}
+.radio>.musica::after{content:"";position:absolute;z-index:-1;inset:0 calc(8px - var(--lado)) -8px;background:linear-gradient(var(--noite2) calc(100% - 14px),transparent)}
+.radio .fio-largo{position:absolute;left:calc(8px - var(--lado));top:0;width:100vw;height:46px}
+.radio .fio-largo path{fill:none;stroke:#3b5080;stroke-width:3;vector-effect:non-scaling-stroke}
+.radio .deitado{display:none}
+.colando>.musica{position:relative;top:0}
+.cordao li{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding-left:2px}
+.cordao li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#3b5080}
+.cordao li:last-child::before{bottom:50%}
+.toca{flex:1 1 200px;display:flex;align-items:center;gap:13px;min-height:60px;padding:6px 0;text-align:left;background:none;border:0;cursor:pointer}
+.toca b,.toca small{display:block}.toca b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.toca b{font-size:1.200rem;font-weight:700;line-height:1.200}.toca small{margin-top:1px;font-size:1rem;line-height:1.250;color:var(--nevoa)}
+/* so com mouse: no celular a cor ficava presa na ultima musica tocada */
+@media (hover:hover){.toca:hover b{color:var(--ouro2)}.toca:hover .vid{fill:#a08c55}}
+.esta .toca b{color:var(--ouro2)}
+.bulbo{flex:none;width:36px;height:36px;overflow:visible}
+.bulbo .soq{fill:#8b95a6}.bulbo .vid{fill:#53658c;transition:fill .25s}.bulbo .halo{opacity:0;transition:opacity .4s}
+.esta .bulbo .vid{fill:#fff4d2}.esta .bulbo .halo{opacity:1}
+.quero-essa{flex:none;display:none;align-items:center;min-height:44px;padding:9px 18px 10px;font-weight:700;font-size:1.050rem;line-height:1.250;text-decoration:none;color:#1a1204;background:var(--ouro);border-radius:999px}
+.quero-essa:hover{background:var(--ouro2)}.esta .quero-essa{display:inline-flex}
+.colar{margin-top:28px}.colar label{font-weight:600}.colar div{display:flex;gap:10px;margin-top:8px}.colar input{flex:1;min-width:0}
+.radio .nota{margin-top:14px;max-width:38em;font-size:1rem;line-height:1.450;color:var(--nevoa)}.radio .nota:empty{display:none}
+.radio>.nota{margin-top:22px}.radio .nota a{color:var(--ouro2);text-underline-offset:3px}
+.radio .ruim{color:#ffd76b}
+/* a mesma peca dentro do teste */
+.curto .musica{position:relative;top:0;z-index:0;margin:0;padding-top:16px}.curto .musica::after{content:none}
+.vazia .m-play,.musica:not(.vazia) .m-vazio{display:none}
+.vazia .m-tela{display:grid;place-items:center;background:none}.perguntar .m-vazio{margin:0;padding:12px;font:300 1.050rem/1.700 Mao,cursive;text-align:center;color:#25459f}
+.curto .cordao{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:4px}
+.curto .cordao li:nth-last-child(2)::before{bottom:50%}
+.curto .toca{flex-basis:0;gap:9px;min-height:54px;padding:4px 0}.curto .toca b{font-size:1.060rem;line-height:1.150}.curto .toca small{font-size:.950rem;line-height:1.180}
+.curto .bulbo{width:28px;height:28px}
+
 /* o que vai dentro */
 .dentro,.como,.precos,.perguntas{padding:86px var(--lado) 0}
 .abre{margin-top:14px;max-width:33em;font-size:1.180rem;line-height:1.420;color:var(--tinta2)}
@@ -150,16 +225,6 @@ textarea{display:block;resize:vertical}
 .segredos button::before{content:"";position:absolute;left:50%;top:18px;width:30px;height:30px;margin:-15px;border:2px solid rgba(255,238,200,.9);border-radius:50%;transition:background .3s,box-shadow .3s,border-color .3s,scale .3s}
 .segredos button:hover::before{scale:1.200}
 .segredos button[aria-pressed=true]::before{border-color:transparent;background:radial-gradient(#fff 28%,rgba(255,236,180,.95) 44%,rgba(255,214,120,.35) 72%,transparent);box-shadow:0 0 46px 26px rgba(255,205,100,.45)}
-.ouvir{display:flex;align-items:center;gap:18px;width:min(100%,460px);min-height:92px;padding:0;text-align:left;background:none;border:0;cursor:pointer}
-.ouvir .bola{display:grid;place-items:center;flex:none;width:84px;height:84px;color:var(--ouro2);background:var(--tinta);border-radius:50%;transition:background .18s}
-.ouvir:hover .bola{background:#1d3e78}
-.ouvir .para{display:none}.ouvir[aria-pressed=true] .para{display:block}.ouvir[aria-pressed=true] .vai{display:none}
-.onda{flex:1;display:flex;align-items:center;gap:3px;height:74px}
-.onda i{flex:1;max-width:6px;height:var(--h);background:#a4b4d1;border-radius:3px}
-.onda i.foi{background:#b9851a}
-.faixas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.faixas button{min-height:44px;padding:8px 17px 9px;font-weight:600;font-size:1.050rem;line-height:1.200;color:var(--tinta);background:#cfdcf0;border:0;border-radius:999px;cursor:pointer}
-.faixas button:hover{background:#bccde8}.faixas button[aria-pressed=true]{color:#fff;background:var(--tinta)}
 
 /* como funciona */
 .como{padding-top:110px}
@@ -184,6 +249,7 @@ textarea{display:block;resize:vertical}
 .valor{margin-top:6px;font-size:4.500rem;font-weight:900;line-height:1;letter-spacing:-.045em;white-space:nowrap}
 .valor span{font-size:.36em;font-weight:700;letter-spacing:-.01em}
 .valor span:first-child{vertical-align:.92em}
+.com-video a{display:inline-block;padding:11px 0;font-weight:600;line-height:1.300;text-underline-offset:4px}.destaque .com-video{color:#d3dff2}.com-video+ul{margin-top:4px}
 .planos ul{margin:16px 0 22px}
 .planos li{position:relative;padding:5px 0 5px 27px;line-height:1.380}
 .planos li::before{content:"";position:absolute;left:0;top:10px;width:15px;height:15px;background:#f3c95f;border-radius:50%;box-shadow:0 0 0 3px #fbeecb}
@@ -195,6 +261,21 @@ textarea{display:block;resize:vertical}
 .destaque .valor{color:var(--ouro2)}
 .planos .destaque li::before{background:#ffe9b3;box-shadow:0 0 9px 3px rgba(255,205,100,.6)}
 .planos .destaque .nota{color:#c3d0e6}.destaque .rev{color:#ffc46b}
+
+/* o mini video: um lencol em pe, preso na borda do cartao */
+.extra{display:grid;gap:22px;padding:26px 24px;background:#fff;border-radius:10px}
+.extra-diz p:last-child{margin-top:12px;max-width:27em;line-height:1.450}
+.filme{position:relative;width:min(100%,286px);margin:16px auto 0}
+.fio-filme{position:absolute;left:50%;top:-17px;width:calc(100vw - var(--lado)*2);height:26px;translate:-50% 0;overflow:visible}
+.fio-filme path{fill:none;stroke:#3b5080;stroke-width:3;vector-effect:non-scaling-stroke}
+.filme .pano::before{clip-path:polygon(0 .6%,4% 0,50% .8%,96% 0,100% .6%,99.200% 50%,100% 98.700%,94% 99.700%,86% 98.800%,77% 99.900%,68% 99%,58% 100%,47% 99.100%,37% 99.900%,27% 99%,17% 99.800%,8% 98.900%,0 99.600%,.8% 50%)}
+.filme .m-tela{aspect-ratio:9/16;min-height:0;max-height:none;background:var(--noite)}
+.filme video{display:block;width:100%;height:100%;object-fit:cover}
+.filme .m-play{display:grid;grid-template-columns:auto 1fr;align-content:end;justify-content:start;gap:0 12px;width:100%;padding:0 14px 14px 16px;text-align:left;color:#fff;background:linear-gradient(transparent 80%,rgba(8,17,32,.75) 88%);border:0;cursor:pointer}
+.filme .m-play svg{grid-row:1/3;align-self:center;width:52px;height:52px;margin:0;padding:12px 11px 12px 14px}
+.filme .m-play b{align-self:end;font-size:1.200rem;line-height:1.150}.filme .m-play span{font-size:1rem;opacity:1}
+.filme.m-on .m-play{display:none}
+.extra-tem ul{margin-top:0}
 
 /* pagina no ar so para mostrar: sem pedido aberto */
 .demo .aberta,html:not(.demo) .so-demo{display:none!important}
@@ -223,6 +304,10 @@ details p{padding:0 30px 20px 0;max-width:38em}
 .ficha>p{margin-top:12px;color:#cbd8ee}
 .pedir form{display:grid;gap:16px;margin-top:26px}
 .pedir .botao{margin-top:4px}
+.pedir .quero-video{display:flex;align-items:center;gap:12px;min-height:44px;width:fit-content;cursor:pointer}
+.quero-video input{flex:none;display:grid;place-items:center;width:30px;height:30px;appearance:none;background:#fff;border-radius:8px;cursor:pointer}
+.quero-video input:checked{background:var(--ouro)}
+.quero-video input:checked::before{content:"";width:9px;height:16px;border:solid #1a1204;border-width:0 3px 3px 0;rotate:42deg;translate:0 -2px}
 .mais{border:solid #2b4273;border-width:2px 0}.mais summary{min-height:56px;font-size:1.120rem;font-weight:600}.mais>div{display:grid;gap:16px;padding:4px 0 22px}
 #aviso:empty{display:none}#aviso{padding:13px 16px;color:#1a1204;background:#ffd76b;border-radius:12px}
 .balao{margin-top:40px}
@@ -243,9 +328,14 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   .perguntar legend,.perguntar h3{font-size:clamp(1.420rem,.900rem + 2.300vw,2.100rem);line-height:1.120}
   .perguntar .nota{margin-top:9px;font-size:.980rem;line-height:1.360}
   .fichas,.dois,.arquivo,.perguntar textarea{margin-top:12px}.anda{margin-top:12px}.perguntar .botoes{margin-top:14px}
+  /* na pergunta da musica o video ocupa o lugar do celular; depois ele desce pra baixo dos botoes */
+  .na-musica #fone2{display:none}
 }
+@media (max-width:959px) and (min-height:501px){.radio>.cordao .toca,.quero-essa{scroll-margin-top:350px}}
+@media (max-width:1199px){.no-pronto .perguntar{display:flex;flex-direction:column}.no-pronto .curto{order:1;margin-top:22px}.no-pronto .anda{order:2}}
 @media (max-width:639px){.dizer .vazado{display:none}}
-@media (max-width:349px){.atalho{display:none}.mini{margin-left:auto}}
+@media (max-width:349px){.atalho{display:none}.mini{margin-left:auto}.quero-essa{margin:0 0 10px 49px}}
+@media (max-height:500px){.radio>.musica{position:relative;top:0}}
 @media (max-width:959px) and (max-height:720px){.perguntar textarea{height:5.600rem}.fichas{gap:7px}.fichas span{padding:10px 15px 11px}}
 @media (max-width:389px){.perguntar legend{font-size:1.340rem}.varais{gap:6px}.varais span{padding:10px 9px 11px;font-size:.960rem}[data-passo=pronto] .botoes{gap:8px}[data-passo=pronto] .botao{padding-left:15px;padding-right:15px}}
 @media (min-width:640px){
@@ -253,9 +343,11 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   .corda{--c:300px;--v:34px}
   .pedir form,.mais>div{grid-template-columns:1fr 1fr}.longa,#aviso{grid-column:1/-1}.pedir .botao{justify-self:start}
   .planos{grid-template-columns:1.250fr 1fr;align-items:center}
+  .extra{grid-column:1/-1;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;gap:18px 34px;padding:0 30px 30px 26px}.filme{grid-area:1/1/5/2;width:250px;margin:0}.fio-filme{display:none}.extra-diz{grid-area:2/2;padding-top:26px}.extra-tem{grid-area:3/2}
   .entrega{margin-inline:0}.entrega figcaption{padding-inline:0}
   .cartao-qr{padding:16px 16px 12px;margin-top:0;top:34%}.cartao-qr p{font-size:1.050rem}
   .varalzinho{font-size:17px}
+  .radio>.musica,.radio>.cordao{max-width:560px}.curto>.musica{max-width:420px}
 }
 @media (min-width:960px){
   body{font-size:1.220rem}
@@ -267,9 +359,11 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   html{scroll-padding-top:86px}
   .abertura{display:grid;grid-template-columns:minmax(0,1.180fr) minmax(0,1fr);align-items:center;gap:3vw;margin-top:-74px;min-height:min(calc(100svh - var(--barra)),1010px);padding-block:98px 30px;background:radial-gradient(48% 74% at 74% 52%,#17305f,transparent 74%),var(--noite)}
   h1{font-size:min(7vw,14svh,7rem);line-height:.930}
-  .dizer{padding-top:min(13svh,120px)}
+  .dizer{padding-top:min(13svh,120px)}.tem-ano .dizer{padding-top:calc(min(13svh,120px) - 24px)}
   .sub{margin-top:26px;font-size:1.400rem}
   .dizer .botoes{margin-top:28px}.dizer .botao{padding:17px 30px 18px;font-size:1.220rem}
+  /* a faixa do Ano Novo toma 44px: a abertura se aperta um pouco para o botao continuar na primeira tela */
+  .tem-ano .sub{margin-top:17px}.tem-ano .dizer .botoes{margin-top:17px}
   .linha{margin-top:18px;font-size:1.080rem}
   .mostra{margin-top:0;gap:16px}
   #fone1{--w:min(23.500vw,calc((100svh - var(--barra) - 74px - 124px)/2.170),372px)}
@@ -278,11 +372,12 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   .testar .chamar{display:block;grid-area:1/2;padding-top:18px}.testar .chamar p{margin-top:14px}
   .chamar{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:5vw}.chamar p{margin:0;font-size:1.320rem}
   .bancada{display:contents}
-  #fone2{--w:min(340px,calc((100svh - 170px)/2.170));grid-area:1/1/3/2;align-self:center}
+  #fone2{--w:min(340px,calc((100svh - 170px)/2.170));grid-area:1/1/3/2;align-self:start;position:sticky;top:96px}
   .perguntar{grid-area:2/2;margin:26px 0 0;min-height:430px}
   .perguntar .luzes{margin-bottom:8px}
   .perguntar fieldset,.perguntar>div{margin-top:12px}
   .fichas{gap:10px;margin-top:26px}.fichas span{padding:14px 24px 15px;font-size:1.250rem}.varais span{padding:11px 20px 12px;font-size:1.120rem}
+  .perguntar>h3{margin-top:12px}
   .fichas,.dois{max-width:620px}.dois{gap:16px;margin-top:26px}
   .perguntar textarea{max-width:620px;margin-top:24px;font-size:1.200rem}
   .anda{max-width:620px;margin-top:34px}
@@ -294,16 +389,33 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   .quatro .print{width:min(100%,250px)}.quatro .vitrine{border-width:7px;border-radius:32px}.quatro .pendurado h3{font-size:min(2.080vw,1.700rem)}.quatro .pendurado>p{font-size:1.120rem;min-height:7.200em}
   .print{width:min(100%,310px);transition:rotate .5s cubic-bezier(.3,1.600,.5,1)}.print:hover{rotate:-1.500deg}
   .pendurado h3{margin-top:28px;font-size:2rem}.pendurado>p{font-size:1.220rem;min-height:4.300em}
+  /* o de verdade, lado a lado */
+  .um{display:block;margin-top:44px;padding:0 var(--lado) 12px}.um .pendurado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:5vw;padding-top:48px}
+  .um .print{width:min(100%,356px)}.um .print::before{inset:-22% -62% -18%}
+  .um-diz{max-width:560px;margin:0}.um h3{margin-top:0;font-size:3.300rem}.um-diz p{margin-top:18px;font-size:1.320rem}.um .botao{margin-top:28px;padding:17px 30px 18px;font-size:1.220rem}.um-diz .nota{margin-top:26px;font-size:1.080rem}
+  .estes{margin-top:96px;padding:0 var(--lado);font-size:1.320rem;max-width:44em}.estes+.corda{margin-top:34px}
   .tambem{margin-top:64px;max-width:32em;font-size:1.700rem;line-height:1.300}
+  .ano{--mar:130px;display:grid;grid-template-columns:1.100fr .9fr;column-gap:6vw;padding-block:170px calc(var(--mar) + 70px)}
+  .ano-diz{grid-area:1/1;align-self:end}.ano-pede{grid-area:2/1;margin-top:44px}.ano-mostra{grid-area:1/2/3/3;align-self:center;margin:0}
+  .ano p{font-size:1.320rem}.ano h2+p{margin-top:22px}.ano-diz p+p{margin-top:28px}.ano h3{font-size:2rem}.ano .nota{font-size:1.120rem}
+  .musicas{padding-block:104px 116px}
+  .musicas>.radio{display:grid;grid-template-columns:minmax(0,1.120fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:7vw}
+  .grupos{grid-area:1/1/2/3;gap:10px;margin-top:44px}.grupos button{padding:12px 21px 13px;font-size:1.180rem}
+  .musicas .musica{position:relative;top:0;grid-area:2/1;max-width:none;margin:34px 0 0;padding-top:32px}.musicas .musica::after{content:none}
+  .musicas .fio-largo{left:calc(var(--lado)*-1);height:52px}.radio .em-pe{display:none}.radio .deitado{display:inline}
+  .musicas .lencol .prega{top:-19px;width:14px;height:39px}
+  .musicas .cordao{grid-area:2/2/5/3;max-width:none;margin-top:96px}.musicas .cordao li:first-child::before{top:-46px}
+  .musicas .toca{min-height:66px}.musicas .toca b{font-size:1.420rem}.musicas .toca small{font-size:1.120rem}.musicas .bulbo{width:44px;height:44px}
+  .colar{grid-area:3/1;max-width:560px;margin-top:34px}.radio>.nota{grid-area:4/1}
   .dentro{padding-top:120px}
   .mesa{grid-template-columns:repeat(12,1fr);gap:96px 4.500vw;align-items:end;margin-top:64px}
-  .p-fotos{grid-area:1/1/2/8}.p-ceu{grid-area:1/8/2/13}.p-segredo{grid-area:2/1/3/7}.p-carta{grid-area:2/7/3/13}.p-conta{grid-area:3/1/4/8}.p-trilha{grid-area:3/8/4/13}
+  .p-fotos{grid-area:1/1/2/8}.p-ceu{grid-area:1/8/2/13}.p-segredo{grid-area:2/1/3/7}.p-carta{grid-area:2/7/3/13}.p-conta{grid-area:3/1/4/13}
   .varalzinho{margin:0;padding:38px 1vw 8px;overflow-x:visible;font-size:min(1.450vw,22px)}.varalzinho .fio-largo{height:46px}
   .varalzinho .revelada,.varalzinho .revelada:first-of-type{flex:0 0 32%;margin-left:0}
   .p-ceu canvas{width:min(100%,390px)}
   .bilhete{width:min(100%,520px);font-size:24px;padding:52px 34px 34px 74px;background:linear-gradient(90deg,transparent 54px,#e58d88 54px,#e58d88 56px,transparent 56px),repeating-linear-gradient(transparent 0,transparent 46px,#c3d4ee 46px,#c3d4ee 48px) 0 5px,var(--papel)}
   .segredos p{left:26px;bottom:22px;font-size:1.350rem}
-  .rolando{font-size:min(9.600vw,9rem)}
+  .rolando{font-size:min(12.200vw,12.500rem)}
   .peca h3{font-size:1.750rem;margin-top:28px}
   .como{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw;align-items:center;padding-top:150px}
   .como ol{margin-top:46px}.como li{padding:0 0 36px 78px}.como li::before{width:52px;height:52px;line-height:51px;font-size:1.550rem}.como li:not(:last-child)::after{left:24px;top:40px}
@@ -314,6 +426,7 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   .planos .destaque{padding:96px 44px 42px}
   .planos article{display:flex;flex-direction:column;padding:30px 28px}.planos article:not(.destaque){margin-left:-8px;padding-left:44px;border-radius:0 10px 10px 0}
   .planos .botao{margin-top:auto}
+  .extra{margin-top:58px;gap:20px 64px;padding:0 60px 44px 52px}.filme{width:320px}.filme .prega{top:-19px;width:14px;height:39px}.extra-diz p:last-child{font-size:1.200rem}.extra .botao{width:auto}
   .valor{font-size:5rem}.destaque .valor{font-size:6.800rem}
   .perguntas{display:grid;grid-template-columns:4fr 7fr;column-gap:6vw;padding-block:150px 140px}
   .perguntas>div{margin:0}.quem-vende{grid-template-columns:1fr 1fr;margin-top:44px;padding-top:26px}.abre{font-size:1.320rem}summary{min-height:70px;font-size:1.400rem}
@@ -321,17 +434,28 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   .pedir .fundo{grid-column:1/-1;height:min(52vw,86svh);object-position:50% 92%}
   .ficha{margin-top:-40px}.balao{position:sticky;top:110px;margin-top:-10px}
 }
-@media (min-width:960px) and (max-width:1199px){.quatro .pendurado>p{min-height:8.600em}.dizer .botao{padding:16px 21px 17px;font-size:1.090rem}}
+/* no computador o video fica ao lado da lista, e depois ao lado do texto */
+@media (min-width:1200px){
+  .curto{display:grid;grid-template-columns:minmax(356px,1.450fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 26px}
+  .curto>.musica{grid-area:1/1;max-width:none}.curto>div:not([hidden]){display:contents}
+  .curto .cordao{grid-area:1/2/3/3;align-self:start;grid-template-columns:1fr;margin-top:0}.curto .cordao li:nth-last-child(2)::before{bottom:0}.curto .toca{min-height:50px}.curto .nota{grid-area:2/1;margin-top:8px}
+  .no-pronto.com-musica .perguntar{display:grid;grid-template-columns:minmax(356px,1.250fr) minmax(0,1fr);column-gap:28px;align-content:start}
+  .no-pronto.com-musica .perguntar>*,.no-pronto.com-musica [data-passo=pronto]>*{grid-column:1/-1}
+  .no-pronto.com-musica .perguntar>.curto{grid-area:3/1/5/2;display:block;margin-top:6px}
+  .no-pronto.com-musica [data-passo=pronto]{display:contents}
+  .no-pronto.com-musica [data-passo=pronto]>h3{grid-area:3/2;align-self:end}.no-pronto.com-musica [data-passo=pronto]>h3+p{grid-area:4/2;align-self:start}
+}
+@media (min-width:960px) and (max-width:1199px){.topo{gap:16px}.topo nav{gap:0}.topo nav a{padding:0 10px;font-size:1.020rem}.quatro .pendurado>p{min-height:8.600em}.dizer .botao{padding:16px 21px 17px;font-size:1.090rem}}
 /* o movimento da pagina principal: a base fica em entra.css */
 .montando svg{opacity:0}.qr{position:relative}.voa{position:absolute;left:-100%;top:-100%;width:300%;height:300%;pointer-events:none}
 @keyframes corre{0%{opacity:0;transform:translateX(62vw) rotate(calc(var(--g,0deg) - 16deg))}12%{opacity:1}44%{transform:translateX(0) rotate(calc(var(--g,0deg) + 11deg))}60%{transform:rotate(calc(var(--g,0deg) - 6deg))}76%{transform:rotate(calc(var(--g,0deg) + 3deg))}89%{transform:rotate(calc(var(--g,0deg) - 1.200deg))}100%{transform:rotate(var(--g,0deg))}}
 @keyframes estende{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes sobe{from{scale:1 0}}
 .move .fio-grande{animation:estende 1s .1s ease-in-out backwards}
 .move .fio-largo{clip-path:inset(-20px 0 -20px 0);transition:clip-path 1.100s ease-in-out}
 .move [data-cena]:not(.in)>.fio-largo{clip-path:inset(-20px 100% -20px 0)}
 .move .pendurado:not(.in) .print,.move .varalzinho:not(.in) .revelada{opacity:0}
 .move .pendurado.in .print,.move .varalzinho.in .revelada{animation:corre 2.100s calc(var(--n,0)*.26s + .15s) cubic-bezier(.25,.7,.35,1) both}
+.move .um .pendurado:not(.in) .abajur img:nth-child(2),.move .um .pendurado:not(.in) .print::before{opacity:0;transition:none}
 .pendurado:nth-of-type(2),.revelada:nth-of-type(2){--n:1}.pendurado:nth-of-type(3),.revelada:nth-of-type(3){--n:2}.pendurado:nth-of-type(4){--n:3}
 .move .pendurado>:not(.print){transition:opacity .5s,translate .7s var(--mola),background .18s;transition-delay:calc(var(--n,0)*.26s + .7s),calc(var(--n,0)*.26s + .7s),0s}
 .move .pendurado:not(.in)>:not(.print):not(:focus-visible){opacity:0;translate:0 40px}
@@ -339,8 +463,6 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
 .move .bilhete[data-vem]:not(.in){rotate:16deg}
 .move .como li::before{transition:scale .55s var(--mola) .3s}.move .como li:not(.in)::before{scale:0}
 .move .como li::after{transform-origin:50% 0;transition:scale .7s ease-out .55s}.move .como li:not(.in)::after{scale:1 0}
-.move .ouvir:not(.in) .onda i{scale:1 0}.move .ouvir.in .onda i{animation:sobe .55s calc(var(--i)*16ms) var(--mola) backwards}
-.move .ouvir .bola{transition:background .18s,scale .6s var(--mola)}.move .ouvir:not(.in) .bola{scale:0}
 
 .calmo{scroll-behavior:auto}.calmo *,.calmo *::before,.calmo *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 /* sem script nao existe a classe calmo: aqui vale o pedido do aparelho */

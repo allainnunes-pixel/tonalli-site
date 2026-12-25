@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
+<link rel="stylesheet" href="../assets/musica.css">
 <script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
 <script src="../assets/entra.js"></script>
 </head>
@@ -46,12 +47,18 @@
       <button id="abrir" class="botao" type="button">Rasgar</button>
     </div>
   </div>
+  <p class="m-toca">Abre com música, pelo YouTube.</p>
 </header>
 
 <main id="pagina" tabindex="-1">
 
 <section class="abre">
   <h2 data-vem="esq">Rafa, este álbum é seu.</h2>
+  <figure class="musica telao" data-yt="7Ie4oL17Nwc" data-nome="É Uma Partida de Futebol, Skank">
+    <div class="painel"><b class="letreiro">Hino do Sofá F.C.</b><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=7Ie4oL17Nwc" target="_blank" rel="noopener" aria-label="É Uma Partida de Futebol, Skank. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>É Uma Partida de Futebol</b><span>Skank</span></a></div></div>
+    <p class="m-aviso" role="status"></p>
+    <figcaption data-vem="dir">Você canta essa em todo gol. Sempre errado.</figcaption>
+  </figure>
   <p data-vem="dir">Um sofá não cabe na mala. A gente mediu.</p>
   <p data-vem="esq">Então vão onze figurinhas. Falta uma, e no fim a gente explica.</p>
 </section>
@@ -130,10 +137,11 @@
 <footer>
   <a class="botao" href="../index.html?jeito=amigos#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Vitaly Gariev. Num presente de verdade, a foto da 12 entra quando ela acontecer: dá pra trocar sem mudar o link nem o QR.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Vitaly Gariev. A música é do Skank e <a href="../privacidade/index.html#youtube">toca pelo YouTube</a>. Num presente de verdade, a foto da 12 entra quando ela acontecer: dá pra trocar sem mudar o link nem o QR.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/musica.js"></script>
 <script src="../assets/base.js"></script>
 <script src="pagina.js"></script>
 </body>

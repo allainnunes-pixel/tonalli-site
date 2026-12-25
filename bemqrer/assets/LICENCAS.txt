@@ -13,8 +13,13 @@ Do banco Unsplash (https://unsplash.com/license):
   vo/      Junior REIS (https://unsplash.com/@juniorreisfoto)
 As pessoas e os cachorros das fotos nao tem ligacao com o BemQRer.
 
-MUSICA
-Todas livres para uso, inclusive comercial, sem pedir autorizacao. Conferidas na pagina de origem em 24/12/2026.
+MUSICA FAMOSA
+As musicas dos exemplos, da lista da pagina principal e do cartao de Ano Novo sao dos seus autores, artistas e gravadoras. Nenhuma gravacao delas fica guardada aqui: elas tocam no tocador do YouTube, a partir do canal do artista ou da gravadora, com os servicos de API do YouTube.
+Termos de Servico do YouTube: https://www.youtube.com/t/terms
+Os artistas e as gravadoras nao tem ligacao com o BemQRer nem o recomendam. YouTube e marca do Google LLC.
+
+MUSICA DE RESERVA
+So entra num exemplo quando o tocador do YouTube nao abre. Todas livres para uso, inclusive comercial, sem pedir autorizacao. Conferidas na pagina de origem em 24/12/2026.
 Os arquivos daqui foram cortados, tiveram o volume ajustado e foram gravados em AAC.
   casal/    Lovely Piano Song, de Rafael Krux. CC0 1.0. https://freepd.com/romantic.php (copia: https://web.archive.org/web/20251110155616/https://freepd.com/romantic.php)
   mae/      Romance Anonimo, autor desconhecido, seculo XIX. Violao: Jim Greeninger. CC0 1.0. https://musopen.org/music/570/francisco-tarrega/romance-de-juegos-prohibidos/ e https://commons.wikimedia.org/wiki/File:Romance_An%C3%B3nimo_(Jeux_interdits).ogg
@@ -24,7 +29,13 @@ Os arquivos daqui foram cortados, tiveram o volume ajustado e foram gravados em 
   pai/      Landra's Dream, de Jason Shaw. CC0 1.0. https://freepd.com/romantic.php (mesma copia do casal)
   vo/       Tarantella, tradicional italiana. Air Force Strings, da banda da Forca Aerea dos Estados Unidos, 2009. Obra do governo dos EUA, dominio publico. https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br
-Os musicos e as bandas nao tem ligacao com o BemQRer nem o recomendam.
+Os musicos e as bandas da reserva tambem nao tem ligacao com o BemQRer nem o recomendam.
+
+MINI VIDEO DE EXEMPLO (assets/video/)
+Feito para este site, com as fotos do casal, de Pavel Danilyuk (Pexels), e a Lovely Piano Song, de Rafael Krux (CC0 1.0). As duas licencas estao acima.
+
+CARTAO DE ANO NOVO (ano-novo/)
+A praia, as luzes e os fogos sao desenhados pelo proprio cartao, feitos para este site. A musica de reserva e a Ukulele Song do exemplo amigos/, de Rafael Krux (CC0 1.0).
 
 QR CODE
 Os codigos sao gerados pelo arquivo assets/qr.js, escrito para este site.

@@ -1,13 +1,15 @@
 (function () {
 'use strict';
 var d = document, raiz = d.documentElement, $ = function (i) { return d.getElementById(i); }, todos = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
-var direto = raiz.classList.contains('direto'), calmo = raiz.classList.contains('calmo'), trilha = $('trilha'), som = $('som'), capa = $('capa'), foto = $('foto-capa');
+var direto = raiz.classList.contains('direto'), calmo = raiz.classList.contains('calmo'), trilha = window.Musica ? Musica('trilha') : $('trilha'), som = $('som'), capa = $('capa'), foto = $('foto-capa');
 
 /* ---------- som ---------- */
+var voltar = false;
 function marca() { som.setAttribute('aria-pressed', String(!trilha.paused)); }
-function toca() { trilha.volume = .8; var p = trilha.play(); if (p && p.catch) p.catch(marca); }
+function toca(ja) { trilha.volume = .8; var p = trilha.play(ja); if (p && p.catch) p.catch(marca); marca(); }
 trilha.addEventListener('play', marca); trilha.addEventListener('pause', marca);
-som.onclick = function () { if (trilha.paused) toca(); else trilha.pause(); };
+som.onclick = function () { if (trilha.paused) toca(true); else { trilha.pause(); marca(); } };
+d.addEventListener('visibilitychange', function () { if (d.hidden) { voltar = !trilha.paused; trilha.pause(); } else if (voltar) toca(); });
 
 /* ---------- capa: as lampadas estao na foto, aqui so vem o brilho ---------- */
 var LUZES = { cel: [[.0089, .0611], [.1439, .0857], [.3067, .0909], [.4633, .0992], [.6447, .0813], [.8993, .074]], pc: [[.0894, .068], [.1504, .1069], [.2569, .1685], [.3152, .1868], [.3866, .2019], [.4734, .2301], [.5714, .2328], [.6651, .2418], [.7694, .2159], [.916, .1994]] };
@@ -22,8 +24,8 @@ function lampadas() {
 }
 if (foto.complete) lampadas(); foto.addEventListener('load', lampadas);
 $('abrir').onclick = function () {
-  toca(); var l = todos('#lampadas i'), n = l.length, passo = calmo ? 0 : 1500 / n;
-  raiz.classList.add('aberto'); foto.style.setProperty('--b', calmo ? 1 : .1);
+  toca(); raiz.classList.add('aberto'); lampadas(); var l = todos('#lampadas i'), n = l.length, passo = calmo ? 0 : 1500 / n;
+  foto.style.setProperty('--b', calmo ? 1 : .1);
   l.forEach(function (x, i) { setTimeout(function () { x.classList.add('on'); foto.style.setProperty('--b', (.1 + .9 * (i + 1) / n).toFixed(2)); foto.style.setProperty('--s', (.35 + .65 * (i + 1) / n).toFixed(2)); }, 350 * !calmo + i * passo); });
   setTimeout(function () { raiz.classList.add('pronta'); $('pagina').focus({ preventScroll: true }); }, calmo ? 0 : 350 + n * passo + 300);
 };
@@ -75,7 +77,7 @@ roda.addEventListener('click', function (e) {
 $('desisto').onclick = function () { acha(false); };
 
 /* ---------- boa noite ---------- */
-$('apagar').onclick = function () { raiz.classList.add('apagou'); $('tchau').textContent = 'Boa noite, Caio.'; $('tchau').tabIndex = -1; $('tchau').focus({ preventScroll: true }); if (!trilha.paused) { var v = setInterval(function () { if (trilha.volume > .06) trilha.volume -= .05; else { clearInterval(v); trilha.pause(); } }, 140); } };
+$('apagar').onclick = function () { raiz.classList.add('apagou'); $('tchau').textContent = 'Boa noite, Caio.'; $('tchau').tabIndex = -1; $('tchau').focus({ preventScroll: true }); if (!trilha.paused) { var v = setInterval(function () { if (trilha.volume > .06) trilha.volume -= .05; else { clearInterval(v); trilha.pause(); marca(); } }, 140); } };
 
 function arruma() { lampadas(); camera(); pinta(); }
 var espera; addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(arruma, 120); }); addEventListener('load', arruma); arruma();

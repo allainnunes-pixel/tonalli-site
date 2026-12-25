@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
+<link rel="stylesheet" href="../assets/musica.css">
 <script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
 <script src="../assets/entra.js"></script>
 </head>
@@ -81,6 +82,7 @@
     </svg>
     <p class="fita">Pai, isto aqui é seu.</p>
     <button id="abrir" class="puxador" type="button">Abrir a porta</button>
+    <p class="m-toca">Abre com música, pelo YouTube.</p>
   </div>
 </header>
 
@@ -88,6 +90,12 @@
 
 <section class="abre">
   <img src="img/oficina.webp" width="1400" height="933" alt="Um homem grisalho, de óculos na ponta do nariz, trabalha curvado na bancada de uma oficina cheia de ferramentas.">
+  <figure class="musica radio" data-yt="cKEkePEpcp0" data-nome="Pai, Fábio Jr.">
+    <p class="fita" data-vem="cai">Rádio da oficina</p>
+    <div class="visor"><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=cKEkePEpcp0" target="_blank" rel="noopener" aria-label="Pai, Fábio Jr.. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Pai</b><span>Fábio Jr.</span></a></div><svg class="dial" viewBox="0 0 332 46" aria-hidden="true"><g><text x="26" y="17">88</text><text x="82" y="17">92</text><text x="138" y="17">96</text><text x="194" y="17">100</text><text x="250" y="17">104</text><text x="306" y="17">108</text></g><path d="M26 24v12M40 28v8M54 28v8M68 28v8M82 24v12M96 28v8M110 28v8M124 28v8M138 24v12M152 28v8M166 28v8M180 28v8M194 24v12M208 28v8M222 28v8M236 28v8M250 24v12M264 28v8M278 28v8M292 28v8M306 24v12M14 36h304"/><path class="agulha" d="M222 6v34"/></svg></div>
+    <p class="m-aviso" role="status"></p>
+    <figcaption data-vem="esq">Quando essa toca no rádio, o senhor muda de estação e diz que entrou serragem no olho. Hoje não muda.</figcaption>
+  </figure>
   <div>
     <h2 data-vem="esq">Abri a gaveta errada.</h2>
     <p data-vem="dir">Fui na sua oficina pegar a furadeira. Sentei no banquinho e fiquei quase uma hora.</p>
@@ -197,10 +205,11 @@
 <footer>
   <a class="botao" href="../index.html?jeito=pai#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Hasan Mrad.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Hasan Mrad. A música é do Fábio Jr. e <a href="../privacidade/index.html#youtube">toca pelo YouTube</a>.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/musica.js"></script>
 <script src="../assets/base.js"></script>
 <script src="pagina.js"></script>
 </body>

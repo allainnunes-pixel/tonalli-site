@@ -110,13 +110,15 @@ todas.onclick = function () {
 };
 
 /* ---------- a resposta ---------- */
+var primeira = BQ.trilha, depoisDoSim = window.Musica && Musica('trilha2');
 todos('#pergunta button').forEach(function (b) {
   b.onclick = function () {
     var g = $('sem-granola'), calma = b.hasAttribute('data-calma'); g.textContent = b.dataset.r || ''; g.hidden = !b.dataset.r;
     /* quem quer responder de viva voz nao ve alianca nem data: a tela so devolve o olhar */
     $('resposta').classList.add('disse'); $('resposta').classList.toggle('olhar', calma);
     (calma ? [523, 659] : [523, 659, 784, 1047]).forEach(function (f, i) { setTimeout(function () { BQ.toc(f, .5, .15, 'triangle'); }, i * 130); });
-    var s = $('sim'); s.focus({ preventScroll: true }); s.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' });
+    if (depoisDoSim) setTimeout(function () { BQ.troca(calma ? primeira : depoisDoSim); }, calma ? 0 : 700);
+    var s = $('sim'); s.focus({ preventScroll: true }); s.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: calma ? 'center' : 'start' });
   };
 });
 

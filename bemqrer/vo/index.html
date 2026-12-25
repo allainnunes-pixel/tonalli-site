@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
+<link rel="stylesheet" href="../assets/musica.css">
 <script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
 <script src="../assets/entra.js"></script>
 </head>
@@ -39,11 +40,18 @@
   <figure class="medalha"><img src="img/capa.webp" width="900" height="839" alt="De vestido rosa, a vó dá um beijo no rosto do vô, que está de suspensório e gravata-borboleta."></figure>
   <p>Vó Nair e vô Dito, a cartela de vocês está na mesa desde 1967.</p>
   <button id="abrir" class="botao" type="button">Pode cantar</button>
+  <p class="m-toca">Abre com música, pelo YouTube.</p>
 </header>
 
 <main id="pagina" tabindex="-1">
 
 <section class="regra">
+  <div class="bandeiras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <figure class="musica palanque" data-yt="IWAxEpyM3q4" data-nome="Como É Grande o Meu Amor por Você, Roberto Carlos">
+    <div class="luzes"><div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=IWAxEpyM3q4" target="_blank" rel="noopener" aria-label="Como É Grande o Meu Amor por Você, Roberto Carlos. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Como É Grande o Meu Amor por Você</b><span>Roberto Carlos</span></a></div></div>
+    <p class="m-aviso" role="status"></p>
+    <figcaption data-vem="esq"><svg class="corneta" viewBox="0 0 84 70" aria-hidden="true"><path d="M10 26l30-3L64 5c4 14 4 42 0 58L40 46l-30-3z" fill="#f4b62f"/><path d="M64 5c6 12 6 46 0 58-4-14-4-44 0-58z" fill="#a86f0b"/><path d="M10 26c-4 4-4 13 0 17zM22 45l4 20h10l-5-19z" fill="#e8622f"/><path d="M73 21c5 7 5 19 0 27M79 14c7 11 7 29 0 41" fill="none" stroke="#fff4dd" stroke-width="3" stroke-linecap="round"/></svg><span>Alô, quermesse. Esta a Manu oferece pra vó Nair e pro vô Dito. A música é de 1967, igual o casamento.</span></figcaption>
+  </figure>
   <h2 data-vem="esq">Na quermesse, número tem apelido.</h2>
   <p data-vem="dir">Vinte e dois é dois patinhos na lagoa, todo mundo sabe. Aqui em casa também é assim, só que os apelidos são outros.</p>
   <p data-vem="esq">Eu canto a pedra. Vocês põem o feijão.</p>
@@ -150,10 +158,11 @@
 <footer>
   <a class="botao" href="../index.html?jeito=vo#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Junior REIS.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Junior REIS. A música é do Roberto Carlos e <a href="../privacidade/index.html#youtube">toca pelo YouTube</a>.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/musica.js"></script>
 <script src="../assets/base.js"></script>
 <script src="pagina.js"></script>
 </body>

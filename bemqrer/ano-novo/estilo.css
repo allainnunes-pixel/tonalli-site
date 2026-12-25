@@ -1,0 +1,139 @@
+/* Cartao de Ano Novo: praia de noite, doze luzes e um relogio que so anda quando alguem acende uma */
+@font-face{font-family:Gabarito;src:url(../assets/fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Mao;src:url(../assets/fontes/playwrite-br.woff2) format("woff2");font-weight:100 400;font-display:swap}
+:root{--noite:#060d1b;--luz:#ffe3a1;--ouro:#e9bc4f;--claro:#eaf0fa;--nevoa:#bccbe3;--tinta:#25459f;--foco:#ffe3a1;--mar:max(176px,25svh);--ex-fundo:rgba(6,13,27,.8);--ex-tinta:#eaf0fa;--ex-borda:transparent;--ex-canto:999px;--ex-link:#ffe3a1;--som-fundo:rgba(6,13,27,.8);--som-tinta:#ffe3a1}
+html{background:var(--noite)}
+body{font:400 1.150rem/1.500 Gabarito,system-ui,sans-serif;color:var(--claro);background:var(--noite)}
+p{text-wrap:pretty}
+.botao{display:inline-block;min-height:54px;padding:13px 28px 15px;font:700 1.180rem/1.300 Gabarito,sans-serif;text-align:center;text-decoration:none;color:#1a1204;background:var(--ouro);border:0;border-radius:999px;cursor:pointer;transition:background .2s,transform .12s}
+.botao:hover{background:var(--luz)}.botao:active{transform:scale(.97)}
+.fio{min-height:48px;padding:10px 14px;font:600 1.080rem/1.300 Gabarito,sans-serif;color:var(--luz);text-decoration:underline;text-underline-offset:5px}
+html:not(.exemplo-aberto,.cartao-meu) .exemplo,html:not(.exemplo-aberto) .so-exemplo,html:not(.cartao-aberto) .so-cartao{display:none}
+html:not(.js) .exemplo,html:not(.js) .so-exemplo{display:revert}
+
+/* capa: a mesma praia, ainda no escuro */
+#capa{padding:70px 22px 0;text-align:center;transition:opacity .5s}
+.chama{display:grid;grid-template-rows:1fr var(--mar);justify-items:center;min-height:100%}
+.chama h1{align-self:end;padding-bottom:14px}
+.js #capa{min-height:0;overflow-y:auto}
+.aberto #capa{opacity:0}
+#capa h1{font:300 clamp(2rem,9.200vw,3.300rem)/1.550 Mao,cursive;color:#fff7e2;text-wrap:balance;overflow-wrap:anywhere}
+.pe{padding-top:26px}.pe .botao{min-width:180px}
+#capa .m-toca{margin-top:14px;color:var(--nevoa)}
+html:not(.js) #capa{display:none}
+.cortado{display:none;max-width:25em;margin:0 auto;font-size:1.200rem}
+.cortado p+p{margin-top:10px;color:var(--nevoa)}
+.link-cortado .chama,.link-cortado #som{display:none!important}.link-cortado .cortado{display:block}
+.link-cortado #capa{display:grid;place-items:center;padding-bottom:70px;background:var(--noite)}
+
+/* a praia */
+.virada{--n:0;position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto auto;min-height:100vh;min-height:100svh;padding-top:60px;overflow:hidden;overflow:clip;
+  background:radial-gradient(1.500px 1.500px at 12% 9%,#dfe9ff,transparent),radial-gradient(1px 1px at 27% 21%,#dfe9ff,transparent),radial-gradient(1.500px 1.500px at 41% 6%,#fff,transparent),radial-gradient(1px 1px at 58% 17%,#cfdcf5,transparent),radial-gradient(1.500px 1.500px at 71% 28%,#dfe9ff,transparent),radial-gradient(1px 1px at 84% 11%,#fff,transparent),radial-gradient(1.500px 1.500px at 93% 33%,#cfdcf5,transparent),radial-gradient(1px 1px at 7% 39%,#dfe9ff,transparent),radial-gradient(1px 1px at 35% 36%,#cfdcf5,transparent),radial-gradient(1px 1px at 64% 42%,#dfe9ff,transparent),radial-gradient(1.500px 1.500px at 19% 47%,#fff,transparent),radial-gradient(1px 1px at 48% 27%,#fff,transparent),radial-gradient(1.500px 1.500px at 53% 49%,#dfe9ff,transparent),radial-gradient(1px 1px at 88% 48%,#fff,transparent),radial-gradient(1px 1px at 76% 53%,#cfdcf5,transparent),radial-gradient(1px 1px at 29% 55%,#cfdcf5,transparent),linear-gradient(#050b17,#0b1830 48%,#16305a 78%)}
+/* o ceu esquenta a cada luz acesa */
+.virada::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(120% 60% at 50% 74%,rgba(255,196,96,.34),rgba(214,120,90,.12) 46%,transparent 72%);opacity:var(--n);transition:opacity .6s}
+#fogos{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+
+.cordas{position:relative;z-index:2;display:grid}
+.corda{position:relative;height:clamp(74px,11.600svh,100px)}
+.corda>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.corda path{fill:none;stroke:#435a8f;stroke-width:3;vector-effect:non-scaling-stroke}
+.lamp{position:absolute;left:var(--x);top:var(--y);width:min(16.600%,76px);min-height:66px;translate:-50% -2px;color:var(--claro)}
+.lamp svg{position:relative;width:28px;height:43px;margin:0 auto;overflow:visible;transform-origin:50% 0;rotate:var(--r)}
+.lamp span{position:relative;display:block;margin-top:1px;font:600 1rem/1.150 Gabarito,sans-serif;opacity:0;transition:opacity .3s}
+.lamp::before{content:"";position:absolute;left:50%;top:26px;width:132px;height:132px;translate:-50% -50%;border-radius:50%;background:radial-gradient(rgba(255,243,208,.95),rgba(255,217,135,.44) 15%,rgba(255,200,100,.13) 42%,transparent 70%);opacity:0;scale:.3;transition:opacity .25s,scale .5s cubic-bezier(.2,1.400,.4,1);pointer-events:none}
+.soq{fill:#1a2a4c;stroke:#6a82b8;stroke-width:1.600}
+/* o desenho e um so para as doze: a cor de cada uma chega por variavel */
+.vid{fill:var(--vidro,rgba(150,180,235,.13));stroke:var(--borda,#8aa2d6);stroke-width:1.800}
+.fil{fill:none;stroke:var(--fio,#8aa2d6);stroke-width:1.400;stroke-linejoin:round}
+.lamp.on::before{opacity:1;scale:1}.lamp.on span{opacity:1}
+.lamp.on{--vidro:#ffe9b3;--borda:#fff8e4;--fio:#d99a2b}
+.lamp.on svg{animation:balanca 1.500s ease-out}
+@keyframes balanca{0%{rotate:calc(var(--r) + 13deg)}25%{rotate:calc(var(--r) - 9deg)}50%{rotate:calc(var(--r) + 5deg)}75%{rotate:calc(var(--r) - 2deg)}}
+.lamp:focus-visible{outline-offset:-1px;border-radius:12px}
+/* a primeira que falta acena para quem ainda nao entendeu */
+.convida .lamp:not(.on):first-of-type::before{animation:acena 1.800s ease-in-out infinite}
+@keyframes acena{50%{opacity:.5;scale:.62}}
+
+/* o relogio pousa na linha do mar */
+.hora{position:relative;z-index:2;display:flex;justify-content:center;font:800 clamp(5rem,min(27vw,21svh),11rem)/.900 Gabarito,sans-serif;letter-spacing:-.010em;color:var(--claro);transition:opacity .5s,color .4s,text-shadow .6s}
+.hora b{width:.620em;text-align:center;font-weight:800}.hora i{width:.280em;text-align:center;font-style:normal;translate:0 -.050em}
+.hora .muda{animation:cai-numero .26s cubic-bezier(.2,.9,.3,1.300)}
+@keyframes cai-numero{from{opacity:.1;translate:0 -.260em}}
+.js:not(.aberto) .hora,.js:not(.aberto) .dica,.js:not(.aberto) #tudo{opacity:0}
+
+.mar{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;min-height:var(--mar);padding:20px 20px max(20px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(#1b3866,#0d1f40 34%,#070f1f)}
+.orla{position:absolute;z-index:-2;left:0;bottom:calc(100% - 1px);width:100%;height:max(46px,7.500vw)}
+.orla path{fill:#050a15}
+.orla g{opacity:0;transition:opacity .5s .12s}.orla g.on{opacity:1}
+.orla circle{fill:#ffd98a}
+.brilhos{position:absolute;inset:0;overflow:hidden}
+.brilhos i{position:absolute;top:0;left:var(--x);width:clamp(30px,8vw,92px);height:var(--h);translate:-50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(255,224,155,.8),rgba(255,200,105,.3) 42%,transparent);filter:blur(2px);opacity:0;transition:opacity .6s}
+.brilhos::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 1px at 24% 14%,rgba(10,24,50,.9),transparent),radial-gradient(46% 1.500px at 70% 21%,rgba(10,24,50,.9),transparent),radial-gradient(60% 2px at 38% 32%,rgba(9,21,44,.85),transparent),radial-gradient(52% 2px at 80% 43%,rgba(9,21,44,.85),transparent),radial-gradient(66% 3px at 20% 56%,rgba(8,18,38,.8),transparent),radial-gradient(60% 3px at 66% 70%,rgba(8,18,38,.8),transparent)}
+.brilhos i.on{opacity:1;animation:onda 3.600s ease-in-out infinite alternate;animation-delay:var(--a)}
+@keyframes onda{from{transform:translateX(-3px) scaleX(.8)}to{transform:translateX(4px) scaleX(1.250)}}
+.mar>p,.mar>h2,.mar>button{position:relative}
+.dica{display:grid;place-items:center;min-height:3.100em;max-width:19em;font-size:1.320rem;font-weight:500;line-height:1.300;text-wrap:balance;transition:opacity .5s}
+.feliz{font:300 clamp(1.550rem,7vw,2.500rem)/1.600 Mao,cursive;color:#fff7e2;text-wrap:balance;overflow-wrap:anywhere}
+#ler{margin-top:12px}
+.js:not(.virou) .feliz,.js:not(.festa) #ler,.virou #tudo{display:none}
+.zerou #tudo{visibility:hidden}
+/* a dica ainda fala com quem ouve a tela */
+.virou .dica{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+.virou .feliz{animation:chega .7s cubic-bezier(.2,.9,.3,1.200) backwards}.festa #ler{animation:chega .6s cubic-bezier(.2,.9,.3,1.200) .5s backwards}
+@keyframes chega{from{opacity:0;translate:0 22px}}
+.corda{transition:height .6s}.festa .lamp span{opacity:0}.festa .lamp{pointer-events:none}
+.zerou .hora{color:var(--luz);text-shadow:0 0 44px rgba(255,205,110,.55)}
+
+/* a musica: um lencol estendido no varal. Ate a meia-noite ele espera fora da cena, sem tocar */
+.livre{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:6px 16px 10px}
+.lencol{--m-fundo:#101a30;--m-tinta:#eef5ff;--m-seta:var(--ouro);--m-fundo-seta:#1a1204;position:relative;width:min(100%,460px);padding-top:10px}
+.js:not(.festa) .lencol{position:absolute;top:calc(100svh + 300px);left:16px;right:16px;margin:0 auto;visibility:hidden}
+.corda-lencol{position:absolute;left:-14px;top:0;width:calc(100% + 28px);height:20px;overflow:visible}
+.corda-lencol path,.corda-folha path{fill:none;stroke:#c9a968;stroke-width:2;vector-effect:non-scaling-stroke}
+.pano{position:relative;padding:14px 9px 18px}
+.pano::before{content:"";position:absolute;inset:0;background:linear-gradient(97deg,rgba(60,50,30,.26),transparent 7% 30%,rgba(60,50,30,.13) 38%,transparent 47% 70%,rgba(60,50,30,.15) 79%,transparent 88%,rgba(60,50,30,.28)),#efe8d6;clip-path:polygon(0 1.500%,4% 0,50% 1.800%,96% 0,100% 1.500%,99.200% 50%,100% 97%,94% 99.200%,86% 97.200%,77% 99.700%,68% 97.600%,58% 100%,47% 97.800%,37% 99.800%,27% 97.500%,17% 99.500%,8% 97.400%,0 98.800%,.8% 50%)}
+.prega{position:absolute;z-index:2;top:-15px;left:9%;width:10px;height:27px}.prega:last-child,.prega+.prega{left:auto;right:9%}
+.lencol .m-aviso{margin-top:8px;text-align:center;color:var(--luz);text-shadow:0 1px 6px #060d1b}
+.festa .pano{transform-origin:50% 0;animation:solta-pano .8s cubic-bezier(.3,1.200,.5,1) backwards}
+@keyframes solta-pano{from{transform:perspective(900px) rotateX(-84deg)}}
+
+/* o recado, em papel de caderno */
+.js:not(.virou) .leitura,.js:not(.virou) footer{display:none}
+.leitura{position:relative;padding:58px 18px 26px;text-align:center;background:linear-gradient(#070f1f,var(--noite) 60%)}
+.leitura:focus{outline:0}
+.corda-folha{position:absolute;left:0;top:44px;width:100%;height:20px}
+.folha{--l:2.500rem;position:relative;width:min(100%,600px);margin:0 auto;padding:calc(var(--l)*1.500) 22px calc(var(--l)*1) 60px;text-align:left;color:var(--tinta);background:linear-gradient(90deg,transparent 44px,#e58d88 44px,#e58d88 46px,transparent 46px),repeating-linear-gradient(transparent 0,transparent calc(var(--l) - 2px),#c3d4ee calc(var(--l) - 2px),#c3d4ee var(--l)) 0 14px,#fdfdfb;rotate:-1deg}
+.folha p{font:300 1.330rem/var(--l) Mao,cursive;overflow-wrap:anywhere}
+.folha .assina{margin-top:var(--l);font-size:1.650rem;text-align:right}
+.folha .prega{left:14%}.folha .prega+.prega{left:auto;right:14%}
+.js.escreve .folha span{opacity:0;transition:opacity .4s;transition-delay:calc(var(--i)*75ms)}
+.js.escreve .folha.in span{opacity:1}
+.leitura .fio{margin-top:22px}
+
+footer{padding:26px 20px calc(env(safe-area-inset-bottom) + 34px);text-align:center}
+footer p{margin-top:16px}
+footer p a{display:inline-block;padding:10px 4px;color:var(--luz);text-underline-offset:4px}
+.miudo{max-width:34em;margin:8px auto 0;font-size:1rem;line-height:1.500;color:var(--nevoa)}
+
+@media (max-height:800px){.festa .corda{height:58px}.festa .hora{font-size:4.500rem}.festa .mar{padding-top:12px;min-height:0}}
+
+/* celular deitado e celular baixo: tudo um pouco menor, e a pagina rola se precisar */
+@media (max-height:600px){
+  .virada{padding-top:54px}.corda{height:70px}.lamp{min-height:62px}.lamp svg{width:25px;height:38px}
+  :root{--mar:150px}.mar{padding-top:12px}.dica{min-height:2.700em;font-size:1.200rem}
+  .festa .corda{height:46px}.festa .hora{font-size:3rem}.festa .mar{padding-top:6px;padding-bottom:12px}.livre{padding-block:0 4px}.lencol{padding-top:6px}.pano{padding:10px 8px 14px}.feliz{font-size:1.500rem;line-height:1.500}#ler{min-height:48px;margin-top:12px;padding-block:10px 12px}
+}
+@media (min-width:900px),(min-aspect-ratio:3/2){
+  .cordas{grid-template-columns:1fr 1fr}.corda{height:clamp(84px,17svh,150px)}
+  .lamp svg{width:34px;height:53px}.lamp::before{top:32px;width:180px;height:180px}.lamp span{font-size:1.100rem}
+  .dica{font-size:1.550rem;max-width:24em;min-height:2.500em}
+  .mar{padding-top:26px}
+  .leitura{padding-top:84px}.corda-folha{top:70px}.folha{--l:2.900rem;padding-left:92px;padding-right:44px;background:linear-gradient(90deg,transparent 66px,#e58d88 66px,#e58d88 68px,transparent 68px),repeating-linear-gradient(transparent 0,transparent calc(var(--l) - 2px),#c3d4ee calc(var(--l) - 2px),#c3d4ee var(--l)) 0 14px,#fdfdfb}
+  .folha p{font-size:1.550rem}.folha .assina{font-size:1.900rem}
+}
+/* tela de computador baixa: o tocador fica no menor tamanho que o YouTube aceita, e a frase cabe junto */
+@media (max-height:800px) and (min-width:900px){.festa .corda{height:88px}.festa .hora{font-size:5rem}.lencol{width:376px}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){:root{--mar:130px}.corda{height:66px}.hora{font-size:4.600rem}#capa h1{font-size:1.850rem}.pe{padding-top:16px}#capa .m-toca{margin-top:8px}.lencol{width:376px}}
+/* tela grande de verdade: tudo cresce junto */
+@media (min-width:1400px) and (min-height:820px){#capa h1{font-size:4.200rem}.hora,.festa .hora{font-size:13rem}.dica{font-size:1.800rem}.lencol{width:600px}.feliz{font-size:3.300rem}}
+@media print{.virada{min-height:0}#fogos,.cordas,#ler,#de-novo{display:none}}

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../assets/entra.css">
+<link rel="stylesheet" href="../assets/musica.css">
 <script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
 <script src="../assets/entra.js"></script>
 </head>
@@ -41,6 +42,7 @@
     <p>Edição nº 1 (e única)<br>Nível: difícil pra quem escreveu</p>
   </div>
   <button id="abrir" type="button">Pegar o lápis</button>
+  <p class="m-toca">Abre com música, pelo YouTube.</p>
 </header>
 
 <main id="pagina" tabindex="-1">
@@ -48,6 +50,12 @@
 <section class="abre">
   <div>
     <h2 data-vem="esq">Esta não saiu no jornal.</h2>
+    <figure class="musica jornal" data-yt="zwqrmEMB0wc" data-nome="Velha Infância, Tribalistas">
+      <div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=zwqrmEMB0wc" target="_blank" rel="noopener" aria-label="Velha Infância, Tribalistas. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Velha Infância</b><span>Tribalistas</span></a></div>
+      <p class="celas" aria-hidden="true"><b>V</b><b>E</b><b>L</b><b>H</b><b>A</b><i></i><b>I</b><b>N</b><b>F</b><b>Â</b><b>N</b><b>C</b><b>I</b><b>A</b></p>
+      <p class="m-aviso" role="status"></p>
+      <figcaption data-vem="dir">Trilha deste sábado. Você cantou essa na padaria, com a boca cheia de pão de queijo.</figcaption>
+    </figure>
     <p data-vem="esq">Todo sábado, padaria, café e uma cruzada. Eu faço as horizontais e você faz as verticais. Esta aqui fui eu que escrevi, e deu mais trabalho do que parece.</p>
     <p data-vem="esq">Hoje só tem horizontal, e quem preenche é você. Depois eu explico.</p>
     <p class="mao" data-vem="esq">Vinícius</p>
@@ -145,6 +153,12 @@
     <div>
       <p id="sem-granola" class="mao" hidden></p>
       <h2>Agora pode olhar pra mim.</h2>
+      <figure class="musica jornal so-sim" data-yt="Bpfw47x5a90" data-nome="Pra Sonhar, Marcelo Jeneci" data-trilha="trilha2">
+        <div class="m-tela"><a class="m-play" href="https://www.youtube.com/watch?v=Bpfw47x5a90" target="_blank" rel="noopener" aria-label="Pra Sonhar, Marcelo Jeneci. Tocar pelo YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.500l18 10.500L4 22.500z" fill="currentColor"/></svg><b>Pra Sonhar</b><span>Marcelo Jeneci</span></a></div>
+        <p class="celas" aria-hidden="true"><b>P</b><b>R</b><b>A</b><i></i><b>S</b><b>O</b><b>N</b><b>H</b><b>A</b><b>R</b></p>
+        <p class="m-aviso" role="status"></p>
+        <figcaption>Esta eu guardei pra depois do sim.</figcaption>
+      </figure>
       <p>Eu estou aqui na frente, fingindo que leio o cardápio. <span class="so-sim">A aliança está no saquinho de pão.</span><span class="so-olhar">Sem pressa. O café ainda está quente.</span></p>
       <p class="so-sim"><b>Solução do próximo número:</b> você escolhe a data.</p>
     </div>
@@ -157,10 +171,11 @@
 <footer>
   <a class="botao" href="../index.html?jeito=pedido#pedir">Quero um assim</a>
   <p><a href="../index.html">Feito com BemQRer</a></p>
-  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Jonathan Borba.</p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Jonathan Borba. As músicas são dos Tribalistas e do Marcelo Jeneci e <a href="../privacidade/index.html#youtube">tocam pelo YouTube</a>.</p>
 </footer>
 
 <audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/musica.js"></script>
 <script src="../assets/base.js"></script>
 <script src="pagina.js"></script>
 </body>

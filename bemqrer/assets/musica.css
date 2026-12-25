@@ -1,0 +1,32 @@
+/* BemQRer: a musica famosa, no tocador do YouTube. A moldura em volta e de cada pagina, no estilo.css dela.
+   Regra do YouTube: o quadro do video fica reto, inteiro, com 200 px ou mais de altura e sem nada por cima */
+.musica{position:relative}
+.m-tela{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;max-height:max(200px,calc(100vh - 110px));background:#000}
+.m-tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.m-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;line-height:1.250;text-align:center;text-decoration:none;color:var(--m-tinta,#fff);background:var(--m-fundo,#14161c)}
+.m-play svg{flex:none;width:62px;height:62px;margin-bottom:8px;padding:15px 13px 15px 17px;color:var(--m-fundo-seta,#14161c);background:var(--m-seta,#fff);border-radius:50%;transition:scale .15s}
+.m-play:hover svg{scale:1.080}
+.m-play b{font-size:1.350em;text-wrap:balance}
+.m-play span{opacity:.88}
+.m-on .m-play{display:none}
+.m-aviso{font-size:1rem;line-height:1.450}
+.m-aviso:empty{display:none}
+.m-aviso a{display:inline-block;color:inherit;padding:10px 0;margin:-10px 0;text-underline-offset:3px}
+/* no pe da capa: antes do toque a pessoa ja sabe que tem som, e de onde ele vem */
+.m-toca{font-size:1rem;line-height:1.300}
+#capa>.m-toca,#capa>.folha>.m-toca{grid-area:auto;position:absolute;z-index:1;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6px);width:fit-content;max-width:none;margin:0 auto;padding:1px 10px 2px;font-size:1rem;font-weight:inherit;line-height:1.300;text-align:center;color:var(--toca-tinta,inherit);background:var(--toca-fundo,none);border-radius:3px}
+.js.aberto #capa .m-toca{opacity:0;transition:opacity .25s}
+html:not(.js) .m-toca{display:none}
+/* celular deitado: a capa rola, e o botao de abrir fica sempre a vista no pe */
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+  .js:not(.aberto) #capa{overflow-y:auto;justify-content:flex-start}
+  #capa>p.m-toca,#capa>.folha>p.m-toca{position:static;margin:4px auto 0;background:var(--toca-fundo,var(--papel,none))}
+  .js:not(.aberto) #abrir{position:sticky;bottom:10px;z-index:5}
+}
+/* o que e fixo na tela sai da frente do tocador */
+.m-topo #som,.m-vista #mao,.m-vista .chuva{visibility:hidden}
+.m-barra .topo:not(:focus-within){translate:0 -100%}
+.miudo a[href]{display:inline;min-height:0;margin:0;padding:0;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+/* a musica esta esperando: o botao de som chama */
+.som-chama #som::after{content:"";position:absolute;inset:-5px;border:3px solid currentColor;border-radius:50%;animation:m-chama 1.400s ease-out infinite}
+@keyframes m-chama{from{scale:.82;opacity:1}to{scale:1.350;opacity:0}}

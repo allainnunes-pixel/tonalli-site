@@ -1,5 +1,5 @@
 /* BemQRer: monta o presente dentro do celular.
-   var p = Presente(elemento, dados, {som:audio}); p.acende(); p.vai('carta'); p.muda({para:'Ana'}); p.passeia(true); */
+   var p = Presente(elemento, dados, {ouve: function (musica) {}}); p.acende(); p.vai('carta'); p.muda({para:'Ana'}); p.passeia(true); */
 (function (w) {
   'use strict';
   var d = document, calmo = d.documentElement.classList.contains('calmo'), CENAS = ['capa', 'conta', 'varal', 'ceu', 'carta', 'fim'], TEMPO = { capa: 4200, conta: 4300, varal: 4600, ceu: 5200, carta: 7600, fim: 4200 };
@@ -38,15 +38,15 @@
   var BH = ['Belo Horizonte', -19.92, -43.94, 'America/Sao_Paulo'];
   var GENTE = {
     amor: { quem: 'amor', de: 'Nina', para: 'Caio', desde: '2023-08-19', hora: '21:40', lugar: ['Lapinha da Serra', -19.1106, -43.6717, 'America/Sao_Paulo'], rotulo: 'Juntos há', foto: 'a', luz: { capa: 1, conta: 1, fim: 1 }, legendas: ['três segundos antes', 'o café (horrível)', 'a janta queimada'],
-      carta: 'Você chamou todo mundo pra ver Saturno. Era um poste. Os outros riram e voltaram pra fogueira. Eu fiquei, porque nunca tinha visto alguém pedir desculpa pra um poste.', fim: 'A segunda cadeira é minha.', alt: ['Um casal de rosto colado, debaixo de um varal de lâmpadas.', 'Os dois com as testas encostadas.', 'Os dois de costas, sentados debaixo das lâmpadas.'] },
+      carta: 'Você chamou todo mundo pra ver Saturno. Era um poste. Os outros riram e voltaram pra fogueira. Eu fiquei, porque nunca tinha visto alguém pedir desculpa pra um poste.', fim: 'A segunda cadeira é minha.', musica: { id: 'yKNxeF4KMsY', nome: 'Yellow', de: 'Coldplay' }, alt: ['Um casal de rosto colado, debaixo de um varal de lâmpadas.', 'Os dois com as testas encostadas.', 'Os dois de costas, sentados debaixo das lâmpadas.'] },
     mae: { quem: 'mae', de: 'Lívia', para: 'Ivone', titulo: 'Mãe,', sub: 'lava a mão e olha isso', desde: '1995-09-03', hora: '07:15', horaCeu: '21:00', lugar: BH, rotulo: 'Sou sua filha há', foto: 'm', luz: {}, legendas: ['Lívia, larga isso', 'Lívia.', 'a senhora conferindo'], ceuFrase: 'O céu do dia em que eu nasci',
-      carta: 'Domingo eu chego às nove. A senhora vai sentar na cadeira perto da janela, a que diz que é de visita, e não vai levantar pra buscar nada. O primeiro pastel é seu.', saudacao: 'Mãe,', fim: 'Feliz 60, mãe. Agora senta.', alt: ['Mãe e filha abraçadas, abrindo massa de pastel na cozinha.', 'As duas rindo, de rosto perto.', 'A filha abraça a mãe na cozinha.'] },
+      carta: 'Domingo eu chego às nove. A senhora vai sentar na cadeira perto da janela, a que diz que é de visita, e não vai levantar pra buscar nada. O primeiro pastel é seu.', saudacao: 'Mãe,', fim: 'Feliz 60, mãe. Agora senta.', musica: { id: 'sWhy1VcvvgY', nome: 'Trem-Bala', de: 'Ana Vilela' }, alt: ['Mãe e filha abraçadas, abrindo massa de pastel na cozinha.', 'As duas rindo, de rosto perto.', 'A filha abraça a mãe na cozinha.'] },
     bicho: { quem: 'bicho', de: 'Bruna', para: 'Téo', titulo: 'Paçoca', sub: 'era só por uma noite', desde: '2021-12-12', hora: '20:30', lugar: BH, rotulo: 'No nosso sofá há', foto: 'b', luz: {}, legendas: ['o réu', 'a comparsa', 'uma hora depois do frango'], ceuFrase: 'O céu daquela noite', ceuExtra: 'Chovia. Ninguém viu nada disso.',
-      carta: 'Você chegou ensopado, com o casaco fechado até o pescoço e um rabo saindo por baixo. Perguntei o que era aquilo. Você disse: nada. O nada espirrou.', fim: 'Era só por uma noite.', alt: ['Um vira-lata caramelo de boca aberta, sorrindo.', 'O cachorro olhando sério para a câmera.', 'O cachorro sentado na grama.'] }
+      carta: 'Você chegou ensopado, com o casaco fechado até o pescoço e um rabo saindo por baixo. Perguntei o que era aquilo. Você disse: nada. O nada espirrou.', fim: 'Era só por uma noite.', musica: { id: 'wDoDYEFIMas', nome: 'The Pink Panther Theme', de: 'Henry Mancini' }, alt: ['Um vira-lata caramelo de boca aberta, sorrindo.', 'O cachorro olhando sério para a câmera.', 'O cachorro sentado na grama.'] }
   };
 
   function Presente(caixa, dados, op) {
-    op = op || {}; var p = {}, o = {}, k, tela, cenas = {}, atual = '', timer = 0, relogio = 0, passeio = false, som = op.som, aberto = false, ceuPronto = '', ceuTexto = '', ceuVisto;
+    op = op || {}; var p = {}, o = {}, k, tela, cenas = {}, atual = '', timer = 0, relogio = 0, passeio = false, volta = 0, aberto = false, ceuPronto = '', ceuTexto = '', ceuVisto;
     for (k in dados) o[k] = dados[k];
 
     /* qual foto de quem esta testando entra em cada tela; -1 e nenhuma */
@@ -66,6 +66,12 @@
     /* foto da pessoa entra inteira: --r e a largura dividida pela altura */
     function img(n, alt, classe, tarde) { var i = sua(n), r = i < 0 ? 0 : (o.razao || [])[i] || 1; return '<img class="' + (classe || '') + (r && classe ? ' propria' + (r > .8 ? ' deitada' : '') : '') + '"' + (r ? ' style="--r:' + r.toFixed(3) + '"' : '') + ' src="' + esc(fotoDe(n)) + '" alt="' + esc(alt) + '"' + (tarde && !r ? ' loading="lazy"' : '') + ' decoding="async">'; }
 
+    /* a barra de baixo: o nome da musica e em que tela esta. Vira botao quando ha o que ouvir */
+    function barra() {
+      var m = o.musica, nome = m ? m.nome + (m.de ? ', ' + m.de : '') : 'Falta a música', toca = !!(m && m.id && op.ouve), t = toca ? 'button' : 'p';
+      return '<' + t + ' class="tocador' + (toca ? '' : ' muda') + '"' + (toca ? ' type="button" aria-label="Ouvir ' + esc(nome) + '"' : '') + '><span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true">' + (toca ? '<path class="vai" fill="currentColor" d="M7 4.500v15l12-7.500z"/><path class="para" fill="currentColor" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/>' : '<path class="nota-m" fill="currentColor" d="M8.500 3.500v10.700A3.600 3.600 0 1 0 10.700 17.500V8.300h7.300V3.500z"/>') + '</svg></span><span class="texto"><b>' + esc(m ? m.nome : nome) + '</b>' + (m && m.de ? '<span>, ' + esc(m.de) + '</span>' : '') + '</span><span class="passos" aria-hidden="true">' + CENAS.map(function () { return '<i></i>'; }).join('') + '</span></' + t + '>';
+    }
+    function pontos() { var i = CENAS.indexOf(atual); [].forEach.call(tela.querySelectorAll('.passos i'), function (x, j) { x.className = j <= i ? 'foi' : ''; }); }
     function monta() {
       var alt = o.alt || ['', '', ''], tipo = o.varal || 'noite', l = o.legendas || ['', '', ''];
       caixa.setAttribute('data-varal', tipo);
@@ -79,13 +85,12 @@
         '<svg class="fio" viewBox="0 0 20 9" aria-hidden="true"><g class="desenhado">' + fioDoCelular(tipo) + '</g><g class="brilhos">' + brilhos + '</g></svg>' +
         '<button class="vira volta" type="button" aria-label="Tela anterior"></button><button class="vira passa" type="button" aria-label="Próxima tela"></button>' +
         (op.botao ? '<button class="acender" type="button">Acender</button>' : '') +
-        '<button class="tocador" type="button" aria-pressed="false" aria-label="Tocar a trilha"><span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="vai" fill="currentColor" d="M7 4.500v15l12-7.500z"/><path class="para" fill="currentColor" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></span><span class="texto">Trilha do presente</span><span class="passos" aria-hidden="true">' + CENAS.map(function () { return '<i></i>'; }).join('') + '</span></button>' +
+        barra() +
         '<button class="fecha" type="button" aria-label="Fechar a tela cheia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button></div>';
       tela = caixa.firstChild; cenas = {}; [].forEach.call(tela.querySelectorAll('.cena'), function (c) { cenas[c.dataset.cena] = c; });
       tela.querySelector('.passa').onclick = function () { p.toque(1); }; tela.querySelector('.volta').onclick = function () { p.toque(-1); };
       var a = tela.querySelector('.acender'); if (a) a.onclick = function () { p.acende(); if (op.aoAcender) op.aoAcender(); };
-      var b = tela.querySelector('.tocador'); b.onclick = function () { p.som(som ? som.paused : false); };
-      if (som) b.setAttribute('aria-pressed', String(!som.paused && som.dono === p));
+      p.barra();
       tela.querySelector('.fecha').onclick = function () { p.cheia(false); };
       ceuPronto = ceuTexto = ''; if (aberto) tela.classList.add('aceso'); conta();
     }
@@ -109,8 +114,8 @@
 
     p.vai = function (nome) {
       if (!cenas[nome]) return p; atual = nome; CENAS.forEach(function (n) { cenas[n].classList.toggle('ativa', n === nome); });
-      var i = CENAS.indexOf(nome), fio = tela.querySelector('.fio'), daFoto = o.luz && o.luz[nome] && !(o.fotos && o.fotos.length) && (o.varal || 'noite') === 'noite';
-      [].forEach.call(tela.querySelectorAll('.passos i'), function (x, j) { x.className = j <= i ? 'foi' : ''; });
+      var fio = tela.querySelector('.fio'), daFoto = o.luz && o.luz[nome] && !(o.fotos && o.fotos.length) && (o.varal || 'noite') === 'noite';
+      pontos();
       fio.querySelector('.desenhado').style.display = daFoto ? 'none' : ''; fio.querySelector('.brilhos').style.display = daFoto && nome === 'capa' && o.foto === 'a' ? '' : 'none';
       clearInterval(relogio); if (nome === 'conta') { conta(); relogio = setInterval(conta, 1000); } if (nome === 'ceu') ceu();
       agenda(); return p;
@@ -124,11 +129,16 @@
     /* so os textos, sem remontar: enquanto a pessoa digita */
     p.leve = function (novo, cena) {
       for (var k in novo) o[k] = novo[k]; tela.querySelector('.letreiro').innerHTML = letreiro(); tela.querySelector('.rotulo').textContent = o.rotulo;
-      var f = tela.querySelector('.folha-carta'); f.classList.add('parada'); f.innerHTML = carta(); tela.querySelector('.fim-cena>p').textContent = o.fim; conta(); if (cena && cena !== atual) p.vai(cena); return p;
+      var f = tela.querySelector('.folha-carta'); f.classList.add('parada'); f.innerHTML = carta(); tela.querySelector('.fim-cena>p').textContent = o.fim; conta(); if ('musica' in novo) { tela.querySelector('.tocador').outerHTML = barra(); pontos(); p.barra(); } if (cena && cena !== atual) p.vai(cena); return p;
     };
     p.troca = function (outro) { o = {}; for (var k in outro) o[k] = outro[k]; monta(); p.vai('capa'); return p; };
-    p.som = function (liga) { if (!som) return p; var b = tela.querySelector('.tocador'); if (liga) { som.dono = p; try { som.volume = .8; } catch (e) {} var r = som.play(); if (r && r.catch) r.catch(function () { b.setAttribute('aria-pressed', 'false'); }); } else som.pause(); b.setAttribute('aria-pressed', String(!!liga)); b.setAttribute('aria-label', liga ? 'Parar a trilha' : 'Tocar a trilha'); return p; };
-    p.cheia = function (sim) { caixa.classList.toggle('cheia', sim); d.documentElement.style.overflow = sim ? 'hidden' : ''; ceuPronto = ''; if (atual === 'ceu') ceu(); if (sim) { p.apaga(); p.vai('capa'); setTimeout(function () { p.acende().passeia(true); }, 500); caixa.querySelector('.fecha').focus(); } else { p.passeia(false).som(false); if (op.aoFechar) op.aoFechar(); } return p; };
+    p.barra = function () { var b = tela.querySelector('button.tocador'); if (b) { b.onclick = function () { op.ouve(o.musica); }; b.setAttribute('aria-pressed', String(!!(op.tocando && op.tocando(o.musica)))); } return p; };
+    /* tela cheia: o resto da pagina sai, o presente ocupa a tela e o tocador da musica fica logo abaixo dele, sem nada por cima (regra do YouTube) */
+    p.cheia = function (sim) {
+      if (sim) volta = w.scrollY; caixa.classList.toggle('cheia', sim); d.documentElement.classList.toggle('so-presente', sim); w.scrollTo({ top: sim ? 0 : volta, behavior: 'instant' }); ceuPronto = ''; if (atual === 'ceu') ceu();
+      if (sim) { p.apaga(); p.vai('capa'); setTimeout(function () { p.acende().passeia(true); }, 500); caixa.querySelector('.fecha').focus({ preventScroll: true }); } else { p.passeia(false); if (op.aoFechar) op.aoFechar(); }
+      return p;
+    };
     p.dados = o; p.refaz = function () { ceuPronto = ''; if (atual === 'ceu') ceu(); };
     monta(); p.vai('capa'); return p;
   }
