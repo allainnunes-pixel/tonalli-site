@@ -1,0 +1,155 @@
+BemQRer: o que nao foi feito por nos e de quem e.
+
+FOTOS
+Todas livres para uso, inclusive comercial. Foram cortadas e reduzidas, e algumas ficaram em preto e branco.
+Do banco Pexels (https://www.pexels.com/license/):
+  casal/   Pavel Danilyuk
+  mae/     Elina Fairytale
+  pet/     Helena Lopes
+Do banco Unsplash (https://unsplash.com/license):
+  pedido/  Jonathan Borba (https://unsplash.com/@jonathanborba)
+  amigos/  Vitaly Gariev (https://unsplash.com/@silverkblack)
+  pai/     Hasan Mrad (https://unsplash.com/@hssanmrad)
+  vo/      Junior REIS (https://unsplash.com/@juniorreisfoto)
+As pessoas e os cachorros das fotos nao tem ligacao com o BemQRer.
+
+MUSICA
+Todas livres para uso, inclusive comercial, sem pedir autorizacao. Conferidas na pagina de origem em 24/12/2026.
+Os arquivos daqui foram cortados, tiveram o volume ajustado e foram gravados em AAC.
+  casal/    Lovely Piano Song, de Rafael Krux. CC0 1.0. https://freepd.com/romantic.php (copia: https://web.archive.org/web/20251110155616/https://freepd.com/romantic.php)
+  mae/      Romance Anonimo, autor desconhecido, seculo XIX. Violao: Jim Greeninger. CC0 1.0. https://musopen.org/music/570/francisco-tarrega/romance-de-juegos-prohibidos/ e https://commons.wikimedia.org/wiki/File:Romance_An%C3%B3nimo_(Jeux_interdits).ogg
+  pet/      Peer Gynt, suite 1, op. 46, de Edvard Grieg (1843 a 1907): "No salao do rei da montanha" e "Amanhecer" (trilha-final). Gravacao da Musopen Symphony, 2012, dominio publico. https://musopen.org/music/777-peer-gynt-suite-no-1-op-46/ e https://archive.org/details/MusopenCollectionAsFlac
+  pedido/   Canone, de Johann Pachelbel (1653 a 1706). Strolling Strings, da banda da Forca Aerea dos Estados Unidos, 2004. Obra do governo dos EUA, dominio publico. https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+  amigos/   Ukulele Song, de Rafael Krux. CC0 1.0. https://freepd.com/upbeat.php (copia: https://web.archive.org/web/20251107224640/https://freepd.com/upbeat.php)
+  pai/      Landra's Dream, de Jason Shaw. CC0 1.0. https://freepd.com/romantic.php (mesma copia do casal)
+  vo/       Tarantella, tradicional italiana. Air Force Strings, da banda da Forca Aerea dos Estados Unidos, 2009. Obra do governo dos EUA, dominio publico. https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br
+Os musicos e as bandas nao tem ligacao com o BemQRer nem o recomendam.
+
+QR CODE
+Os codigos sao gerados pelo arquivo assets/qr.js, escrito para este site.
+"QR Code" e marca registrada da DENSO WAVE INCORPORATED.
+
+MAPA DO CEU (assets/ceu.js, usado na pagina principal e no exemplo do casal)
+Estrelas e linhas das constelacoes: d3-celestial, https://github.com/ofrohn/d3-celestial, licenca BSD de 3 clausulas (texto no fim).
+Posicao dos planetas: elementos orbitais aproximados do JPL, NASA. A de Saturno na noite do exemplo foi conferida no JPL Horizons.
+
+LETRAS (assets/fontes/)
+  gabarito.woff2                     Gabarito. Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito). SIL OFL 1.1
+  playwrite-br.woff2                 Playwrite BR. Copyright 2023 The Playwrite Project Authors (https://github.com/TypeTogether/Playwrite). SIL OFL 1.1
+  zilla.woff2, zilla-forte.woff2     Zilla Slab. Copyright 2017, The Mozilla Foundation. SIL OFL 1.1
+  courier-prime.woff2, courier-prime-forte.woff2  Courier Prime. Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime). SIL OFL 1.1
+  stencil.woff2                      Stardos Stencil. Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names "Stardos" and "Stardos Stencil". SIL OFL 1.1
+  archivo.woff2                      Archivo. Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo). SIL OFL 1.1
+  gochi.woff2                        Gochi Hand. Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com), with Reserved Font Names "Gochi" and "Gochi Hand". SIL OFL 1.1
+  anybody.woff2                      Anybody. Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody). SIL OFL 1.1
+  caveat-pincel.woff2                Caveat Brush. Copyright 2015 Google Inc. All Rights Reserved. SIL OFL 1.1
+  barlow.woff2, barlow-forte.woff2   Barlow Semi Condensed. Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). SIL OFL 1.1
+  caprasimo.woff2                    Caprasimo. Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts). SIL OFL 1.1
+  jost.woff2                         Jost. Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type). SIL OFL 1.1
+  special-elite.woff2                Special Elite, de Astigmatic. Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+
+=====================================================================
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+=====================================================================
+d3-celestial
+
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cartão pra imprimir | BemQRer</title>
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Gabarito;src:url(../assets/fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Mao;src:url(../assets/fontes/playwrite-br.woff2) format("woff2");font-weight:100 400;font-display:swap}
+@font-face{font-family:Elite;src:url(../assets/fontes/special-elite.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Carimbo;src:url(../assets/fontes/stencil.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/fontes/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 100%;font-display:swap}
+@font-face{font-family:Gochi;src:url(../assets/fontes/gochi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anybody;src:url(../assets/fontes/anybody.woff2) format("woff2");font-weight:500 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fontes/barlow-forte.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pincel;src:url(../assets/fontes/caveat-pincel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Capra;src:url(../assets/fontes/caprasimo.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 17px/1.450 Gabarito,system-ui,sans-serif;color:#0b1a33;background:#d9e1ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit}svg{display:block;width:100%;height:auto}img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
+.barra{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:12px 20px;color:#fff;background:#081120}
+.barra a{display:inline-flex;align-items:center;min-height:44px}
+.barra .marca{gap:9px;font-weight:800;font-size:1.300rem;letter-spacing:-.02em;text-decoration:none}.marca img{width:32px;height:32px}.marca b{color:#e9bc4f;font-weight:900}
+.barra nav{display:flex;flex-wrap:wrap;gap:0 18px;flex:1 1 280px}
+.barra nav span{display:inline-flex;align-items:center;margin-right:-8px;color:#b3c4df}.barra [aria-current]{color:#e9bc4f;text-decoration:none}
+button{min-height:48px;padding:0 24px;font:700 17px Gabarito,sans-serif;color:#1a1204;background:#e9bc4f;border:0;border-radius:99px;cursor:pointer}button:hover{background:#f6d98c}
+.local{padding:10px 20px;color:#1a1204;background:#ffd76b}[hidden]{display:none!important}
+
+.folha{position:relative;width:210mm;height:297mm;margin:24px auto 40px;background:#fff;box-shadow:0 10px 40px -10px rgba(11,26,51,.5);overflow:hidden}
+.cartao,.revelada{position:absolute;outline:.25mm dashed #8b98ae;overflow:hidden;background:#fff}
+.cartao{left:14mm;top:14mm;width:105mm;height:148mm}
+.revelada{width:57mm;height:68mm;padding:3.500mm 3.500mm 0}
+.revelada:nth-of-type(2){left:139mm;top:14mm}.revelada:nth-of-type(3){left:139mm;top:94mm}
+.revelada:nth-of-type(4){left:14mm;top:172mm}.revelada:nth-of-type(5){left:76.500mm;top:172mm}.revelada:nth-of-type(6){left:139mm;top:172mm}
+.revelada div{width:50mm;height:50mm}.revelada .qr{padding:3mm}
+.revelada p{height:14mm;display:grid;place-items:center;padding-bottom:1mm;font-size:5mm;line-height:1;text-align:center;white-space:nowrap}
+.frase,.de,.revelada p{font-family:Mao,cursive;font-weight:300;color:#25459f}
+.frase,.de,.foto,.papel,.cartao .qr{position:absolute}
+.dica{position:absolute;left:14mm;right:14mm;top:248mm;display:grid;grid-template-columns:58mm 1fr;gap:6mm;font-size:3.900mm;line-height:1.400}
+.dica h1{font-size:9.500mm;font-weight:900;letter-spacing:-.03em;line-height:1}
+.dica li{margin:0 0 1.200mm 4mm;padding-left:1mm}
+.dica h1+p{margin-top:3mm}.dica p{color:#4a5870}
+
+/* do Caio */
+.casal .foto{left:0;right:0;top:0;height:86mm}.casal .foto img{object-position:50% 0}
+.casal .cartao .qr{left:8mm;bottom:9mm;width:44mm}
+.casal .frase{left:58mm;right:4mm;top:90mm;font-size:5.800mm;line-height:1.600}
+.casal .de{right:9mm;bottom:4mm;font-size:9mm;line-height:1.500}
+
+/* da mae */
+.mae .cartao{background:linear-gradient(90deg,rgba(200,48,44,.62) 50%,transparent 0) 0 0/10mm 10mm,linear-gradient(rgba(200,48,44,.62) 50%,transparent 0) 0 0/10mm 10mm,#fff}
+.mae .foto{left:15mm;top:8mm;width:75mm;height:74mm;border:3mm solid #fff;rotate:-2.500deg;box-shadow:0 1mm 3mm rgba(60,10,8,.45)}.mae .foto img{object-position:50% 8%}
+.mae .foto::before{content:"";position:absolute;left:24mm;top:-6.500mm;width:22mm;height:7mm;rotate:2deg;background:rgba(240,226,184,.9)}
+.mae .papel{left:6mm;right:6mm;bottom:7mm;height:57mm;background:#fff;box-shadow:0 .6mm 2mm rgba(60,10,8,.4)}
+.mae .cartao .qr{left:11.500mm;bottom:14.500mm;width:42mm}
+.mae .frase{left:59mm;right:7mm;top:87mm;font-size:5.900mm;line-height:1.600}
+.mae .de{right:12mm;bottom:7.500mm;font-size:8mm;line-height:1.500}
+
+/* do Pacoca */
+.pet .cartao{background:repeating-linear-gradient(93deg,rgba(255,240,210,.10) 0 .3mm,transparent .3mm 1.200mm),#cd9050}
+.pet .foto{left:9mm;top:9mm;width:84mm;height:66mm;border:2.600mm solid #fafaf7;rotate:-1.600deg;box-shadow:0 1mm 3mm rgba(50,25,0,.5)}
+.pet .papel{left:7mm;right:7mm;bottom:7mm;height:69mm;background:#fafaf7;box-shadow:0 .5mm 1.600mm rgba(50,25,0,.5)}
+.pet .titulo{position:absolute;left:12mm;right:12mm;top:78mm;padding-bottom:1mm;font:8.500mm/1.250 Elite,monospace;color:#22252b;border-bottom:.5mm solid}
+.pet .cartao .qr{left:12.500mm;bottom:12.500mm;width:40mm}
+.pet .frase,.pet .de,.pet .revelada p{font-family:Elite,monospace;color:#22252b}
+.pet .frase{left:59mm;right:11mm;top:94mm;font-size:4.700mm;line-height:1.450}
+.pet .de{left:59mm;bottom:12.500mm;font-size:4.700mm}
+.pet .revelada p{font-size:4.600mm;padding-top:1.500mm}
+.pet .carimbo{position:absolute;right:7mm;top:60mm;padding:1.200mm 2.200mm;font:7mm Carimbo,Impact,sans-serif;color:#b3221c;background:rgba(250,250,247,.88);border:.8mm solid;outline:.25mm solid;outline-offset:.7mm;border-radius:1mm;rotate:-8deg}
+
+/* da Carol */
+.pedido .cartao{color:#16161a;background:radial-gradient(rgba(22,22,26,.09) .2mm,transparent .28mm) 0 0/1mm 1mm,#e9e8e3}
+.pedido .foto{left:0;right:0;top:0;height:98mm;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.pedido .foto img{object-position:66% 0;filter:contrast(1.100)}
+.pedido .palavra{position:absolute;left:7.500mm;top:48mm;display:grid;grid-template:repeat(6,9.200mm)/repeat(7,9.200mm)}
+.pedido .palavra b{grid-row:4;display:grid;place-items:center;margin:0 -.6mm -.6mm 0;font:900 7.800mm/1 Archivo,sans-serif;font-stretch:88%;background:#fbfaf6;border:.6mm solid}
+.pedido .palavra b:nth-child(n+8){grid-column:7}.pedido .palavra b:nth-child(8){grid-row:1}.pedido .palavra b:nth-child(9){grid-row:2;font-size:6.800mm;padding-top:.6mm}.pedido .palavra b:nth-child(10){grid-row:3}.pedido .palavra b:nth-child(11){grid-row:5}.pedido .palavra b:nth-child(12){grid-row:6}.pedido .palavra b:nth-child(7){background:#ffe14a}
+.pedido .cartao .qr{left:7.500mm;bottom:7mm;width:48mm;padding:4.900mm;background:#fff;border:.6mm solid #16161a}
+.pedido .frase,.pedido .de,.pedido .revelada p{font-family:Gochi,cursive;font-weight:400;color:#3b3c44}
+.pedido .frase{left:59mm;right:2mm;top:109.500mm;font-size:6.700mm;line-height:1.080}.pedido .de{left:59mm;bottom:6.500mm;font-size:8.400mm;line-height:1}
+.pedido .revelada p{font-size:6.600mm}.pedido .revelada{--b:.4mm solid #16161a}
+
+/* do Rafa */
+.amigos .cartao{color:#231945;background:repeating-conic-gradient(from 0deg at 50% 42%,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg),#35285f}
+.amigos .saco{position:absolute;inset:5mm 6mm;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 .4mm,rgba(120,60,0,.28) .6mm 1mm,transparent 1.200mm 1.400mm) 0 2.500mm/100% 5mm no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 .4mm,rgba(120,60,0,.28) .6mm 1mm,transparent 1.200mm 1.400mm) 0 calc(100% - 2.500mm)/100% 5mm no-repeat,repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 9mm,rgba(255,255,255,.28) 12mm,rgba(255,255,255,0) 15mm 24mm),linear-gradient(104deg,#ff9d0c,#ffd25a 20%,#ffa516 36%,#ffe59a 50%,#ffa012 66%,#ffcb48 84%,#f58d00);clip-path:polygon(0% 1.3%,4% 0%,8% 1.3%,12% 0%,16% 1.3%,20% 0%,24% 1.3%,28% 0%,32% 1.3%,36% 0%,40% 1.3%,44% 0%,48% 1.3%,52% 0%,56% 1.3%,60% 0%,64% 1.3%,68% 0%,72% 1.3%,76% 0%,80% 1.3%,84% 0%,88% 1.3%,92% 0%,96% 1.3%,100% 0%,100% 100%,96% 98.7%,92% 100%,88% 98.7%,84% 100%,80% 98.7%,76% 100%,72% 98.7%,68% 100%,64% 98.7%,60% 100%,56% 98.7%,52% 100%,48% 98.7%,44% 100%,40% 98.7%,36% 100%,32% 98.7%,28% 100%,24% 98.7%,20% 100%,16% 98.7%,12% 100%,8% 98.7%,4% 100%,0% 98.7%)}
+.amigos .escudo{position:absolute;left:15mm;top:16mm;width:25mm;height:auto}
+.amigos .nome{position:absolute;left:44mm;top:19mm;font:900 13mm/.95 Anybody,sans-serif;font-stretch:96%;color:#fffdf8;-webkit-text-stroke:1.100mm #231945;paint-order:stroke fill}
+.amigos .fig{position:absolute;left:26mm;top:45mm;width:53mm;padding:2.500mm;background:#fffdf8;border-radius:2.500mm;rotate:-2deg;box-shadow:0 1mm 2.500mm rgba(60,30,0,.5)}
+.amigos .fig .qr{position:static;padding:3mm 3mm 5.500mm}
+.amigos .fig p{display:flex;align-items:center;gap:2mm;padding:1.600mm 2mm;font:900 4.700mm/1 Anybody,sans-serif;font-stretch:100%;color:#fffdf8;background:#231945}.amigos .fig b{display:grid;place-items:center;width:7.500mm;height:7.500mm;font-size:4mm;color:#231945;background:#ffb71f;border-radius:50%}
+.amigos .frase,.amigos .de{left:12mm;right:12mm;font-family:Anybody,sans-serif;text-align:center;color:#231945}
+.amigos .frase{bottom:20.500mm;font-weight:800;font-size:4.900mm;line-height:1.200;text-wrap:balance}.amigos .de{bottom:14mm;font-weight:700;font-size:4.300mm;line-height:1.200}
+.amigos .revelada{background:#fffdf8}.amigos .revelada p{font:900 4.700mm/1 Anybody,sans-serif;font-stretch:92%;color:#231945}
+
+/* do Seu Osvaldo */
+.pai .cartao{background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,150,.34),transparent 60%,rgba(40,18,4,.42)),radial-gradient(circle,#3d2411 0 .6mm,rgba(61,36,17,0) .85mm) 0 0/6.560mm 6.560mm,#a56c3e}
+.pai .placa{position:absolute;left:11mm;right:11mm;top:8mm;padding:1.800mm 0 2.300mm;font:700 7.600mm/1.050 Barlow,sans-serif;letter-spacing:-.01em;text-align:center;color:#fff;background:radial-gradient(circle at 3mm 50%,#dfe4ea 0 .7mm,rgba(0,0,0,.5) .85mm 1.100mm,transparent 1.250mm),radial-gradient(circle at calc(100% - 3mm) 50%,#dfe4ea 0 .7mm,rgba(0,0,0,.5) .85mm 1.100mm,transparent 1.250mm),linear-gradient(#3069cc,#173f88);border-radius:1.200mm;box-shadow:inset 0 .5mm 0 rgba(255,255,255,.35),0 1mm 2mm rgba(30,12,0,.5)}
+.pai .quadro{position:absolute;left:8mm;top:25mm;width:89mm;height:auto;filter:drop-shadow(.6mm 1mm .5mm rgba(50,22,0,.4))}
+.pai .fita{position:absolute;padding:.8mm 3mm 1.200mm;font:400 6.400mm/1.150 Pincel,cursive;color:#241c14;background:linear-gradient(rgba(255,255,255,.35),transparent 30% 75%,rgba(140,110,40,.18)),#f3e4b4}
+.pai .cade{left:78.500mm;top:48mm;rotate:-3deg;font-size:5.600mm;padding:.5mm 2mm .9mm}
+.pai .cartao .qr{left:8mm;bottom:8mm;width:49mm;padding:5mm;background:#fdf9ef;box-shadow:0 1mm 2.500mm rgba(40,16,0,.55);rotate:-1.200deg}
+.pai .f1{left:59mm;top:94mm;rotate:-2deg}.pai .f2{left:61mm;top:103.500mm;rotate:.8deg}.pai .f3{left:59.500mm;top:113mm;rotate:-1deg}.pai .f4{right:8mm;bottom:9mm;rotate:-2deg;font-size:7.400mm}
+.pai .revelada p{font:400 6.400mm/1 Pincel,cursive;color:#241c14}
+
+/* dos avos */
+.vo .cartao{background:radial-gradient(circle,rgba(255,244,221,.1) .5mm,transparent .7mm) 0 0/5.600mm 5.600mm,#17402f}
+.vo .bolas{position:absolute;left:0;right:0;top:7mm;display:flex;justify-content:center;gap:1.600mm}
+.vo .bolas b{display:grid;place-items:center;width:16mm;height:16mm;font:400 8.600mm/1 Capra,serif;color:#5f0f2c;border-radius:50%;background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.85) 0 5%,rgba(255,255,255,0) 17%),radial-gradient(circle,#fffaf0 0 56%,transparent 57.500%),radial-gradient(circle at 62% 74%,transparent 38%,rgba(0,0,0,.35) 96%),var(--c)}
+.vo .bolas b:nth-child(1){--c:#4f9fd6}.vo .bolas b:nth-child(2){--c:#e887a5}.vo .bolas b:nth-child(3){--c:#f0a81c}.vo .bolas b:nth-child(4){--c:#e8622f}.vo .bolas b:nth-child(5){--c:#7fa93c}
+.vo .cartela{position:absolute;left:8mm;top:26mm;width:89mm;height:89mm;padding:3mm;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:1.300mm;background:#f6c3d0;border-radius:2.500mm;box-shadow:0 1.500mm 3mm rgba(0,0,0,.45)}
+.vo .cartela i{display:grid;place-items:center;padding-bottom:.6mm;font:400 7.200mm/1 Capra,serif;color:#5f0f2c;background:#fff4dd;border:.5mm solid #5f0f2c;border-radius:1mm}
+.vo .cartela .qr{position:static;width:auto;grid-area:2/2/5/5;padding:5mm;background:#fff;border:.5mm solid #5f0f2c;border-radius:1mm}
+.vo .frase,.vo .de{font-family:Capra,serif;font-weight:400;color:#f4b62f}
+.vo .frase{left:9mm;right:9mm;top:118mm;font-size:6.500mm;line-height:1.200}.vo .de{right:9mm;bottom:4.500mm;font-size:7mm;line-height:1.200;color:#fff4dd}
+.vo .revelada p{font:400 5mm/1 Capra,serif;color:#5f0f2c}
+
+@page{size:A4 portrait;margin:0}
+@media print{html,body{height:296mm;overflow:hidden;background:#fff}.barra,.local{display:none}.folha{height:296mm;margin:0;box-shadow:none;zoom:1!important}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<div class="barra">
+  <a class="marca" href="../index.html"><img src="../assets/icone.svg" width="32" height="32" alt=""><span>Bem<b>QR</b>er</span></a>
+  <nav aria-label="Cartões dos exemplos"><span aria-hidden="true">Cartão</span><a href="index.html?de=casal" data-de="casal">do Caio</a><a href="index.html?de=mae" data-de="mae">da mãe</a><a href="index.html?de=pet" data-de="pet">do Téo</a><a href="index.html?de=pedido" data-de="pedido">da Carol</a><a href="index.html?de=amigos" data-de="amigos">do Rafa</a><a href="index.html?de=pai" data-de="pai">do pai</a><a href="index.html?de=vo" data-de="vo">dos avós</a></nav>
+  <button type="button" onclick="print()">Imprimir</button>
+</div>
+<p class="local" id="local" hidden>Prévia neste computador: este QR Code só abre aqui. Pra entregar, imprima pela página no ar.</p>
+<main class="folha" id="folha">
+  <article class="cartao" id="cartao"></article>
+  <article class="revelada"></article><article class="revelada"></article><article class="revelada"></article><article class="revelada"></article><article class="revelada"></article>
+  <section class="dica">
+    <div><h1>Imprime, recorta e pendura</h1></div>
+    <div><ol><li>Papel grosso ou fotográfico, folha A4, tamanho real (sem ajustar à página).</li><li>Recorta no tracejado. O maior é o cartão. Os outros vão com pregador num barbante, na caixa ou na geladeira.</li><li>Antes de entregar, aponta a câmera e confere se abre.</li></ol><p>Este é de exemplo, com gente inventada. O seu sai com os nomes e as fotos de vocês.</p></div>
+  </section>
+</main>
+<script src="../assets/qr.js"></script>
+<script>
+(function(){
+'use strict';
+var d=document,de=(location.search.match(/[?&]de=(casal|mae|pet|pedido|amigos|pai|vo)\b/)||[0,'casal'])[1],alvo=BemQR.endereco(de+'/');
+var qr='<div class="qr">'+BemQR.svg(alvo,{nivel:'Q',margem:0,fundo:'nenhum',cor:'#0b1a33',rotulo:'QR Code do exemplo'})+'</div>';
+function im(n,alt){return '<img src="'+(/\.svg$/.test(n)?'img/'+n:'../'+de+'/img/'+n+'.webp')+'" alt="'+(alt||'')+'">'}
+function letras(t){return t.split('').map(function(l){return '<b>'+l+'</b>'}).join('')}
+var D={
+  casal:{c:'<div class="foto">'+im('capa-cel','Nina e Caio de rosto colado, debaixo do varal de lâmpadas.')+'</div>'+qr+'<p class="frase">Caio, apaga a luz e aponta a câmera.</p><p class="de">Nina</p>',
+    f:[['f5-dudu','foto do Dudu'],['f1-cafe','o café'],['f2-cadeiras','duas cadeiras'],['f4-luzinhas','as luzinhas']]},
+  mae:{c:'<div class="foto">'+im('capa','Lívia e a mãe na cozinha, sorrindo pra foto.')+'</div><div class="papel"></div>'+qr+'<p class="frase">Mãe, lava a mão e aponta a câmera.</p><p class="de">Lívia</p>',
+    f:[['fim-cel','agora senta'],['b1','Lívia, larga isso'],['p4','abra bem fina'],['p7','sirva todo mundo']]},
+  pet:{c:'<div class="foto">'+im('capa','Paçoca olhando pra cima com cara de quem não fez nada.')+'</div><div class="papel"></div><p class="titulo">Intimação</p>'+qr+'<p class="frase">Téo, aponta a câmera aqui e lê o processo até o fim.</p><p class="de">Bruna, escrivã</p><span class="carimbo">Urgente</span>',
+    f:[['fim-cel','o réu'],['pirata','a comparsa'],['dupla','depois do frango'],['q4','sem comentários']]},
+  pedido:{c:'<div class="foto">'+im('capa','Em preto e branco, Carol ri alto e Vinícius ri encostado no rosto dela.')+'</div><div class="palavra" role="img" aria-label="Cruzada de sábado">'+letras('CRUZADASÁBDO')+'</div>'+qr+'<p class="frase">Carol, pega o lápis e aponta a câmera.</p><p class="de">Vinícius</p>',
+    f:[['capa','a risada'],['padaria','a padaria'],['erros','procura o erro'],['cor','esta fica pro fim']]},
+  amigos:{c:'<div class="saco"></div><img class="escudo" src="img/escudo.svg" alt="Escudo do Sofá F.C., com um sofá e uma bola."><p class="nome">Sofá<br>F.C.</p><div class="fig">'+qr+'<p><b>12</b>É a que falta</p></div><p class="frase">Rafa, aponta a câmera pra rasgar.</p><p class="de">A turma do sofá</p>',
+    f:[['s7','7. O hino'],['s8','8. O quase'],['s10','10. O pênalti'],['s11','11. A sala']]},
+  pai:{c:'<p class="placa">Oficina do Seu Osvaldo</p><img class="quadro" src="img/quadro.svg" alt="Quadro de ferramentas: martelo, alicate, chave de boca e o contorno vazio de uma chave de fenda."><p class="fita cade">cadê?</p>'+qr+'<p class="fita f1">Pai, aponta</p><p class="fita f2">a câmera</p><p class="fita f3">pra abrir.</p><p class="fita f4">Rodrigo</p>',
+    f:[['oficina','a oficina'],['martelo','o martelo'],['sorriso-cel','encaixou'],['desenho.svg','arrumando o sol']]},
+  vo:{c:'<div class="bolas" role="img" aria-label="Bingo">'+letras('BINGO')+'</div><div class="cartela">'+[3,22,42,60,64,12,70,7,63,4,68,9,19,40,55,75].map(function(n){return '<i>'+n+'</i>'}).join('')+qr+'</div><p class="frase">Vó, vô, a pedra do meio quem canta é a câmera.</p><p class="de">Manu</p>',
+    f:[['p64','64, a bicicleta'],['p42','42, o pé do vô'],['p9','9, o brinco'],['p60','60, os anos']]}}[de];
+d.getElementById('local').hidden=!/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);d.body.className=de;d.getElementById('cartao').innerHTML=D.c;d.querySelector('[data-de='+de+']').setAttribute('aria-current','page');
+[].forEach.call(d.querySelectorAll('.revelada'),function(e,i){e.innerHTML=i?'<div>'+im(D.f[i-1][0])+'</div><p>'+D.f[i-1][1]+'</p>':qr+'<p>aponta a câmera</p>'});
+/* na tela pequena a folha encolhe; no papel, tamanho real */
+var folha=d.getElementById('folha');function cabe(){folha.style.zoom=Math.min(1,(d.documentElement.clientWidth-16)/794)}cabe();addEventListener('resize',cabe);
+})();
+</script>
+</body>
+</html>

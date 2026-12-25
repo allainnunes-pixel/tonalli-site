@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oficina do Seu Osvaldo</title>
+<meta name="description" content="Tem uma coisa aqui pra você.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8a5a34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tem uma coisa aqui pra você">
+<meta property="og:description" content="Abre com calma.">
+<meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/presente.jpg">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fontes/caveat-pincel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fontes/barlow-forte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="../assets/entra.css">
+<script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
+<script src="../assets/entra.js"></script>
+</head>
+<body>
+
+<p class="exemplo">Exemplo <a href="../index.html#exemplos">Voltar pro BemQRer</a></p>
+<button id="som" type="button" aria-pressed="false" aria-label="Som da página">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="onda" d="M15 9.200a4 4 0 0 1 0 5.600M17.400 6.800a7.400 7.400 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path class="mudo" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="aco" x1="0" x2="1"><stop offset="0" stop-color="#8b949f"/><stop offset=".35" stop-color="#eef1f4"/><stop offset="1" stop-color="#7d8691"/></linearGradient>
+    <linearGradient id="pau" x1="0" x2="1"><stop offset="0" stop-color="#9c5d28"/><stop offset=".4" stop-color="#dc9a56"/><stop offset="1" stop-color="#8a4f20"/></linearGradient>
+    <linearGradient id="cabo" x1="0" x2="1"><stop offset="0" stop-color="#c9430f"/><stop offset=".4" stop-color="#ff9155"/><stop offset="1" stop-color="#c03c0b"/></linearGradient>
+
+    <!-- as sombras pintadas no eucatex -->
+    <g id="contornos" fill="#f6ecd2" stroke="#f6ecd2" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(26 14)" d="M74 8c-20-8-48-6-62 8C2 28 4 52 12 66c8 12 24 14 34 6l30-4L226 46V34L74 12z"/>
+      <path transform="translate(268 18)" d="M10 12C10 6 14 2 20 2h34c16 0 26 12 26 28v32c0 6-4 10-10 10H-6v-8h16z"/>
+      <path transform="translate(6 128) scale(1.200)" d="M2 14c0-3 2-5 5-5h13c3 0 4 2 4 5h18c2-5 6-8 12-8 16 0 30 8 38 26-12-8-22-10-34-9v14h-1v124c0 6-15 6-15 0V37h-4v-8H24c0 3-1 5-4 5H7c-3 0-5-2-5-5z"/>
+      <g transform="translate(124 126) scale(1.200)"><path d="M30 4c-10 10-12 30-6 46l12 10h8l12-10c6-16 4-36-6-46l-8 4v30h-4V8z"/><path d="M34 62C16 86 10 122 17 162M46 62c18 24 24 60 17 100" fill="none" stroke-width="25"/></g>
+      <path transform="translate(228 124) scale(1.200)" d="M8 6C-2 20 2 38 18 46v82a21 21 0 1 0 16 0V46C50 38 54 20 44 6l-8 2v18H16V8z"/>
+      <path transform="translate(306 124) scale(1.200)" d="M5 8c0-5 4-8 10-8s10 3 10 8l2 48c0 8-4 12-7 14v94l2 14H8l2-14V70c-3-2-7-6-7-14z"/>
+    </g>
+    <g id="t-serrote"><path d="M72 10L226 34v12L74 70z" fill="url(#aco)"/><path d="M226 47L76 71" stroke="#6f7883" stroke-width="5" stroke-dasharray="5 4"/><path fill-rule="evenodd" d="M78 8C56-2 26 0 12 16 2 28 4 52 12 66c8 12 24 14 34 6l34-4zM34 27c10-4 21-2 23 6s-2 19-11 21-19-2-21-10 1-13 9-17z" fill="#ec6426"/><circle cx="68" cy="24" r="3.500" fill="#ffe0c9"/><circle cx="69" cy="52" r="3.500" fill="#ffe0c9"/></g>
+    <g id="t-trena"><path d="M-12 62h26v9h-26z" fill="#ffe27a" stroke="#1d1d20" stroke-width="1.500"/><path d="M-7 62v5M-2 62v7M3 62v5M8 62v7" stroke="#1d1d20" stroke-width="1.500"/><path d="M10 12C10 6 14 2 20 2h34c16 0 26 12 26 28v32c0 6-4 10-10 10H10z" fill="#f7c325"/><circle cx="44" cy="36" r="21" fill="#1d1d20"/><circle cx="44" cy="36" r="15" fill="#f7c325"/><path d="M16 8h36" stroke="#fff0b0" stroke-width="4" stroke-linecap="round"/></g>
+    <g id="t-martelo"><rect x="42" y="30" width="15" height="136" rx="6" fill="url(#pau)"/><path d="M2 14c0-3 2-5 5-5h13c3 0 4 2 4 5h18c2-5 6-8 12-8 16 0 30 8 38 26-12-8-22-10-34-9v14H42v-8H24c0 3-1 5-4 5H7c-3 0-5-2-5-5z" fill="#4c545f"/><path d="M8 13h11M44 12c12-4 24-1 34 8" fill="none" stroke="#a8b1bc" stroke-width="3.500" stroke-linecap="round"/></g>
+    <g id="t-alicate"><path d="M34 62C16 86 10 122 17 162M46 62c18 24 24 60 17 100" fill="none" stroke="#1f55b8" stroke-width="14" stroke-linecap="round"/><path d="M31 74C20 94 16 118 18 146M49 74" fill="none" stroke="#7ba4ee" stroke-width="3.500" stroke-linecap="round"/><path d="M30 4c-10 10-12 30-6 46l12 14h8l12-14c6-16 4-36-6-46l-8 4v30h-4V8z" fill="#5a636f"/><circle cx="40" cy="55" r="8" fill="#c6cdd6"/><path d="M36 55h8" stroke="#5a636f" stroke-width="2.500"/></g>
+    <g id="t-boca"><path fill-rule="evenodd" d="M8 6C-2 20 2 38 18 46v82a21 21 0 1 0 16 0V46C50 38 54 20 44 6l-8 2v18H16V8zM26 138a10 10 0 1 1 0 20 10 10 0 0 1 0-20z" fill="url(#aco)"/><path d="M26 52v70" stroke="#6f7883" stroke-width="2.500"/></g>
+    <g id="t-fenda"><path d="M12 68h6v96l2 14H10l2-14z" fill="url(#aco)"/><path d="M5 8c0-5 4-8 10-8s10 3 10 8l2 48c0 8-4 12-7 14H10c-3-2-7-6-7-14z" fill="url(#cabo)"/><path d="M10 8v46M15 7v48M20 8v46" stroke="#8f2a04" stroke-width="1.500"/></g>
+
+    <!-- o que tem nas gavetas -->
+    <symbol id="parafuso" viewBox="0 0 30 96"><path d="M11 16h8v62l-4 16-4-16z" fill="#b9c0ca"/><path d="M9 26l12 5M9 35l12 5M9 44l12 5M9 53l12 5M9 62l12 5M9 71l12 5" stroke="#6f7884" stroke-width="2.600"/><path d="M2 12C4 4 10 1 15 1s11 3 13 11c0 3-2 5-5 5H7c-3 0-5-2-5-5z" fill="#e4e8ed"/><path d="M6 8h18" stroke="#77808c" stroke-width="3"/></symbol>
+    <symbol id="porca" viewBox="0 0 40 40"><path d="M12 3h16l9 17-9 17H12L3 20z" fill="#cfa64b"/><circle cx="20" cy="20" r="8" fill="#3a2413"/><path d="M12 4h16l8 16" fill="none" stroke="#f6dd97" stroke-width="2.200"/></symbol>
+    <symbol id="arruela" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#aeb6c1" stroke-width="9"/><path d="M6 17A14.500 14.500 0 0 1 25 6" fill="none" stroke="#f3f5f8" stroke-width="2.500"/></symbol>
+    <symbol id="engrenagem" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#ece7da" stroke-width="15" stroke-dasharray="11.780"/><circle cx="40" cy="40" r="26" fill="#ece7da"/><circle cx="40" cy="40" r="17" fill="none" stroke="#c4bda9" stroke-width="3"/><circle cx="40" cy="40" r="7" fill="#3a2413"/></symbol>
+    <symbol id="mola" viewBox="0 0 92 36"><path d="M3 18h9L18 4l8 28L34 4l8 28L50 4l8 28L66 4l8 28 5-14h10" fill="none" stroke="#c3cad3" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="botao" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1d1d21"/><circle cx="30" cy="30" r="20" fill="#3d3d45"/><path d="M30 6v20" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></symbol>
+    <symbol id="plugue" viewBox="0 0 72 104"><path d="M36 62v14c0 14 18 6 18 26" fill="none" stroke="#f3efe4" stroke-width="7"/><path d="M24 22V4M36 22V8M48 22V4" stroke="#d3ab52" stroke-width="5.500" stroke-linecap="round"/><path d="M13 20h46v24c0 13-10 21-23 21S13 57 13 44z" fill="#f3efe4"/><path d="M20 30h32" stroke="#c9c2b0" stroke-width="3"/></symbol>
+    <symbol id="chave" viewBox="0 0 36 98"><path fill="currentColor" fill-rule="evenodd" d="M18 2a16 16 0 0 1 6 31v52l-6 11-6-9 4-5-4-5 4-5-4-6V33A16 16 0 0 1 18 2zm0 6a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path d="M19 38v44" stroke="rgba(0,0,0,.3)" stroke-width="2.200"/></symbol>
+    <symbol id="chavona" viewBox="0 0 38 98"><path fill="currentColor" fill-rule="evenodd" d="M18 2c10 0 16 7 16 15s-6 14-12 15v64h-8V32C8 31 2 25 2 17S8 2 18 2zm0 7c-6 0-9 4-9 8s3 8 9 8 9-4 9-8-3-8-9-8zm4 57h14v9h-7v5h7v9H22z"/></symbol>
+    <symbol id="bucha" viewBox="0 0 26 74"><path d="M2 1h22v7h-3v7h3v5h-3v8h3v5h-3v8h3v5h-3v8l-3 19h-4V36h-2v37H8L5 54v-8H2v-5h3v-8H2v-5h3v-8H2v-5h3V8H2z" fill="currentColor"/></symbol>
+    <symbol id="rolo" viewBox="0 0 90 90"><circle cx="45" cy="45" r="31" fill="none" stroke="#17171b" stroke-width="22"/><circle cx="45" cy="45" r="20" fill="none" stroke="#efe6cf" stroke-width="4"/><path d="M12 30A36 36 0 0 1 42 9" fill="none" stroke="#5a5a64" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="oculos" viewBox="0 0 150 62"><g fill="rgba(255,255,255,.35)" stroke="#5b2f12" stroke-width="7"><rect x="7" y="12" width="54" height="40" rx="15"/><rect x="89" y="12" width="54" height="40" rx="15"/></g><path d="M61 28q14-9 28 0" fill="none" stroke="#5b2f12" stroke-width="7"/><path d="M65 15l19 20M66 33l17-15" stroke="#17171b" stroke-width="10"/></symbol>
+    <symbol id="rei" viewBox="0 0 64 124"><path d="M32 36c16 0 21 14 23 34l5 50H4l5-50c2-20 7-34 23-34z" fill="#7b46b8"/><path d="M32 40v80" stroke="#f2c14e" stroke-width="6"/><path d="M18 42c4 8 24 8 28 0" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="26" r="14" fill="#7a4a2a"/><path d="M27 25v2M37 25v2" stroke="#2a160a" stroke-width="3" stroke-linecap="round"/><path d="M27 32q5 4 10 0" fill="none" stroke="#2a160a" stroke-width="2.200" stroke-linecap="round"/><path d="M18 17L15 2l9 7 8-9 8 9 9-7-3 15z" fill="#f2c14e"/><rect x="21" y="64" width="22" height="17" rx="2" fill="#f2c14e"/><path d="M21 72h22" stroke="#b98519" stroke-width="3"/><path d="M4 100l27 3-1 13-27-3z" fill="#17171b"/></symbol>
+    <symbol id="mangueira" viewBox="0 0 120 88"><path d="M104 80C124 30 90 6 58 8S8 30 12 54s44 28 66 18 20-40-6-42-40 14-34 26 24 10 30 0" fill="none" stroke="#2c9b53" stroke-width="10" stroke-linecap="round"/><path d="M50 8l17-1" stroke="#17171b" stroke-width="15"/></symbol>
+  </defs>
+</svg>
+
+<header id="capa" data-espera="650" data-some="1400">
+  <div class="folha">
+    <h1>Oficina do Seu Osvaldo</h1>
+    <svg class="quadro" viewBox="0 0 360 346" aria-hidden="true">
+      <use href="#contornos"/>
+      <g class="fer" style="--de:-460px;--i:0"><use href="#t-serrote" x="26" y="14"/></g>
+      <g class="fer" style="--de:460px;--i:1"><use href="#t-trena" x="268" y="18"/></g>
+      <g class="fer" style="--de:-460px;--i:2"><use href="#t-martelo" transform="translate(6 128) scale(1.200)"/></g>
+      <g class="fer" style="--de:460px;--i:4"><use href="#t-alicate" transform="translate(124 126) scale(1.200)"/></g>
+      <g class="fer" style="--de:460px;--i:3"><use href="#t-boca" transform="translate(228 124) scale(1.200)"/></g>
+      <g class="cade"><path d="M281 222l3 5-3 5 3 6-2 6 3 5 78-4-3-5 3-6-3-6 2-6-3-5z" fill="#f3e4b4"/><text x="322" y="241" text-anchor="middle">cadê?</text></g>
+    </svg>
+    <p class="fita">Pai, isto aqui é seu.</p>
+    <button id="abrir" class="puxador" type="button">Abrir a porta</button>
+  </div>
+</header>
+
+<main id="pagina" tabindex="-1">
+
+<section class="abre">
+  <img src="img/oficina.webp" width="1400" height="933" alt="Um homem grisalho, de óculos na ponta do nariz, trabalha curvado na bancada de uma oficina cheia de ferramentas.">
+  <div>
+    <h2 data-vem="esq">Abri a gaveta errada.</h2>
+    <p data-vem="dir">Fui na sua oficina pegar a furadeira. Sentei no banquinho e fiquei quase uma hora.</p>
+    <p data-vem="esq">Abre também, pai. Deixei um bilhete em cada uma.</p>
+  </div>
+</section>
+
+<section id="gavetas">
+  <h2 class="oculto">As gavetas</h2>
+  <div class="movel so-js" data-cena>
+    <div class="vao"><button class="gav" type="button" aria-expanded="false" aria-controls="g0"><span class="fita">Parafuso que sobrou</span><i></i></button></div>
+    <div class="vao"><button class="gav" type="button" aria-expanded="false" aria-controls="g1"><span class="fita">Serve pra alguma coisa</span><i></i></button></div>
+    <div class="vao"><button class="gav" type="button" aria-expanded="false" aria-controls="g2"><span class="fita">Chave</span><i></i></button></div>
+    <div class="vao"><button class="gav" type="button" aria-expanded="false" aria-controls="g3"><span class="fita">Bucha 8</span><i></i></button></div>
+    <div class="vao"><button class="gav" type="button" aria-expanded="false" aria-controls="g4"><span class="fita">Fita isolante</span><i></i></button></div>
+    <div class="vao"><button class="gav" type="button" aria-expanded="false" aria-controls="g5"><span class="fita">Chave de fenda</span><i></i></button></div>
+    <div class="vao larga"><button class="gav" type="button" id="nao" aria-describedby="recado"><span class="fita">Não mexer</span><i></i></button><p id="recado" aria-live="polite"></p></div>
+  </div>
+  <div id="bancada" aria-live="polite">
+    <p class="puxa so-js"><span class="fita">Puxa uma</span></p>
+    <article class="caixa" id="g0"><div class="fundo" data-coisas="parafuso:11 porca:5 arruela:4"></div><h3><span class="fita">Parafuso que sobrou</span><i></i></h3><p>Do ventilador, da bicicleta e do meu berço. O berço aguentou. O ventilador a gente liga de longe.</p></article>
+    <article class="caixa" id="g1"><div class="fundo" data-coisas="engrenagem:2 mola:2 botao:2 plugue:1 arruela:2 porca:1"></div><h3><span class="fita">Serve pra alguma coisa</span><i></i></h3><p>Em 2021 a máquina de lavar parou, e a peça estava aqui. O senhor ficou uma semana contando.</p></article>
+    <article class="caixa" id="g2"><div class="fundo" data-coisas="chave:12 chavona:5"></div><h3><span class="fita">Chave</span><i></i></h3><p>Dezessete, e nenhuma abre nada nesta casa. Uma é do Fusca, que o senhor vendeu em 1993. Se ele voltar, a gente entra.</p></article>
+    <article class="caixa" id="g3"><div class="fundo" data-coisas="bucha:14"></div><h3><span class="fita">Bucha 8</span><i></i></h3><p>Só tem bucha 6. A de 8 deve estar na gaveta da 6, que ninguém achou até hoje.</p></article>
+    <article class="caixa" id="g4"><div class="fundo" data-coisas="mangueira@66,64,0 rolo@84,34,0 rolo@50,29,0 oculos@34,82,-14 rei@15,43,-8"></div><h3><span class="fita">Fita isolante</span><i></i></h3><p>Já segurou os óculos, a mangueira e a perna do Rei Baltazar. Ele continua chegando todo Natal.</p></article>
+    <article class="caixa" id="g5"><div class="fundo"><svg class="poeira" viewBox="-20 -8 220 46" aria-hidden="true"><use href="#t-fenda" transform="translate(0 30) rotate(-90)"/></svg></div><h3><span class="fita">Chave de fenda</span><i></i></h3><p>Vazia. Eu sei. Está comigo desde 2014.</p></article>
+  </div>
+  <button id="todas" class="fio so-js" type="button">Abre a de baixo pra mim</button>
+</section>
+
+<div id="resto">
+<section id="dentro">
+  <h2 tabindex="-1"><span class="fita">Não mexer</span> Mexi.</h2>
+  <ul>
+    <li class="i-pulseira" data-vem="esq"><div class="pulseira"><b>Acompanhante</b><span>Osvaldo, pai</span><small>Maternidade, quarto 12, 09/08/1992</small></div><p>A mãe disse que o senhor ficou com ela no braço até rasgar.</p></li>
+    <li class="i-desenho" data-vem="dir"><div class="desenho"><svg viewBox="0 0 320 226" role="img" aria-label="Desenho de criança: um homem de óculos, no alto de uma escada, aperta o sol com uma chave. Embaixo, um menino segura uma lanterna.">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+        <path d="M230 46c2-24 38-30 50-8s-6 44-28 42-24-18-22-34z" fill="#ffd94a" stroke="#f0a500"/><path d="M256 12l-1-9M283 22l9-9M296 48l14 1M286 72l11 10M262 88l1 13M222 24l-8-7" stroke="#f0a500"/>
+        <path d="M244 44h1M264 42h1M246 58q9 8 18-1" stroke="#7a4a00" stroke-width="4"/>
+        <path d="M136 206L196 84M164 208L220 92M145 190l27 2M155 168l27 3M166 146l27 3M177 124l26 3" stroke="#8a5a2c"/>
+        <path d="M188 92c-9-2-14-10-11-18s12-13 21-9 11 14 6 21-9 7-16 6z" stroke="#222" fill="#f4cfa8"/><path d="M181 76l8 1M192 78l8 1M184 85q6 4 12 0" stroke="#222" stroke-width="3.500"/><path d="M180 66c4-9 20-9 25 0" stroke="#777" stroke-width="6"/>
+        <path d="M186 94l-10 34" stroke="#1f55b8" stroke-width="16"/><path d="M190 100l34-22M178 104l-6 20" stroke="#1f55b8" stroke-width="6"/><path d="M172 134l-10 24M180 134l2 14" stroke="#333" stroke-width="7"/><path d="M222 82l14-10M232 66l6 8" stroke="#9aa3ad" stroke-width="7"/>
+        <path d="M58 140c-10-1-15-10-11-18s15-11 22-4 5 23-11 22z" stroke="#222" fill="#f4cfa8"/><path d="M53 126h1M63 126h1M53 133q5 4 10 0" stroke="#222" stroke-width="4"/><path d="M48 116c4-8 17-8 21 0" stroke="#4a2a10" stroke-width="7"/>
+        <path d="M58 146v28" stroke="#e0452c" stroke-width="15"/><path d="M62 154l22-8M54 154l-10 14" stroke="#e0452c" stroke-width="6"/><path d="M54 182l-3 24M63 182l3 24" stroke="#1f55b8" stroke-width="7"/><path d="M84 146l16-7" stroke="#222" stroke-width="9"/><path d="M106 134l50-34M108 140l62-12M104 128l34-36" stroke="#ffc928" stroke-width="5"/>
+        <path d="M8 212q8-12 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0" stroke="#3aa34a"/>
+      </g></svg><p>eu e meu pai arrumando o sol</p></div><p>1998. O sol voltou a funcionar no mesmo dia.</p></li>
+    <li class="i-escola" data-vem="esq"><div class="escola"><p>Senhores pais,</p><p>o Rodrigo trouxe um alicate para a escola e desmontou a torneira do banheiro. Favor comparecer.</p><p>Profª Sônia, 14/06/2000</p><p class="visto">Ciente. E montou de volta?</p></div><p>Montei, pai. Sobrou um parafuso.</p></li>
+    <li class="i-cracha" data-vem="cai"><div class="cracha"><b>Rodrigo</b><span>Estagiário</span><small>2011</small></div><p>Este eu joguei no lixo.</p></li>
+    <li class="i-lista" data-vem="dir"><div class="lista"><b>Apê do Rodrigo</b><ul><li>Tomada da sala</li><li>Pia</li><li>Porta do armário</li><li class="falta">Chuveiro</li></ul></div><p>Falta um.</p></li>
+  </ul>
+</section>
+
+<section id="atras">
+  <h2 data-vem="esq">Atrás da porta</h2>
+  <div id="porta">
+    <div class="regua" aria-hidden="true"></div>
+    <ol>
+      <li style="--p:.074"><b>1996</b> 1,02</li>
+      <li style="--p:.232"><b>1998</b> 1,17</li>
+      <li style="--p:.411"><b>2001</b> 1,34</li>
+      <li style="--p:.579"><b>2004</b> 1,50</li>
+      <li style="--p:.747"><b>2006</b> 1,66</li>
+      <li class="dele" style="--p:.874"><b>eu</b> 1,78</li>
+      <li class="tres" style="--p:.916"><b>2009</b> 1,82</li>
+    </ol>
+  </div>
+  <p data-vem="dir">Em 2009 eu passei o senhor. O senhor mediu três vezes e depois trocou a trena.</p>
+</section>
+
+<section id="carta">
+  <figure data-vem="esq"><img src="img/martelo.webp" width="1200" height="808" loading="lazy" alt="Ele de perto, óculos na ponta do nariz, martelando com muita atenção."><figcaption class="fita">O senhor concentrado. Pode chamar três vezes.</figcaption></figure>
+  <article data-vem="dir">
+    <p>Pai,</p>
+    <p>o senhor nunca falou que tinha orgulho de mim. Falou que o carro estava sem óleo, e trocou. Falou que a pia estava pingando, e veio de ônibus com a caixa de ferramentas no colo.</p>
+    <p>O crachá eu joguei fora no último dia do estágio. O senhor tirou do lixo e não falou nada. Contei pra mãe, e ela já sabia.</p>
+    <p>Pus tudo de volta do jeito que estava. A gaveta continua emperrando.</p>
+    <p>Domingo eu passo aí pra buscar o senhor. O chuveiro lá de casa está dando choque. Eu até sei arrumar, mas arruma o senhor. Eu seguro a lanterna.</p>
+    <p class="fita">Rodrigo</p>
+  </article>
+</section>
+
+<section id="luz">
+  <h2 data-vem="esq">Segura a lanterna.</h2>
+  <div id="lanterna" tabindex="0" role="group" aria-label="Foto no escuro. Use as setas pra mexer a lanterna, ou o botão pra acender a luz.">
+    <picture><source media="(min-width:900px)" srcset="img/sorriso.webp" width="1600" height="1067"><img src="img/sorriso-cel.webp" width="1000" height="843" loading="lazy" alt="Ele olha por cima dos óculos e abre um sorriso enorme."></picture>
+    <p id="ordem" class="fita so-js" aria-live="polite">Ilumina aqui, filho.</p>
+  </div>
+  <button id="acende" class="fio so-js" type="button">Acende a luz pra mim</button>
+  <p id="encaixa">Essa cara o senhor só faz quando encaixa.</p>
+</section>
+
+<section id="volta">
+  <svg class="quadro" viewBox="0 0 360 346" aria-hidden="true">
+    <use href="#contornos"/><use href="#t-serrote" x="26" y="14"/><use href="#t-trena" x="268" y="18"/><use href="#t-martelo" transform="translate(6 128) scale(1.200)"/><use href="#t-alicate" transform="translate(124 126) scale(1.200)"/><use href="#t-boca" transform="translate(228 124) scale(1.200)"/>
+    <g class="chega"><use href="#t-fenda" transform="translate(306 124) scale(1.200)"/></g>
+    <g class="cade"><path d="M281 222l3 5-3 5 3 6-2 6 3 5 78-4-3-5 3-6-3-6 2-6-3-5z" fill="#f3e4b4"/><text x="322" y="241" text-anchor="middle">cadê?</text></g>
+  </svg>
+  <div>
+    <h2 data-vem="esq">Devolvida, doze anos depois.</h2>
+    <p data-vem="dir">Agora o senhor me empresta a furadeira?</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <a class="botao" href="../index.html?jeito=pai#pedir">Quero um assim</a>
+  <p><a href="../index.html">Feito com BemQRer</a></p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Hasan Mrad.</p>
+</footer>
+
+<audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/base.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* BemQRer: o basico igual em todo presente. As cores e os tamanhos vem do estilo.css de cada pagina, que entra depois */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+/* hidden aqui faria do body uma caixa de rolagem, e nada mais grudaria na tela */
+body{overflow-x:clip}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+img,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+ul,ol{list-style:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--foco,currentColor);outline-offset:3px}
+#pagina:focus{outline:0}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.exemplo{position:absolute;z-index:30;top:max(8px,env(safe-area-inset-top));left:10px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:1rem;font-weight:600;line-height:1.300;background:var(--ex-fundo,#fff);color:var(--ex-tinta,#111);border:1px solid var(--ex-borda,currentColor);border-radius:var(--ex-canto,3px)}
+.exemplo a{display:inline-flex;align-items:center;min-height:44px;font-weight:400;color:var(--ex-link,inherit);text-underline-offset:4px}
+#som{position:fixed;z-index:30;top:max(7px,env(safe-area-inset-top));right:8px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--som-fundo,#fff);color:var(--som-tinta,#111);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#som .onda{display:none}#som[aria-pressed=true] .mudo{display:none}#som[aria-pressed=true] .onda{display:block}
+html:not(.js) .so-js,html:not(.js) #som,html:not(.js) #abrir{display:none!important}
+#capa{min-height:100vh;min-height:100svh;overflow:hidden}
+.js #capa{position:fixed;inset:0;z-index:20}
+.js.direto #capa,.js .foi{display:none!important}
+.js:not(.aberto) body{overflow:hidden;height:100svh}
+.js.aberto #capa{pointer-events:none}
+.calmo *,.calmo *::before,.calmo *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* sem script nao existe a classe calmo: aqui vale o pedido do aparelho */
+@media (prefers-reduced-motion:reduce){html:not(.js) *,html:not(.js) *::before,html:not(.js) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

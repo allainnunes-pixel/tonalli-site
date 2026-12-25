@@ -1,0 +1,180 @@
+/* Cruzada de sabado: revista de banca em preto e branco, ate a ultima palavra */
+@font-face{font-family:Archivo;src:url(../assets/fontes/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 100%;font-display:swap}
+@font-face{font-family:Gochi;src:url(../assets/fontes/gochi.woff2) format("woff2");font-display:swap}
+:root{--papel:#e9e8e3;--claro:#fbfaf6;--tinta:#16161a;--cinza:#56565c;--marca:#ffe14a;--grafite:#3b3c44;
+  --foco:#16161a;--ex-fundo:#fbfaf6;--ex-tinta:#16161a;--som-fundo:#16161a;--som-tinta:#fbfaf6;
+  --jornal:radial-gradient(rgba(22,22,26,.075) .8px,transparent 1.100px) 0 0/4px 4px}
+body{font:400 1.180rem/1.550 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--tinta);background:var(--papel) var(--jornal)}
+h1,h2{font-weight:900;font-stretch:62%;line-height:.92;letter-spacing:-.01em;word-spacing:.09em}
+h2{font-size:clamp(3.300rem,15.500vw,6.600rem);text-wrap:balance}
+.mao{font-family:Gochi,"Comic Sans MS",cursive;font-size:2.300rem;line-height:1.100;color:var(--grafite)}
+.botao{display:inline-block;min-height:56px;padding:12px 28px;font-weight:800;font-size:1.250rem;line-height:32px;text-align:center;text-decoration:none;color:var(--claro);background:var(--tinta);border:3px solid var(--tinta);border-radius:0;transition:background .15s,color .15s}
+.botao:hover{background:var(--marca);color:var(--tinta)}
+.claro{color:var(--tinta);background:transparent}
+.fraco{min-height:48px;padding:6px 14px;font-weight:600;font-size:1.100rem;border:2px solid var(--tinta);background:var(--claro)}
+.fraco:hover{background:var(--marca)}
+.fio{min-height:44px;text-decoration:underline;text-underline-offset:.3em}
+
+/* capa de revista */
+#capa{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:24px;padding:0 20px max(26px,env(safe-area-inset-bottom));background:var(--papel) var(--jornal);box-shadow:12px 0 40px rgba(0,0,0,.55);--s:min(12.800vw,7svh)}
+.retrato{position:absolute;inset:0 0 auto;overflow:hidden;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.retrato img{width:132%;max-width:none;margin-left:-19%;filter:contrast(1.120)}
+.titulo{position:relative}
+#capa h1{position:relative;z-index:1;display:grid;grid-template:repeat(6,var(--s))/repeat(7,var(--s));gap:0}
+#capa h1 b{grid-row:4;display:grid;place-items:center;margin:0 -3px -3px 0;font-size:calc(var(--s)*.86);font-stretch:88%;letter-spacing:0;background:var(--claro);border:3px solid var(--tinta)}
+#capa h1 b:nth-child(n+8){grid-column:7}
+#capa h1 b:nth-child(8){grid-row:1}#capa h1 b:nth-child(9){grid-row:2}#capa h1 b:nth-child(10){grid-row:3}#capa h1 b:nth-child(11){grid-row:5}#capa h1 b:nth-child(12){grid-row:6}
+#capa h1 b:nth-child(7){background:var(--marca)}
+#capa h1 b:nth-child(9){font-size:calc(var(--s)*.74);padding-top:.1em}
+.titulo p{position:absolute;left:0;top:calc(var(--s)*4 + 14px);width:calc(var(--s)*6 - 8px);font-weight:600;font-size:clamp(1.050rem,2.400svh,1.300rem);line-height:1.350;background:rgb(233 232 227/.88);box-shadow:0 0 14px 12px rgb(233 232 227/.88)}
+/* o botao e um lapis */
+#abrir{width:min(100%,340px);height:58px;padding:0 56px 3px 50px;font-weight:800;font-size:1.350rem;white-space:nowrap;color:var(--tinta);background:url(img/lapis.svg) 0 0/100% 100%;filter:drop-shadow(0 9px 6px rgba(0,0,0,.4));transition:translate .2s}
+#abrir:hover{translate:8px 0}
+@keyframes encaixa{from{opacity:0;translate:var(--dx,0) var(--dy,0);rotate:var(--dr,0deg)}55%{opacity:1}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes imprime{from{opacity:0;scale:1.080}}
+.move .retrato{animation:imprime 1.100s ease-out both}
+.move #capa h1 b{--dx:-90vw;--dr:-60deg;animation:encaixa .75s cubic-bezier(.2,.9,.3,1.120) both;animation-delay:calc(var(--i)*90ms + .3s)}
+.move #capa h1 b:nth-child(even){--dx:90vw;--dr:60deg}
+.move #capa h1 b.v{--dx:0;--dy:-90vh;--dr:20deg}
+.move .titulo p{animation:imprime .5s 1.700s both}
+.move #abrir{--dx:-110vw;animation:encaixa .9s 1.750s cubic-bezier(.2,.9,.3,1.060) backwards}
+#capa h1 b:nth-child(1){--i:0}#capa h1 b:nth-child(2){--i:1}#capa h1 b:nth-child(3){--i:2}#capa h1 b:nth-child(4){--i:3}#capa h1 b:nth-child(5){--i:4}#capa h1 b:nth-child(6){--i:5}#capa h1 b:nth-child(7){--i:6}#capa h1 b:nth-child(8){--i:10}#capa h1 b:nth-child(9){--i:9}#capa h1 b:nth-child(10){--i:8}#capa h1 b:nth-child(11){--i:7}#capa h1 b:nth-child(12){--i:11}
+/* a capa vira como folha */
+.js.aberto #capa{transform:perspective(1500px) rotateY(-104deg);transform-origin:0 50%;transition:transform 1.350s cubic-bezier(.5,.05,.3,1)}
+
+/* a abertura */
+.abre{display:grid;gap:34px;max-width:1240px;margin:auto;padding:104px 22px 50px}
+.abre p{margin-top:1em;font-size:1.260rem;line-height:1.500}
+.abre .mao{font-size:2.300rem}
+.abre figure{margin:0 -22px}
+img{filter:contrast(1.060)}
+.abre img,.erros img{width:100%;mix-blend-mode:multiply}
+
+/* sete erros */
+.erros{max-width:1320px;margin:auto;padding:30px 0 40px;text-align:center}
+.erros>div{display:grid;gap:4px;margin:22px 0 20px;padding:4px 0;background:var(--tinta)}
+.erros>div img{mix-blend-mode:normal}
+.erros p{padding:0 22px;font-size:1.350rem;font-weight:600;text-wrap:balance}
+.move .erros>div{overflow:hidden}
+.move .erros>div img{transition:translate 1.100s cubic-bezier(.2,.85,.3,1)}
+.move .erros>div:not(.in) img{translate:-103% 0}.move .erros>div:not(.in) img+img{translate:103% 0}
+
+/* a cruzada */
+#cruzada{max-width:1240px;margin:auto;padding:60px 12px 40px;scroll-margin-top:0}
+.folha{min-width:0;scroll-margin-top:62px}
+#grade{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;padding:2px;background:var(--tinta);border:2px solid var(--tinta)}
+#grade i{position:relative;aspect-ratio:1;font-style:normal;background:var(--tinta)}
+#grade .c{background:var(--claro)}
+#grade sup{position:absolute;left:3px;top:2px;z-index:1;font:700 .72rem/1 Archivo,sans-serif}
+#grade b{position:absolute;inset:0;display:grid;place-items:center;padding-top:.08em;font:400 clamp(2.200rem,11vw,5rem)/1 Gochi,"Comic Sans MS",cursive;color:var(--grafite)}
+#grade .dica b{color:#1c3f94}
+#grade .na{background:#fff6c4}
+#grade .cursor{background:var(--marca)}
+#grade .cursor::after{content:"";position:absolute;left:22%;right:22%;bottom:12%;height:3px;background:var(--tinta);animation:pisca 1s steps(2,jump-none) infinite}
+@keyframes pisca{to{opacity:0}}
+#grade input{z-index:2;min-width:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;color:transparent;caret-color:transparent;font-size:18px;cursor:pointer;outline:0;-webkit-appearance:none;appearance:none}
+#grade input::selection{background:transparent;color:transparent}
+#grade input:focus{box-shadow:0 0 0 3px var(--tinta)}
+#grade input:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+@keyframes escreve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+.move #grade b.nova{animation:escreve .22s linear both}
+@keyframes apaga{0%,60%{translate:0}20%,50%{translate:-5px}35%{translate:5px}100%{opacity:0;filter:blur(3px);translate:0}}
+#grade b.sai{animation:apaga .6s both}
+
+.lado{margin-top:22px;padding:0 6px}
+.lado h2{font-size:clamp(2.300rem,10vw,3.600rem)}
+#pistas{display:grid}
+.pista{font-size:1.420rem;font-weight:600;line-height:1.300;text-wrap:balance}
+.pista b{margin-right:.25em;font-weight:900}
+.dicas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.palavra{font-family:Gochi,"Comic Sans MS",cursive;font-size:2.200rem;line-height:1.100;color:var(--grafite)}
+.lembra{display:grid;grid-template-columns:88px 1fr;gap:4px 16px;align-items:start;margin-top:14px}
+.lembra .palavra{grid-column:1/-1}
+.lembra svg{width:88px;overflow:visible;fill:none;stroke:var(--grafite);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round;filter:url(#lapis)}
+.lembra .cheio{fill:var(--claro)}
+.lembra p:last-child{font-size:1.200rem;line-height:1.420}
+.js #cruzada:not(.tudo) #pistas{min-height:258px;margin-top:12px}
+.js #cruzada:not(.tudo) #pistas>li{grid-area:1/1;visibility:hidden;opacity:0}
+.js #cruzada:not(.tudo) #pistas>li.na{visibility:visible;opacity:1;transition:opacity .25s}
+.js #cruzada:not(.tudo) .palavra{display:none}
+.js #cruzada:not(.tudo) li:not(.ok) .lembra{display:none}
+.move #cruzada:not(.tudo) .ok .lembra>svg{--dx:-50vw;animation:encaixa .7s cubic-bezier(.2,.9,.3,1.080) both}.move #cruzada:not(.tudo) .ok .lembra>p{--dx:50vw;animation:encaixa .7s .08s cubic-bezier(.2,.9,.3,1.080) both}
+.tudo #pistas,html:not(.js) #pistas{gap:34px;margin:18px 0 26px}
+#cruzada .acoes{min-height:62px;margin-top:10px}
+#cruzada .fio{margin-top:8px}
+.js .sem-js{display:none}
+#virada{font-size:clamp(2.400rem,11vw,4rem);font-weight:900;font-stretch:62%;line-height:.96;word-spacing:.09em;text-wrap:balance}
+.leu:not(.tudo) .lado h2{display:none}
+
+/* o marca-texto desce as duas colunas */
+.risca{grid-column:2;grid-row:1/5;margin:-7px -4px -9px;z-index:1;background:var(--marca);mix-blend-mode:multiply;transform-origin:50% 0;clip-path:polygon(3% 1.500%,40% 0,97% 1%,100% 30%,97% 62%,100% 98%,62% 100%,2% 98.500%,0 55%,3% 24%);transform:scaleY(0);transition:transform .95s cubic-bezier(.5,0,.3,1)}
+.risca+.risca{grid-column:5;grid-row:1/7;transition:transform 1.250s 1.250s cubic-bezier(.5,0,.3,1)}
+.leu .risca{transform:none}
+.leu .c b{transition:opacity .8s}.leu .c:not(.v) b{opacity:.2}
+.leu .v b{color:var(--tinta)}
+.alianca{position:absolute;grid-area:6/5/7/6;z-index:3;inset:-25%;width:150%;height:150%;max-width:none;opacity:0;scale:.4;rotate:-120deg;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(60,40,0,.45))}
+.leu .alianca{opacity:1;scale:1;rotate:0deg;transition:opacity .4s 2.700s,scale .8s 2.700s cubic-bezier(.3,1.700,.5,1),rotate .9s 2.700s}
+.leu .fim-b b{opacity:0;transition:opacity .3s 2.700s}
+.duvida{position:absolute;left:44.440%;top:calc(100% + 2px);width:11.110%;text-align:center;font:400 clamp(3.600rem,17vw,7rem)/1 Gochi,cursive;color:var(--tinta);opacity:0;pointer-events:none}
+.leu .duvida{opacity:1;transition:opacity .4s 3.300s}
+.leu #grade{margin-bottom:clamp(64px,18vw,110px);transition:margin .5s}
+
+/* a pagina ganha cor: tres chapas de impressao que se encontram */
+#depois{background:var(--marca)}
+#cor{max-width:1500px;margin:auto}
+.chapas{position:relative;overflow:hidden;isolation:isolate}
+.in .chapas{background:#fff}
+.chapas img{width:100%;filter:none}
+.chapas i{position:absolute;inset:0;display:none;background:url(img/cor.webp) 50%/cover;background-blend-mode:lighten;mix-blend-mode:multiply;will-change:translate}
+.chapas i:nth-of-type(1){background-color:#0ff}.chapas i:nth-of-type(2){background-color:#f0f}.chapas i:nth-of-type(3){background-color:#ff0}
+.move .chapas i{display:block;transition:translate 1.800s cubic-bezier(.25,.8,.3,1)}
+.move .chapas img{position:relative;z-index:1;opacity:0;transition:opacity .2s 1.850s}
+.move .in .chapas img{opacity:1}
+.move #cor:not(.in) i:nth-of-type(1){translate:-100% 0}.move #cor:not(.in) i:nth-of-type(2){translate:100% 0}.move #cor:not(.in) i:nth-of-type(3){translate:0 -100%}
+.carta{padding:44px 24px 20px}
+.carta p{margin-top:1em;font-size:1.300rem;line-height:1.500}
+.carta .mao{font-size:3rem}
+
+#resposta{max-width:900px;margin:auto;padding:50px 22px 60px;text-align:center}
+#pergunta h2{font-size:clamp(7rem,38vw,15rem)}
+#resposta .acoes{display:grid;gap:14px;max-width:420px;margin:26px auto 0}
+#resposta .botao{min-height:66px;font-size:1.450rem;padding:14px 20px}
+#resposta .botao:hover{background:var(--claro);color:var(--tinta)}
+#sim{display:grid;justify-items:center;gap:20px;outline:0}
+#sim svg{width:min(62vw,250px);overflow:visible;filter:drop-shadow(0 16px 14px rgba(90,60,0,.35))}
+#sim h2{font-size:clamp(3.300rem,16vw,6.400rem)}
+#sim p{margin-top:.9em;font-size:1.350rem;line-height:1.450;text-wrap:balance}
+#sim .mao{font-size:2.200rem}
+.js #sim{display:none}.js .disse #sim{display:grid}.disse #pergunta{display:none}
+@keyframes saco{from{opacity:0;translate:-120% 0;rotate:-14deg}}
+@keyframes joia{0%{translate:0 90px}60%{translate:0 -14px}100%{translate:0 0}}
+.move .disse .saco{animation:saco .8s cubic-bezier(.2,.9,.3,1.100) both}.move .disse .joia{animation:joia 1s .8s cubic-bezier(.3,.8,.4,1) both}
+.solucao{max-width:30em;margin:70px auto 0;font-size:1.080rem;line-height:1.400;rotate:180deg}
+.solucao b{display:block}
+
+footer{padding:52px 22px max(44px,env(safe-area-inset-bottom));text-align:center}
+footer p{margin-top:18px}footer p a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.miudo{max-width:38em;margin-inline:auto;font-size:1.050rem;line-height:1.450;color:var(--cinza)}
+
+@media (min-width:900px){
+  body{font-size:1.250rem}
+  #capa{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;justify-items:start;align-content:center;gap:34px 0;padding:60px clamp(40px,6vw,110px);--s:min(6.600vw,12.500svh)}
+  .retrato{inset:0 0 0 38%;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
+  .retrato img{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 22%}
+  .titulo{grid-column:1}.titulo p{font-size:1.450rem;top:calc(var(--s)*4 + 20px)}
+  #abrir{width:400px;height:66px;font-size:1.550rem;grid-column:1}
+  .abre{grid-template-columns:1.050fr 1fr;align-items:center;gap:70px;padding:130px 40px 80px}
+  .abre p{font-size:1.400rem;max-width:27em}.abre .mao{font-size:2.800rem}.abre figure{margin:0}
+  .erros{padding:50px 40px 80px}.erros>div{grid-template-columns:1fr 1fr;padding:4px;margin:30px 0}.erros p{font-size:1.700rem}
+  #cruzada{display:grid;grid-template-columns:1.250fr 1fr;gap:60px;align-items:start;padding:70px 40px 110px}
+  .lado{margin:0}.pista{font-size:1.800rem}.lembra{grid-template-columns:150px 1fr;gap:6px 24px}.lembra svg{width:150px}.lembra p:last-child{font-size:1.350rem}
+  .js #cruzada:not(.tudo) #pistas{min-height:270px;margin-top:18px}
+  .tudo .lembra{grid-template-columns:104px 1fr}.tudo .lembra svg{width:104px}.tudo .pista{font-size:1.450rem}
+  .risca{margin:-10px -7px -12px}
+  #cor{display:grid;grid-template-columns:1.150fr 1fr;align-items:center}
+  .chapas{height:100svh;min-height:680px}.chapas img{height:100%;object-fit:cover;object-position:50% 30%}.chapas picture{display:block;height:100%}
+  .chapas i{background-image:url(img/cor-pc.webp);background-position:50% 30%}
+  .carta{padding:60px clamp(40px,5vw,90px)}.carta p{font-size:1.450rem;max-width:26em}
+  #resposta .acoes{grid-template-columns:auto auto;justify-content:center;max-width:none}#resposta .botao{padding:14px 40px}
+  #sim{grid-template-columns:auto 1fr;gap:60px;text-align:left;align-items:center}#sim svg{width:270px}
+}

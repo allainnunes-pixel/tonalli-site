@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caio, abre isso de noite</title>
+<meta name="description" content="Tem uma coisa aqui pra você.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tem uma coisa aqui pra você">
+<meta property="og:description" content="Abre com calma.">
+<meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/presente.jpg">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fontes/playwrite-br.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="../assets/entra.css">
+<script>(function(q){document.documentElement.className='js'+(/[?&]aberto=1/.test(q)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')})(location.search)</script>
+<script src="../assets/entra.js"></script>
+</head>
+<body>
+
+<p class="exemplo">Exemplo <a href="../index.html#exemplos">Voltar pro BemQRer</a></p>
+<button id="som" type="button" aria-pressed="false" aria-label="Som da página">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="onda" d="M15 9.200a4 4 0 0 1 0 5.600M17.400 6.800a7.400 7.400 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path class="mudo" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+</button>
+
+<header id="capa">
+  <picture>
+    <source media="(min-aspect-ratio:1/1)" srcset="img/capa-pc.webp" width="1600" height="1068">
+    <img id="foto-capa" src="img/capa-cel.webp" width="1000" height="1498" alt="Um homem de chapéu quase encostando o rosto no dela, de noite, debaixo de um varal de lâmpadas." fetchpriority="high">
+  </picture>
+  <div id="lampadas" aria-hidden="true"></div>
+  <div class="fala antes">
+    <h1>Caio, apaga a luz do quarto.</h1>
+    <button id="abrir" class="botao" type="button">Apaguei</button>
+  </div>
+  <p class="fala depois">Agora sim.<span>Desce devagar.</span></p>
+</header>
+
+<main id="pagina" tabindex="-1">
+
+  <section class="poste">
+    <div class="trilho" id="poste"><div class="palco">
+      <img id="foto-poste" src="img/poste.webp" width="1600" height="1068" loading="lazy" alt="Silhueta dele ao lado do telescópio, olhando pra cima no fim da tarde. Lá no fundo, do outro lado da represa, uma luz pequena.">
+      <i class="luz-do-poste" aria-hidden="true"></i>
+      <div class="t1"><p class="quando">Lapinha da Serra, sábado,<br>19 de agosto de 2023, 21h40</p>
+      <p>Você chamou todo mundo e disse: olha, Saturno.</p></div>
+      <p class="t2">Era um poste.</p>
+    </div></div>
+    <p class="t3" data-vem="esq">Os outros riram e voltaram pra fogueira. Eu fiquei, porque nunca tinha visto alguém pedir desculpa pra um poste.</p>
+  </section>
+
+  <section class="varal" aria-labelledby="t-varal">
+    <h2 id="t-varal" data-vem="esq">Pendurei seis fotos</h2>
+    <p class="so-js" data-vem="dir">Escrevi atrás de cada uma. Encosta pra virar.</p>
+    <ol id="fotos">
+      <li class="retrato" data-cena><div class="cartao"><div class="frente"><img src="img/f1-cafe.webp" width="640" height="679" loading="lazy" alt="Ele sentado na cadeira de acampamento, virando café de uma cafeteira italiana numa caneca de ágata."><p>o café</p></div><p class="verso">Você deixou ferver e disse que era assim mesmo. Era horrível. Pedi mais, pra ter motivo de continuar sentada ali.</p></div></li>
+      <li class="retrato" data-cena><div class="cartao"><div class="frente"><img src="img/f2-cadeiras.webp" width="640" height="679" loading="lazy" alt="Duas cadeiras de acampamento vazias perto da fogueira, debaixo do varal de lâmpadas."><p>duas cadeiras</p></div><p class="verso">Você sempre levava duas, mesmo indo sozinho. Perguntei pra quem era a outra. Você deu de ombros: vai que.</p></div></li>
+      <li class="deitada" data-cena><div class="cartao"><div class="frente"><img src="img/f3-janta.webp" width="800" height="501" loading="lazy" alt="Os dois sorrindo pra foto, cada um com uma salsicha no espeto."><p>a janta</p></div><p class="verso">A minha queimou de um lado e ficou crua do outro. Você trocou comigo sem falar nada e comeu a ruim.</p></div></li>
+      <li class="retrato" data-cena><div class="cartao"><div class="frente"><img src="img/f4-luzinhas.webp" width="640" height="679" loading="lazy" alt="Varal de lâmpadas pendurado nos galhos de um pinheiro."><p>as luzinhas</p></div><p class="verso">Você pendurou uma por uma e disse que era só pra ninguém tropeçar.</p></div></li>
+      <li class="retrato" data-cena><div class="cartao"><div class="frente"><img src="img/f5-dudu.webp" width="640" height="678" loading="lazy" alt="Os dois de costas, em duas cadeiras, debaixo das lâmpadas."><p>quem tirou foi o Dudu</p></div><p class="verso">Tirou escondido e só me mandou em outubro. A gente fingindo que o assunto era constelação.</p></div></li>
+      <li class="deitada" data-cena><div class="cartao"><div class="frente"><img src="img/f6-saturno.webp" width="800" height="534" loading="lazy" alt="Os dois sentados perto do telescópio, ela encostada no ombro dele, olhando a tela do computador."><p>duas e vinte da manhã</p></div><p class="verso">Você conferiu três vezes antes de me chamar. Dessa vez era ele, com anel e tudo, do tamanho de um grão de arroz. Eu chorei e botei a culpa na fumaça.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="contador" aria-labelledby="t-conta">
+    <img class="fogo" src="img/fogueira.webp" width="900" height="1348" loading="lazy" alt="">
+    <div class="texto">
+      <h2 id="t-conta" data-vem="dir">Desde a noite do poste</h2>
+      <p id="conta" data-vem="esq"><span class="sem-js">19 de agosto de 2023, às 21h40.</span></p>
+      <p class="corrido" data-vem="dir">Saturno leva 29 anos e meio pra dar uma volta no Sol. Em 2053 ele passa de novo no mesmo lugar daquela noite. Leva as duas cadeiras.</p>
+    </div>
+  </section>
+
+  <section class="ceu" aria-labelledby="t-ceu">
+    <div class="texto" data-lados>
+      <h2 id="t-ceu">O céu daquela hora</h2>
+      <p>Este é o céu de verdade da Lapinha, naquela noite, às 21h40. Eu conferi, porque com você eu aprendi a conferir.</p>
+      <p class="so-js"><strong>Acha Saturno. Encosta onde você acha que é.</strong></p>
+    </div>
+    <div class="roda so-js" id="roda" data-vem="gira"><canvas id="mapa" width="10" height="10" role="img" aria-label="Mapa das estrelas da Lapinha da Serra em 19 de agosto de 2023, às 21h40, com Saturno a leste."></canvas><i id="alvo" aria-hidden="true"></i></div>
+    <div class="resposta so-js">
+      <p id="palpite" aria-live="polite"></p>
+      <button id="desisto" class="fio" type="button">Desisto, me mostra</button>
+    </div>
+  </section>
+
+  <section class="carta" aria-labelledby="t-carta">
+    <div class="papel" data-vem="baixo">
+      <h2 id="t-carta">Caio,</h2>
+      <p>em março, quando meu pai ficou internado, você dormiu três noites na cadeira do corredor do hospital. De manhã eu perguntava se você tinha dormido. Você dizia que tinha dormido bem, com a marca do braço da cadeira atravessada no rosto.</p>
+      <p>No terceiro dia meu pai quis saber quem era o moço torto lá fora. Falei que era o moço do poste. Ele já conhecia a história. Eu conto pra todo mundo. Desculpa.</p>
+      <p>Aí eu lembrei da outra cadeira. Você carregou ela no porta-malas durante anos sem saber o nome da pessoa.</p>
+      <p>Então fica combinado. A segunda cadeira é minha, na areia, no corredor do hospital ou na fila do cartório.</p>
+      <p class="assina">Nina</p>
+      <p class="ps">Meu pai mandou avisar que vai junto na próxima. Vamos precisar de três cadeiras.</p>
+    </div>
+  </section>
+
+  <section class="fim" id="fim">
+    <picture>
+      <source media="(min-aspect-ratio:1/1)" srcset="img/fim-pc.webp" width="1600" height="1068">
+      <img src="img/fim-cel.webp" width="784" height="1068" loading="lazy" alt="Os dois de costas, em duas cadeiras, debaixo das lâmpadas.">
+    </picture>
+    <div class="fala">
+      <p id="tchau" data-vem="esq">Pronto. Pode acender a luz do quarto, que eu apago as minhas.</p>
+      <button id="apagar" class="botao so-js" type="button" data-vem="dir">Apagar</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="botao" href="../index.html?jeito=casal#pedir">Quero um assim</a>
+  <p><a href="../index.html">Feito com BemQRer</a></p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Pexels, de Pavel Danilyuk. O mapa mostra o céu de verdade daquela hora e daquele lugar.</p>
+</footer>
+
+<audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/ceu.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

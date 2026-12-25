@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+Disallow: /midia-posts/
+
+Sitemap: https://tonalli.com.br/sitemap.xml

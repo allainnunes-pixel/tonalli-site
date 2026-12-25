@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR" class="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BemQRer: a história de vocês num QR Code</title>
+<meta name="description" content="Um site de presente feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e até o céu da noite em que vocês se conheceram. Você só paga depois de ver pronto.">
+<meta name="theme-color" content="#081120">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tonalli.com.br/bemqrer/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://tonalli.com.br/bemqrer/">
+<meta property="og:title" content="A história de vocês num QR Code">
+<meta property="og:description" content="Um site de presente feito pra uma pessoa só. Ela aponta a câmera e acende. Você só paga depois de ver pronto.">
+<meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/gente/a-capa.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/presente.css">
+<link rel="stylesheet" href="assets/entra.css">
+<script src="config.js"></script>
+<script>/* menos movimento para quem pede no aparelho; na previa o movimento fica ligado, para conferir */
+document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
+<script src="assets/entra.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="margarida" viewBox="0 0 64 64"><g transform="translate(32 32)" fill="#fff"><path id="mp" d="M0-10C-7-11-9.500-23-8-28.500C-6.500-32.500-2-32.700 0-31C2-32.700 6.500-32.500 8-28.500C9.500-23 7-11 0-10Z"/><use href="#mp" transform="rotate(45)"/><use href="#mp" transform="rotate(90)"/><use href="#mp" transform="rotate(135)"/><use href="#mp" transform="rotate(180)"/><use href="#mp" transform="rotate(225)"/><use href="#mp" transform="rotate(270)"/><use href="#mp" transform="rotate(315)"/><circle r="15.500" fill="#f2c95c"/><path d="M-9-9H9V9H-9zM-6-6V6H6V-6z" fill="#0b1a33" fill-rule="evenodd"/><path d="M-3.400-3.400H3.400V3.400H-3.400z" fill="#0b1a33"/></g></symbol>
+  <symbol id="pregador" viewBox="0 0 9 25"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#8b95a6"/></symbol>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff3cf" stop-opacity=".95"/><stop offset=".14" stop-color="#ffdf97" stop-opacity=".6"/><stop offset=".45" stop-color="#ffc95c" stop-opacity=".16"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<aside class="previa" hidden><p><strong>Prévia, fora do ar.</strong> <a href="#vende">O que falta decidir</a></p></aside>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="BemQRer, início"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#margarida"/></svg><span>Bem<b>QR</b>er</span></a>
+  <nav aria-label="Partes da página"><a href="#exemplos">Exemplos</a><a href="#como">Como funciona</a><a href="#precos">Preços</a><a href="#perguntas">Perguntas</a></nav>
+  <a class="atalho" href="#precos">Preços</a>
+  <a class="botao ouro mini" href="#testar">Testar</a>
+</header>
+
+<main>
+  <section class="abertura" id="inicio">
+    <svg class="fio-grande" id="fio-grande" aria-hidden="true"></svg>
+    <div class="dizer" data-fila="9">
+      <h1 data-vem="esq">A história de vocês num QR Code.</h1>
+      <p class="sub" data-vem="esq">É um site de presente, feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e o céu da noite em que vocês se conheceram.</p>
+      <p class="botoes" data-vem="esq"><a class="botao ouro" href="#testar">Testar com os nossos nomes</a><a class="botao vazado" href="casal/">Abrir um pronto</a></p>
+      <p class="linha" data-vem="esq">A partir de R$&nbsp;19,90, com 1 ano no ar. Você só paga depois de ver pronto.</p>
+    </div>
+    <div class="mostra">
+      <div class="fone" id="fone1" data-vem="dir"><div class="tela aceso"><div class="cena capa ativa"><img class="foto" src="assets/img/gente/a-capa.webp" width="760" height="1139" alt="Um casal de rosto colado, debaixo de um varal de lâmpadas." fetchpriority="high"><div class="letreiro"><p class="nomes"><span style="--t:2.64em">Nina &amp; Caio</span></p><p class="sub">19 de agosto de 2023</p></div></div></div></div>
+      <div class="escolha so-js" id="escolha" data-vem="baixo" style="--d:4" role="group" aria-label="Trocar o exemplo do celular"><span>Exemplo</span><button type="button" data-quem="amor" aria-pressed="true">Namorados</button><button type="button" data-quem="mae" aria-pressed="false">Mãe</button><button type="button" data-quem="bicho" aria-pressed="false">Bicho</button><button type="button" class="pausa" id="pausa" aria-pressed="false" aria-label="Pausar o celular"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" fill="currentColor" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/><path class="p2" fill="currentColor" d="M7 4.500v15l12-7.500z"/></svg></button></div>
+      <a class="abre-este" id="abre-este" data-vem="baixo" style="--d:5" href="casal/">Abrir este presente</a>
+    </div>
+  </section>
+
+  <section class="testar so-js" id="testar" aria-labelledby="t-testar">
+    <div class="chamar">
+      <h2 id="t-testar" data-vem="dir">Agora com vocês</h2>
+      <p data-vem="dir" style="--d:1">Cinco perguntas rápidas. Cada resposta acende uma luz, e o presente vai aparecendo no celular.</p>
+    </div>
+    <div class="bancada">
+      <div class="fone" id="fone2" data-vem="esq"></div>
+      <form class="perguntar" id="teste" data-vem="dir" autocomplete="off" novalidate>
+        <svg class="luzes" id="luzes" viewBox="0 0 400 56" aria-hidden="true"></svg>
+        <p class="quantas" id="quantas" role="status">Nenhuma luz acesa ainda</p>
+
+        <fieldset data-passo="quem"><legend>Pra quem é?</legend>
+          <div class="fichas"><label><input type="radio" name="tquem" value="amor"><span>Meu amor</span></label><label><input type="radio" name="tquem" value="mae"><span>Minha mãe</span></label><label><input type="radio" name="tquem" value="pai"><span>Meu pai</span></label><label><input type="radio" name="tquem" value="amigo"><span>Amigo ou amiga</span></label><label><input type="radio" name="tquem" value="bicho"><span>Meu bicho</span></label><label><input type="radio" name="tquem" value="outra"><span>Outra pessoa</span></label></div>
+        </fieldset>
+
+        <fieldset data-passo="nomes" hidden><legend>Como vocês se chamam?</legend>
+          <div class="dois"><label><span>Seu nome</span><input name="tde" type="text" maxlength="24" autocapitalize="words"></label><label><span id="r-para">Nome de quem vai ganhar</span><input name="tpara" type="text" maxlength="24" autocapitalize="words"></label></div>
+        </fieldset>
+
+        <fieldset data-passo="data" hidden><legend id="r-data">Desde quando vocês estão juntos?</legend>
+          <div class="dois"><label><span>Dia</span><input name="tdata" type="date" min="1920-01-01"></label><label><span>Onde foi</span><select name="tlugar" id="tlugar"></select></label></div>
+          <p class="nota">Escolhe a capital mais perto. É com isso que a gente calcula o céu daquela noite.</p>
+        </fieldset>
+
+        <fieldset data-passo="fotos" hidden><legend>Escolhe até três fotos</legend>
+          <label class="botao vazado arquivo"><input type="file" id="tfotos" accept="image/*" multiple><span>Escolher fotos</span></label>
+          <p class="nota" id="n-fotos">Elas não saem deste aparelho. Servem só pra você ver como fica.</p>
+        </fieldset>
+
+        <fieldset data-passo="frase" hidden><legend>Escreve um começo de carta</legend>
+          <label><span class="some">Sua frase</span><textarea name="tfrase" rows="3" maxlength="190"></textarea></label>
+          <button class="ideia" id="ideia" type="button">Travou? Pega uma ideia</button>
+        </fieldset>
+
+        <div data-passo="pronto" hidden>
+          <h3>Tá aceso.</h3>
+          <p>É só um começo. O de verdade a gente monta, com a história toda.</p>
+          <div class="fichas varais" role="radiogroup" aria-label="O que vai no varal"><label><input type="radio" name="tvaral" value="noite" checked><span>Lâmpadas</span></label><label><input type="radio" name="tvaral" value="festa"><span>Bandeirinhas</span></label><label><input type="radio" name="tvaral" value="manha"><span>Margaridas</span></label></div>
+          <p class="botoes"><button class="botao vazado cheio" id="cheia" type="button">Ver em tela cheia</button><a class="botao ouro" id="quero" href="#pedir">Quero esse</a></p>
+        </div>
+
+        <p class="anda" id="anda"><button class="volta" id="tvolta" type="button">Voltar</button><button class="botao ouro" id="tsegue" type="submit">Próxima</button></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="exemplos" id="exemplos" aria-labelledby="t-ex">
+    <div class="chamar">
+      <h2 id="t-ex" data-vem="esq">Abre um e vê como é</h2>
+      <p data-vem="dir">São exemplos do Completo. A gente inventou as pessoas e a história, e as fotos são de banco de imagens. O seu sai com a história de verdade. Se der, abre com som.</p>
+    </div>
+    <div class="corda" data-cena>
+      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 12C200 62 420 58 610 40S1000 62 1210 10" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <article class="pendurado" data-cena>
+        <a class="print" href="casal/" aria-label="Abrir o presente do Caio"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/casal-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Caio: um casal de rosto colado debaixo de um varal de lâmpadas."><img src="assets/img/casal-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Caio: uma foto virada, com o recado escrito atrás, e outra pendurada no varal."><img src="assets/img/casal-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Caio: o mapa do céu daquela noite, com Saturno circulado."></span></a>
+        <h3>Da Nina pro Caio</h3>
+        <p>Ele chamou todo mundo pra ver Saturno. Era um poste. Tem seis fotos escritas atrás, uma carta e o céu daquela noite, pra ele achar Saturno de novo.</p>
+        <a class="botao" href="casal/">Abrir o do Caio</a>
+      </article>
+      <article class="pendurado" data-cena>
+        <a class="print" href="mae/" aria-label="Abrir o presente da mãe"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/mae-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da mãe: um caderno de receitas com a foto das duas na capa."><img src="assets/img/mae-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da mãe: um passo da receita, com foto e letra de mão."><img src="assets/img/mae-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da mãe: uma lembrança com foto."></span></a>
+        <h3>Da Lívia pra mãe</h3>
+        <p>Ela fez 60 anos num domingo. O presente é a receita de pastel da casa, e cada passo é uma lembrança.</p>
+        <a class="botao" href="mae/">Abrir o da mãe</a>
+      </article>
+      <article class="pendurado" data-cena>
+        <a class="print" href="pet/" aria-label="Abrir o presente do Téo"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/pet-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Téo: uma pasta de processo com a foto de um vira-lata caramelo."><img src="assets/img/pet-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Téo: as provas contra o cachorro."><img src="assets/img/pet-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Téo: o interrogatório do cachorro."></span></a>
+        <h3>Da Bruna pro Téo</h3>
+        <p>O cachorro ia ficar só uma noite. Faz cinco anos. Virou réu, com ficha, provas, interrogatório e sentença.</p>
+        <a class="botao" href="pet/">Abrir o do Téo</a>
+      </article>
+    </div>
+    <div class="corda quatro" data-cena>
+      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 8C160 50 380 58 600 56S1040 50 1210 8" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <article class="pendurado" data-cena>
+        <a class="print" href="pedido/" aria-label="Abrir o presente da Carol"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/pedido-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da Carol: uma revista de palavras cruzadas, com a foto do casal na capa."><img src="assets/img/pedido-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da Carol: a palavra cruzada preenchida, com o pedido de casamento em destaque."><img src="assets/img/pedido-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da Carol: a foto dos dois, que ganhou cor."></span></a>
+        <h3>Do Vinícius pra Carol</h3>
+        <p>Uma palavra cruzada com as manias dos dois. Na horizontal é piada. Lida de cima pra baixo, é um pedido de casamento.</p>
+        <a class="botao" href="pedido/">Abrir o da Carol</a>
+      </article>
+      <article class="pendurado" data-cena>
+        <a class="print" href="amigos/" aria-label="Abrir o presente do Rafa"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/amigos-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Rafa: um pacote de figurinhas chamado Sofá F.C."><img src="assets/img/amigos-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Rafa: a página dos titulares, com as figurinhas coladas."><img src="assets/img/amigos-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Rafa: a figurinha repetida, pronta pra bater bafo."></span></a>
+        <h3>Da turma pro Rafa</h3>
+        <p>Ele vai morar em Portugal, e o sofá não cabe na mala. Virou álbum de figurinhas. A número 12 ainda não aconteceu.</p>
+        <a class="botao" href="amigos/">Abrir o do Rafa</a>
+      </article>
+      <article class="pendurado" data-cena>
+        <a class="print" href="pai/" aria-label="Abrir o presente do Seu Osvaldo"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/pai-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Seu Osvaldo: um quadro de ferramentas com o contorno de uma chave de fenda vazio."><img src="assets/img/pai-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Seu Osvaldo: o gaveteiro da oficina, com uma gaveta aberta e um bilhete."><img src="assets/img/pai-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Seu Osvaldo: as marcas de altura do filho atrás da porta."></span></a>
+        <h3>Do Rodrigo pro pai</h3>
+        <p>O gaveteiro da oficina, com um bilhete em cada gaveta. A de baixo emperra, e é nela que está a surpresa.</p>
+        <a class="botao" href="pai/">Abrir o do pai</a>
+      </article>
+      <article class="pendurado" data-cena>
+        <a class="print" href="vo/" aria-label="Abrir o presente dos avós"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/vo-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo dos avós: um cartaz de bingo com a foto dos dois avós."><img src="assets/img/vo-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo dos avós: a gaiola do bingo e a cartela."><img src="assets/img/vo-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo dos avós: a prenda, com os nomes dos nove netos."></span></a>
+        <h3>Dos netos pros avós</h3>
+        <p>Sessenta anos de casados num bingo de quermesse. Cada pedra cantada é uma história da casa, e a prenda é de verdade.</p>
+        <a class="botao" href="vo/">Abrir o dos avós</a>
+      </article>
+    </div>
+    <p class="tambem" data-vem="esq">Também dá pra filho, sogra, professora, afilhado e pra pedir desculpa.</p>
+  </section>
+
+  <section class="dentro" id="dentro" aria-labelledby="t-dentro">
+    <h2 id="t-dentro" data-vem="esq">O que vai dentro</h2>
+    <p class="abre" data-vem="dir">Fotos, carta, contador, trilha e céu vêm em qualquer plano. A coisa pra descobrir vem no Completo.</p>
+    <div class="mesa">
+      <article class="peca p-fotos">
+        <div class="varalzinho" data-cena aria-hidden="true"><svg class="fio-largo" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M-5 6C120 40 260 44 330 34S520 34 605 4" fill="none" stroke="#6d80a3" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>
+          <figure class="revelada"><svg class="pregador" viewBox="0 0 9 25"><use href="#pregador"/></svg><img src="assets/img/gente/a-2.webp" width="440" height="484" loading="lazy" alt=""><p>o café</p></figure>
+          <figure class="revelada"><svg class="pregador" viewBox="0 0 9 25"><use href="#pregador"/></svg><img src="assets/img/gente/m-1.webp" width="440" height="484" loading="lazy" alt=""><p>larga isso</p></figure>
+          <figure class="revelada"><svg class="pregador" viewBox="0 0 9 25"><use href="#pregador"/></svg><img src="assets/img/gente/b-1.webp" width="440" height="484" loading="lazy" alt=""><p>o réu</p></figure></div>
+        <h3 data-vem="esq">As fotos, com legenda sua</h3><p data-vem="esq" style="--d:1">Até 10 no Básico, até 30 no Completo.</p>
+      </article>
+      <article class="peca p-ceu">
+        <canvas data-vem="gira" id="ceu-peca" width="10" height="10" role="img" aria-label="Mapa das estrelas de uma noite de 2023"></canvas>
+        <h3 data-vem="dir">O céu daquela noite</h3><p data-vem="dir" style="--d:1">Você fala o dia, a hora e a cidade. A gente calcula onde estava cada estrela.</p>
+      </article>
+      <article class="peca p-carta">
+        <div class="bilhete" data-vem="dir" aria-hidden="true"><p>Mãe,</p><p>eu ligo pra perguntar da receita. A receita eu já sei.</p><p class="assina">Lívia</p></div>
+        <h3 data-vem="dir">Uma carta sua</h3><p data-vem="dir" style="--d:1">Com as suas palavras. Se travar, a gente ajuda a escrever.</p>
+      </article>
+      <article class="peca p-conta">
+        <p class="rolando" id="rolando" data-vem="esq" aria-hidden="true"></p>
+        <h3 data-vem="esq">Um contador</h3><p data-vem="esq" style="--d:1">Desde o dia que importa. Este aqui está rodando agora.</p>
+      </article>
+      <article class="peca p-segredo">
+        <div class="segredos" id="segredos" data-vem="esq"><img src="assets/img/gente/n-3.webp" width="720" height="468" loading="lazy" alt="Duas cadeiras de acampamento vazias perto da fogueira, debaixo de um varal de lâmpadas."><p id="segredo" class="so-js" aria-live="polite">Toca numa lâmpada.</p></div>
+        <h3 data-vem="esq">Alguma coisa pra descobrir</h3><p data-vem="esq" style="--d:1">Uma brincadeira tirada da história de vocês. Nesta foto, cada lâmpada guarda uma frase. Nos exemplos tem Saturno pra achar no céu, gaveta que emperra e cachorro pra interrogar.</p>
+      </article>
+      <article class="peca p-trilha">
+        <button class="ouvir" id="ouvir" type="button" aria-pressed="false" data-cena><span class="bola"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="vai" fill="currentColor" d="M7 4.500v15l12-7.500z"/><path class="para" fill="currentColor" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></span><span class="onda" aria-hidden="true"></span><span class="some">Ouvir a música</span></button>
+        <div class="faixas so-js" role="group" aria-label="Escolher a música" data-vem="dir"><button type="button" data-faixa="casal" aria-pressed="true">Piano</button><button type="button" data-faixa="mae" aria-pressed="false">Violão</button><button type="button" data-faixa="pedido" aria-pressed="false">Cordas</button><button type="button" data-faixa="amigos" aria-pressed="false">Ukulele</button></div>
+        <h3 data-vem="dir">Uma trilha, à sua escolha</h3><p data-vem="dir" style="--d:1">Toca quando o presente abre. Todas são de uso livre. Se quiser, vai também um botão que abre a música de vocês no aplicativo onde ela está.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="t-como">
+    <div class="passo-a-passo">
+      <h2 id="t-como" data-vem="esq">Como funciona</h2>
+      <ol data-fila="1">
+        <li data-vem="esq"><h3>Você chama no WhatsApp</h3><p>Conta pra quem é e pra quando.</p></li>
+        <li data-vem="esq"><h3>Manda as fotos e a história</h3><p>Pode ser em áudio, do jeito que sair. Conta o detalhe bobo, que é o que a pessoa vai lembrar.</p></li>
+        <li data-vem="esq"><h3>Vê a prévia</h3><p>A gente monta e te manda o link. Não ficou bom, a gente ajusta, até duas vezes.</p></li>
+        <li data-vem="esq"><h3>Gostou, paga no Pix</h3><p>Um Pix só, com o resumo do pedido por escrito antes. Aí você recebe o link e o QR Code por mensagem. Nada chega pelo correio. Não gostou, não paga.</p></li>
+      </ol>
+    </div>
+    <figure class="entrega">
+      <img data-vem="dir" src="assets/img/toco.webp" width="1067" height="1068" loading="lazy" alt="Cafeteira e caneca em cima de um toco de madeira, com lâmpadas acesas no fundo.">
+      <div class="cartao-qr" data-vem="cai" style="--d:3"><a class="qr" href="casal/" data-qr="casal/" aria-label="Abrir o exemplo do Caio"></a><p>Caio, aponta a câmera aqui.</p></div>
+      <figcaption data-vem="dir" style="--d:1">O QR Code vai no cartão, na caixa, na geladeira ou no WhatsApp. No Completo já vai um <a href="cartao/">cartão pronto pra imprimir</a>. Este aqui abre o do Caio: aponta a câmera ou toca nele.</figcaption>
+    </figure>
+  </section>
+
+  <section class="precos" id="precos" aria-labelledby="t-precos">
+    <h2 id="t-precos" data-vem="esq">Quanto custa</h2>
+    <p class="abre-preco" data-vem="dir">Um Pix só, depois de ver pronto. Nada é cobrado sozinho depois.</p>
+    <p class="aviso-demo so-demo" data-vem="dir">Os pedidos ainda não abriram. Estes são os preços previstos.</p>
+    <div class="planos">
+      <article class="destaque" data-vem="esq">
+        <svg class="luzes" viewBox="0 0 400 56" aria-hidden="true" data-luzes="7"></svg>
+        <h3>Completo</h3>
+        <p class="valor"><span>R$</span> 29<span>,90</span></p>
+        <p class="rev">preço a confirmar</p>
+        <ul><li>5 anos no ar</li><li>até 30 fotos, com legenda sua</li><li>carta, contador, trilha e o céu do dia que você escolher</li><li>uma brincadeira tirada da história de vocês</li><li>até 3 trocas por ano, de foto ou de texto</li><li>link, QR Code e cartão pronto pra imprimir</li></ul>
+        <a class="botao ouro" href="#pedir" data-plano="Completo, R$ 29,90">Quero o Completo</a>
+        <p class="nota">É o que a gente indica. Todos os exemplos são deste.</p>
+      </article>
+      <article data-vem="dir">
+        <h3>Básico</h3>
+        <p class="valor"><span>R$</span> 19<span>,90</span></p>
+        <p class="rev">preço a confirmar</p>
+        <ul><li>1 ano no ar</li><li>até 10 fotos, com legenda sua</li><li>carta, contador, trilha e o céu do dia que você escolher</li><li>link e QR Code</li></ul>
+        <a class="botao" href="#pedir" data-plano="Básico, R$ 19,90">Quero o Básico</a>
+        <p class="nota">Não leva brincadeira, trocas nem cartão. Pra continuar depois de 1 ano, R$&nbsp;9,90 por ano, se você quiser.</p>
+      </article>
+    </div>
+    <dl class="quem-vende">
+      <div><dt>Quando fica pronto</dt><dd><span class="prazo">A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o Pix volta.</dd></div>
+      <div class="aberta"><dt>Quem vende</dt><dd><span class="vende"></span> O Pix vai pra esse nome.</dd></div>
+      <div class="so-demo"><dt>Quem vende</dt><dd>Nome, CNPJ e contato entram aqui antes do primeiro pedido.</dd></div>
+    </dl>
+  </section>
+
+  <section class="perguntas" id="perguntas" aria-labelledby="t-perg">
+    <div class="chamada-perg"><h2 id="t-perg" data-vem="esq">Perguntas</h2><p id="duvida" class="com-zap" hidden>Não achou a sua? <a href="#pedir" data-oi="Oi! Tenho uma dúvida sobre o BemQRer.">Pergunta no WhatsApp</a></p></div>
+    <div class="respostas">
+      <details data-vem="dir"><summary>E se eu não gostar da prévia?</summary><p>Não paga nada. Se quiser, a gente ajusta e te mostra de novo, até duas vezes.</p></details>
+      <details data-vem="esq"><summary>Quanto tempo demora?</summary><p><span class="prazo">A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o Pix volta.</p></details>
+      <details data-vem="dir"><summary>A pessoa precisa baixar alguma coisa?</summary><p>Não. Ela aponta a câmera do celular pro QR Code e o presente abre no navegador. Quem não tem câmera boa abre pelo link.</p></details>
+      <details data-vem="esq"><summary>Por quanto tempo fica no ar?</summary><p>No Básico, 1 ano. No Completo, 5 anos. A gente avisa 30 dias antes de vencer. Pra continuar, R$&nbsp;9,90 por ano. Se não renovar, o QR Code para de abrir.</p></details>
+      <details data-vem="dir"><summary>E se um dia o BemQRer acabar?</summary><p>Você recebe o aviso 90 dias antes, uma cópia do site pra guardar e, de volta, o dinheiro dos anos que faltarem.</p></details>
+      <details data-vem="esq"><summary>Quem consegue ver?</summary><p>Quem tiver o link ou o QR Code. A página pede pros buscadores não mostrarem, mas ela não tem senha. Então não coloque nada que outra pessoa não possa ver.</p></details>
+      <details data-vem="dir"><summary>Dá pra colocar a nossa música?</summary><p>Dá pra colocar um botão que abre a música de vocês no aplicativo onde ela está. Lá pode ter propaganda ou pedir cadastro, e isso é com eles. Dentro da página toca uma das nossas, que são livres. Música de artista tem dono.</p></details>
+      <details data-vem="esq"><summary>Posso mudar alguma coisa depois?</summary><p>No Completo, sim: até 3 trocas por ano. Cada troca é uma foto ou um trecho do texto. É só chamar. No Básico, as mudanças vão até a entrega. Erro nosso a gente conserta sempre.</p></details>
+      <details data-vem="dir"><summary>Posso desistir depois de pagar?</summary><p>Pode, em até 7 dias depois de receber o QR Code. É só escrever no mesmo WhatsApp. A gente confirma, devolve o Pix inteiro, tira o site do ar e apaga as fotos.</p></details>
+      <details data-vem="esq"><summary>O que acontece com as minhas fotos?</summary><p>No teste desta página, nada: elas não saem do seu aparelho. No pedido, servem pra montar o seu site e mais nada. Passam pelo WhatsApp, pela inteligência artificial que ajuda a gente a montar e pela empresa que hospeda a página. Só viram propaganda com o sim por escrito seu e de quem aparece. Se você não comprar ou não renovar, são apagadas em até 30 dias. Quer apagar antes, é só pedir. Está tudo na página de <a href="privacidade/">privacidade</a>.</p></details>
+      <details data-vem="dir"><summary>Tem alguma regra?</summary><p>Quem compra tem 18 anos ou mais. Foto de menor de 18, só com o sim por escrito do pai, da mãe ou do responsável. Nudez, ofensa e brincadeira pra humilhar, não. Você garante que pode usar as fotos que mandar. E quem aparece no site pode pedir pra sair: a gente tira do ar e avisa quem comprou.</p></details>
+    </div>
+  </section>
+
+  <section class="pedir" aria-labelledby="t-pedir">
+    <img class="fundo" src="assets/img/noite.webp" width="1600" height="1068" loading="lazy" alt="">
+    <div class="ficha" id="pedir" data-vem="esq">
+      <h2 id="t-pedir">Pede o seu</h2>
+      <p>Preenche o que souber. Isso só monta a mensagem pro WhatsApp: nada do que você escrever aqui fica guardado.</p>
+      <p class="aviso-demo so-demo">Os pedidos ainda não abriram. Dá pra escrever e ver a mensagem pronta, mas ela não vai pra ninguém.</p>
+      <form id="pedido">
+        <label>É pra <select name="quem"><option>quem eu namoro</option><option>quem eu vou pedir em casamento</option><option>minha esposa</option><option>meu marido</option><option>minha mãe</option><option>meu pai</option><option>minha avó</option><option>meu avô</option><option>um amigo</option><option>uma amiga</option><option>meu bicho</option><option>outra pessoa</option></select></label>
+        <label>Nome de quem vai ganhar <input name="nome" type="text" maxlength="40" autocomplete="off"></label>
+        <label>Preciso até <input name="data" type="date"></label>
+        <label>Plano <select name="plano"><option value="">ainda não sei</option><option>Básico, R$ 19,90</option><option>Completo, R$ 29,90</option></select></label>
+        <details class="mais longa" id="mais"><summary>Adiantar a conversa, se quiser</summary><div>
+          <label>Seu nome <input name="de" type="text" maxlength="40" autocomplete="off"></label>
+          <label>Gostei mais do jeito <select name="jeito"><option value="">ainda não sei</option><option>do Caio, com o varal e o céu</option><option>da mãe, com o caderno</option><option>do Téo, com o processo</option><option>da Carol, com a palavra cruzada</option><option>do Rafa, com o álbum de figurinhas</option><option>do Seu Osvaldo, com as gavetas</option><option>dos avós, com o bingo</option></select></label>
+          <label class="longa">Um pedacinho da história <textarea name="historia" rows="3" maxlength="400"></textarea></label>
+        </div></details>
+        <button class="botao ouro" type="submit">Abrir no WhatsApp</button>
+        <p id="aviso" role="status"></p>
+      </form>
+    </div>
+    <div class="balao" data-vem="dir" aria-live="polite"><p>Sua mensagem vai assim:</p><blockquote id="mensagem"></blockquote></div>
+  </section>
+</main>
+
+<footer>
+  <p class="marca"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#margarida"/></svg><span>Bem<b>QR</b>er</span></p>
+  <p class="lema">Quer bem? Mostra.</p>
+  <p id="vende" class="aberta">Quem vende: <span class="vende"></span> O Pix vai pra esse nome.</p>
+  <p class="so-demo">Esta página é uma demonstração. Os pedidos ainda não abriram.</p>
+  <p id="links"><a href="privacidade/">Privacidade</a> <a href="assets/LICENCAS.txt">Licenças</a></p>
+  <p class="rev" id="falta"></p>
+  <p>Fotos dos exemplos: de uso livre, de Pavel Danilyuk, Elina Fairytale e Helena Lopes, no Pexels, e de Jonathan Borba, Vitaly Gariev, Hasan Mrad e Junior REIS, no Unsplash. As pessoas e os cachorros das fotos não têm ligação com o BemQRer. QR Code é marca registrada da DENSO WAVE INCORPORATED.</p>
+</footer>
+
+<audio id="trilha" src="casal/trilha.m4a" loop preload="none"></audio>
+<script src="assets/qr.js"></script>
+<script src="assets/ceu.js"></script>
+<script src="assets/presente.js"></script>
+<script src="assets/comum.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

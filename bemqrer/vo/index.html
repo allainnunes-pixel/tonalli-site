@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bingo dos 60 anos</title>
+<meta name="description" content="Tem uma coisa aqui pra você.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17402f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tem uma coisa aqui pra você">
+<meta property="og:description" content="Abre com calma.">
+<meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/presente.jpg">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fontes/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="../assets/entra.css">
+<script>document.documentElement.className='js'+(/[?&]aberto=1/.test(location.search)?' aberto direto':'')+(matchMedia('(prefers-reduced-motion:reduce)').matches&&location.hostname!=='localhost'?' calmo':'')</script>
+<script src="../assets/entra.js"></script>
+</head>
+<body>
+
+<p class="exemplo">Exemplo <a href="../index.html#exemplos">Voltar pro BemQRer</a></p>
+<button id="som" type="button" aria-pressed="false" aria-label="Som da página">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="onda" d="M15 9.200a4 4 0 0 1 0 5.600M17.400 6.800a7.400 7.400 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path class="mudo" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="casca" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#f3dcbf"/><stop offset=".45" stop-color="#cf9f74"/><stop offset="1" stop-color="#7c4b2b"/></radialGradient>
+    <symbol id="feijao" viewBox="0 0 48 34"><path d="M9 6C16 0 33 0 41 8c7 7 6 19-1 23-6 4-11-3-17-3S12 32 6 27C0 21 2 12 9 6z" fill="url(#casca)"/><path d="M12 9c6-4 18-5 25 1M8 16c9-5 23-6 34 0M10 23c5-3 9-3 13-3" fill="none" stroke="#80492a" stroke-opacity=".45" stroke-width="1.600" stroke-linecap="round"/><path d="M19 27.500c3-1 6-1 9 .5" fill="none" stroke="#fff6e6" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header id="capa" data-espera="1300" data-some="1900">
+  <div class="bandeiras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1 aria-label="Bingo dos 60 anos"><span class="bolas" aria-hidden="true"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></span><span class="dos" aria-hidden="true">dos 60 anos</span></h1>
+  <figure class="medalha"><img src="img/capa.webp" width="900" height="839" alt="De vestido rosa, a vó dá um beijo no rosto do vô, que está de suspensório e gravata-borboleta."></figure>
+  <p>Vó Nair e vô Dito, a cartela de vocês está na mesa desde 1967.</p>
+  <button id="abrir" class="botao" type="button">Pode cantar</button>
+</header>
+
+<main id="pagina" tabindex="-1">
+
+<section class="regra">
+  <h2 data-vem="esq">Na quermesse, número tem apelido.</h2>
+  <p data-vem="dir">Vinte e dois é dois patinhos na lagoa, todo mundo sabe. Aqui em casa também é assim, só que os apelidos são outros.</p>
+  <p data-vem="esq">Eu canto a pedra. Vocês põem o feijão.</p>
+  <p class="manu" data-vem="dir">Manu, a neta do meio</p>
+</section>
+
+<section id="bingo" aria-label="O bingo">
+  <div class="palco" data-vem="esq">
+    <div id="gaiola" class="so-js" aria-hidden="true"><canvas></canvas></div>
+    <ol id="pedras">
+      <li data-n="64" class="lo">
+        <picture class="foto"><source media="(min-width:900px)" srcset="img/p64-pc.webp" width="1200" height="800"><img src="img/p64.webp" width="1200" height="800" alt="Os dois de pé debaixo das árvores, com uma bicicleta roxa cheia de flores na cesta."></picture>
+        <p class="bola" aria-hidden="true"><i>O</i>64</p><h3><span class="oculto">64: </span>O ano da bicicleta</h3>
+        <p class="conta">O vô ofereceu a garupa. A vó disse que ia a pé. Ele desceu e foi empurrando do lado dela até o portão.</p>
+      </li>
+      <li data-n="3" class="lb">
+        <img class="foto" src="img/p3.webp" width="1200" height="800" loading="lazy" alt="As mãos dos dois, de aliança, no guidão da bicicleta, em cima das flores.">
+        <p class="bola" aria-hidden="true"><i>B</i>3</p><h3><span class="oculto">3: </span>As vezes que ele pediu</h3>
+        <p class="conta">Nas duas primeiras a vó respondeu que ia ver, e foi recolher a roupa do varal.</p>
+      </li>
+      <li data-n="13" class="lb">
+        <div class="placa foto" aria-hidden="true"><span>13</span><svg viewBox="0 0 300 200"><path d="M46 168C108 128 190 74 258 30M52 40c66 40 138 88 204 128" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg></div>
+        <p class="bola" aria-hidden="true"><i>B</i>13</p><h3><span class="oculto">13: </span>Não tem na cartela</h3>
+        <p class="conta">A vó mandou tirar. Diz que dá azar. Próxima.</p>
+      </li>
+      <li data-n="22" class="li">
+        <img class="foto" src="img/p22.webp" width="1200" height="800" loading="lazy" alt="Em preto e branco, a vó ri olhando pro vô, que ri de olho fechado, de boina e gravata-borboleta.">
+        <p class="bola" aria-hidden="true"><i>I</i>22</p><h3><span class="oculto">22: </span>Dois patinhos na lagoa</h3>
+        <p class="conta">Esse o padre canta igual todo ano. O vô ri igual todo ano.</p>
+      </li>
+      <li data-n="9" class="lb">
+        <img class="foto" src="img/p9.webp" width="1200" height="801" loading="lazy" alt="A vó sorrindo, de tiara de pérola, colocando o brinco.">
+        <p class="bola" aria-hidden="true"><i>B</i>9</p><h3><span class="oculto">9: </span>Os netos</h3>
+        <p class="conta">Quando um avisa que vai, a vó põe brinco. Os nove no mesmo dia, nunca deu.</p>
+      </li>
+      <li data-n="42" class="ln">
+        <img class="foto" src="img/p42.webp" width="1200" height="801" loading="lazy" alt="O vô abraça a vó por trás, os dois de olho fechado, encostados num muro de folhas.">
+        <p class="bola" aria-hidden="true"><i>N</i>42</p><h3><span class="oculto">42: </span>O pé do vô</h3>
+        <p class="conta">Quem compra o sapato é a vó. Ele só descobre que precisava quando vê a caixa em cima da cama.</p>
+      </li>
+      <li data-n="60" class="lg">
+        <img class="foto" src="img/p60.webp" width="1200" height="801" loading="lazy" alt="Os dois cortam juntos um bolo branco com o número 60 em azul.">
+        <p class="bola" aria-hidden="true"><i>G</i>60</p><h3><span class="oculto">60: </span>Os anos</h3>
+        <p class="conta">O vô diz que passou rápido. A vó diz que depende do ano.</p>
+      </li>
+      <li id="avulsa" class="so-js">
+        <div class="placa foto" aria-hidden="true"><span></span></div>
+        <p class="bola" aria-hidden="true"></p><h3></h3>
+        <p class="conta" aria-live="polite"></p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="mesa" data-vem="dir">
+    <div id="cartela" role="group" aria-label="Cartela da vó Nair e do vô Dito">
+      <p class="topo" aria-hidden="true"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></p>
+      <button type="button" data-n="3">3</button><button type="button" data-n="22">22</button><button type="button" data-n="42">42</button><button type="button" data-n="60">60</button><button type="button" data-n="64">64</button>
+      <button type="button" data-n="12" data-diz="A hora do almoço. 12h05 já é atraso.">12</button><button type="button" data-n="16" data-diz="Graus. Pra vó já é dia de levar blusa.">16</button><button type="button" data-n="36" data-diz="Prestações da geladeira. Pagaram todas, e ela gela até hoje.">36</button><button type="button" data-n="58" data-diz="Vezes que o vô contou a história da onça. A onça cresce um palmo por ano.">58</button><button type="button" data-n="70" data-diz="A Copa, na primeira televisão da rua. Na sala cabiam seis. Entraram trinta.">70</button>
+      <button type="button" data-n="7" data-diz="Cachorros até hoje. Todos se chamaram Duque.">7</button><button type="button" data-n="30" data-diz="Minutos entre a vó falar “vamos, Dito” e os dois irem embora.">30</button><p class="livre"><img src="img/livre.webp" width="320" height="240" loading="lazy" alt="Casa livre, com a foto dos dois de rosto colado, rindo."></p><button type="button" data-n="47" data-diz="Potes de sorvete no freezer. É tudo feijão.">47</button><button type="button" data-n="63" data-diz="Degraus da igreja. No dia do casamento o vô subiu contando, de nervoso.">63</button>
+      <button type="button" data-n="4" data-diz="Filhos. Pra chamar um, a vó grita o nome dos quatro e acerta no último.">4</button><button type="button" data-n="25" data-diz="De dezembro. O vô fecha os olhos só um pouquinho e perde a sobremesa.">25</button><button type="button" data-n="45" data-diz="Do segundo tempo. É quando a vó pergunta o que é impedimento.">45</button><button type="button" data-n="52" data-diz="Domingos no ano. A vó faz almoço em 53.">52</button><button type="button" data-n="68" data-diz="A idade da vó quando aprendeu a nadar. O vô continua no raso.">68</button>
+      <button type="button" data-n="9">9</button><button type="button" data-n="19" data-diz="Horas. Novela. Ninguém fala, nem o vô.">19</button><button type="button" data-n="40" data-diz="De febre, o tio Beto, em 1975. O vô foi com ele no colo até o posto, correndo.">40</button><button type="button" data-n="55" data-diz="Por hora. É o vô na estrada, na descida.">55</button><button type="button" data-n="75" data-diz="A idade do vô quando aprendeu a mandar áudio. O mais curto tem quatro minutos.">75</button>
+      <svg class="risco" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 34C90 22 190 40 280 28s150-4 214 4" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/></svg>
+      <p class="grito" aria-hidden="true">Bingo!</p>
+    </div>
+  </div>
+
+  <div class="comando so-js">
+    <p id="fala" class="oculto" aria-live="polite"></p>
+    <p id="aviso" aria-live="polite">Valendo uma prenda.</p>
+    <button id="girar" class="botao" type="button">Girar a gaiola</button>
+  </div>
+  <button id="todas" class="fio so-js" type="button">Cantar todas de uma vez</button>
+</section>
+
+<section id="prenda">
+  <div class="bandeiras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h2 data-vem="cresce">A prenda</h2>
+  <div class="verso">
+    <figure data-vem="esq"><img src="img/abraco.webp" width="1000" height="1350" loading="lazy" alt="Os dois abraçados, de olho fechado, do lado de um bolo branco com o número 60."></figure>
+    <div class="carta">
+      <p>Vó, vô,</p>
+      <p>ia ser um liquidificador. Mas a vó já tem três, todos na caixa, esperando o primeiro queimar.</p>
+      <p>Em março, quando ela operou o joelho, eu fiquei a semana com vocês. De madrugada escutei barulho na cozinha e fui ver, achando que era ladrão. Era o vô, de pijama, treinando fazer café. Já tinha jogado dois fora.</p>
+      <p>De manhã ele levou a xícara no quarto e disse que era fácil. A vó tomou aquilo sem fazer careta. Depois falou no meu ouvido: fraco, né? E pediu outro.</p>
+      <p>Contei no grupo dos primos. Ninguém escreveu nada por uns dez minutos, e isso nunca tinha acontecido naquele grupo. Aí o Gui perguntou: que dia?</p>
+      <p>Vai ser dia 13. Eu sei, vó. Foi o único domingo que deu pros nove. E é dia de Santo Antônio, então um anula o outro.</p>
+      <ul class="netos" aria-label="Quem vai" data-cena><li class="bola lo">Manu</li><li class="bola lb">Gui</li><li class="bola lg">Lelê</li><li class="bola ln">Ju</li><li class="bola li">Pedro</li><li class="bola lo">Cacá</li><li class="bola lb">Bento</li><li class="bola lg">Tiago</li><li class="bola ln">Nanda</li></ul>
+      <p>Vão os nove. A gente leva a comida, arruma e lava. A senhora senta na cabeceira e conta quantos tem na mesa, quantas vezes quiser.</p>
+      <p class="manu">Manu</p>
+    </div>
+  </div>
+  <div class="vale" data-cena role="group" aria-label="Vale almoço com os nove netos, domingo, 13 de junho, meio-dia">
+    <div class="canhoto"><p class="g">Vale</p><p>almoço com os nove netos</p></div>
+    <div class="corpo"><p class="g">13 de junho</p><p>domingo, meio-dia, na casa de vocês</p><p class="p">12h05 já é atraso</p></div>
+  </div>
+</section>
+
+<section class="fim">
+  <picture><source media="(min-width:900px)" srcset="img/fim-pc.webp" width="1800" height="1200"><img src="img/fim-cel.webp" width="1000" height="1500" loading="lazy" alt="Os dois de pé com a bicicleta roxa, cheia de flores na cesta, debaixo das árvores."></picture>
+  <p data-vem="baixo">Sessenta anos, e ele ainda desce da bicicleta.</p>
+</section>
+</main>
+
+<footer>
+  <a class="botao" href="../index.html?jeito=vo#pedir">Quero um assim</a>
+  <p><a href="../index.html">Feito com BemQRer</a></p>
+  <p class="miudo">Esta página é um exemplo. Os nomes e a história são inventados, e as fotos são de uso livre, do banco Unsplash, de Junior REIS.</p>
+</footer>
+
+<audio id="trilha" src="trilha.m4a" loop preload="none"></audio>
+<script src="../assets/base.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

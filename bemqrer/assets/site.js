@@ -1,0 +1,257 @@
+/* BemQRer: pagina principal. O celular vem de presente.js, o ceu de ceu.js e o QR de qr.js */
+(function () {
+'use strict';
+var d = document, $ = function (i) { return d.getElementById(i); }, todos = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+var F = window.BEMQRER || {}, calmo = Presente.calmo, G = Presente.gente, trilha = $('trilha');
+function aoVer(el, fn, limite) { if (!('IntersectionObserver' in window)) { fn(true); return; } new IntersectionObserver(function (e) { fn(e[e.length - 1].isIntersecting); }, { threshold: limite || .2 }).observe(el); }
+
+/* ---------- QR Codes: endereco certo onde quer que a pasta esteja ---------- */
+todos('[data-qr]').forEach(function (q) { q.innerHTML = BemQR.svg(BemQR.endereco(q.dataset.qr), { nivel: 'M', margem: 4, fundo: 'nenhum', cor: '#0b1a33', rotulo: 'QR Code que abre o exemplo do Caio' }); });
+/* o QR Code do cartao se monta sozinho: os quadradinhos chegam voando, cada um pro seu lugar */
+(function () {
+  var q = d.querySelector('.cartao-qr .qr'), foi = false; if (!q || !d.documentElement.classList.contains('move')) return;
+  q.classList.add('montando');
+  aoVer(q, function (v) {
+    if (!v || foi) return; foi = true;
+    var m = BemQR.matriz(BemQR.endereco(q.dataset.qr), 'M'), n = m.length, L = q.clientWidth, k = L / (n + 8), z = Math.min(2, window.devicePixelRatio || 1), c = d.createElement('canvas'), g = c.getContext('2d'), P = [], t0 = 0;
+    c.className = 'voa'; c.width = c.height = Math.round(L * 3 * z); q.appendChild(c);
+    m.forEach(function (l, y) { l.forEach(function (cheio, x) { if (!cheio) return; var a = Math.random() * 6.283, r = L * (.55 + Math.random() * .85); P.push([L + (x + 4) * k, L + (y + 4) * k, L * 1.5 + Math.cos(a) * r, L * 1.5 + Math.sin(a) * r, Math.random() * 650]); }); });
+    function quadro(t) {
+      if (!t0) t0 = t + 500; var falta = false; g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, L * 3, L * 3);
+      P.forEach(function (p) {
+        var u = Math.max(0, Math.min(1, (t - t0 - p[4]) / 950)), e = 1 - Math.pow(1 - u, 4); if (u < 1) falta = true; if (!u) return;
+        g.globalAlpha = Math.min(1, u * 5); g.fillStyle = 'rgb(' + Math.round(233 - 222 * e) + ',' + Math.round(188 - 162 * e) + ',' + Math.round(79 - 28 * e) + ')';
+        g.fillRect(p[2] + (p[0] - p[2]) * e, p[3] + (p[1] - p[3]) * e, k + .4, k + .4);
+      });
+      if (falta) requestAnimationFrame(quadro); else { q.classList.remove('montando'); q.removeChild(c); }
+    }
+    requestAnimationFrame(quadro);
+  }, .5);
+})();
+/* aberto direto do PC (dois cliques), pasta nao abre sozinha */
+if (location.protocol === 'file:') todos('a[href$="/"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href') + 'index.html'); });
+
+/* ---------- abertura: o celular e o varal que passa por tras dele ---------- */
+var fone1 = $('fone1'), pausa = $('pausa'), parado = calmo, naTela = true, ordem = ['amor', 'mae', 'bicho'], agora = 'amor';
+var hero = Presente(fone1, G.amor, { som: trilha, aoTocar: function () { para(true); }, aoAcabar: function () { gente(ordem[(ordem.indexOf(agora) + 1) % 3]); } });
+d.documentElement.classList.add('vivo');
+function para(sim) { parado = sim; pausa.setAttribute('aria-pressed', String(sim)); pausa.setAttribute('aria-label', sim ? 'Continuar o celular' : 'Pausar o celular'); hero.passeia(!sim && naTela); }
+function gente(q) { agora = q; $('abre-este').href = { amor: 'casal/', mae: 'mae/', bicho: 'pet/' }[q] + (location.protocol === 'file:' ? 'index.html' : ''); todos('[data-quem]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.quem === q)); }); hero.apaga().troca(G[q]); setTimeout(function () { hero.acende().passeia(!parado && naTela); }, 420); }
+todos('[data-quem]').forEach(function (b) { b.onclick = function () { gente(b.dataset.quem); }; });
+pausa.onclick = function () { para(!parado); };
+para(parado);
+
+/* onde a peca fica depois de entrar: desconta o quanto ela ainda esta de lado */
+function lugar(el) { var r = el.getBoundingClientRect(), t = (getComputedStyle(el).translate || '').split(' '), x = parseFloat(t[0]) || 0, y = parseFloat(t[1]) || 0; return { left: r.left - x, top: r.top - y, width: r.width, dx: x }; }
+function ponto(p, t) { var u = 1 - t; return [0, 1].map(function (k) { return u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]; }); }
+function fio(p, ts, ra, rb, i, grosso) {
+  return '<path class="arame" fill="none" stroke-width="' + grosso + '" d="M' + p[0] + 'C' + p[1] + ' ' + p[2] + ' ' + p[3] + '"/>' + ts.map(function (t, n) { var q = ponto(p, t); return Presente.pende('noite', q[0], q[1], ra + (rb - ra) * t, i + n); }).join('');
+}
+/* no computador, o fio vai se esticando ate nenhuma lampada encostar na primeira linha do titulo */
+function semTapar(s, W, x0, y, fim, ts) {
+  var h = d.querySelector('h1'), r = d.createRange(), l, topo = lugar(h).top - s.top - 4, k = 1, p, xa = W * .14, xb = x0 - W * .16;
+  function reta(x) { return 58 + (fim - 58) * (x + 30) / (x0 + 36); }
+  function livre(t) { var q = ponto(p, t); return q[0] > l || q[1] + 3.6 * (9.5 - 5.3 * t) < topo; }
+  r.selectNodeContents(h); l = r.getClientRects()[0].right - lugar(h).dx - s.left + 14;
+  do { p = [[-30, 58], [xa, reta(xa) + (168 - reta(xa)) * k], [xb, reta(xb) + (y + 118 - reta(xb)) * k], [x0 + 6, fim]]; k -= .05; } while (k > 0 && !ts.every(livre));
+  return p;
+}
+var varal = $('fio-grande'), antes = 0, LUZES = [.055, .175, .3, .425, .55, .675, .8, .915];
+function estica() {
+  var s = varal.parentNode.getBoundingClientRect(), f = lugar(fone1), W = s.width, em = f.width / 21.24, x0 = f.left - s.left, x1 = x0 + f.width, y = f.top - s.top + .62 * em, h;
+  if (!W || !f.width) return;
+  varal.setAttribute('viewBox', '0 0 ' + W + ' ' + s.height);
+  if (innerWidth >= 960) {
+    antes = 8; h = fio(semTapar(s, W, x0, y, y + 1.83 * em, LUZES), LUZES, 9.5, 4.2, 0, 2.6) +
+      fio([[x1 - 6, y + 2.15 * em], [x1 + (W - x1) * .35, y + 3.6 * em], [x1 + (W - x1) * .7, y + 2.6 * em], [W + 30, y - 40]], [.22, .5, .78], 4.6, 8, 14, 2.6);
+  } else {
+    antes = 5; h = fio([[-12, 56], [W * .3, 84], [W * .7, 84], [W + 12, 54]], [.09, .3, .5, .7, .91], 4.4, 4.4, 0, 2) + fio([[-12, y - 18], [x0 * .4, y + 8], [x0 * .7, y + 20], [x0 + 5, y + 1.83 * em]], [], 1, 1, 0, 2) + fio([[x1 - 5, y + 2.15 * em], [x1 + 8, y + 2.2 * em], [x1 + 16, y + 20], [W + 12, y - 10]], [], 1, 1, 0, 2);
+  }
+  varal.innerHTML = h;
+}
+estica(); addEventListener('load', estica); if (d.fonts && d.fonts.ready) d.fonts.ready.then(estica);
+var espera; addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(function () { estica(); hero.refaz(); teste.refaz(); ceuPeca(); }, 160); });
+setTimeout(function () { varal.classList.add('aceso'); setTimeout(function () { hero.acende().passeia(!parado); }, calmo ? 0 : antes * 110); }, calmo ? 0 : 800);
+aoVer(fone1, function (v) { naTela = v; hero.passeia(v && !parado); });
+(function () { var t = d.querySelector('.topo'), f = function () { t.classList.toggle('desceu', scrollY > 24 + (d.querySelector('.previa').offsetHeight || 0)); }; addEventListener('scroll', f, { passive: true }); f(); })();
+
+/* ---------- a trilha: um som so, dois botoes ---------- */
+var ouvir = $('ouvir'), onda = ouvir.querySelector('.onda');
+/* desenho do volume de cada gravacao (40 barras, base 36) e a duracao em segundos */
+var FAIXAS = { casal: ['npirpkrvluvmuvtsuksturqarontrhqxpzvke610', 96], mae: ['2403dkjgbddga9a31hfli0zjdghbjahahheib663', 166], pedido: ['jkoghqtkpovrxtyvrxqvwwrvzouxsrwrzzwwojb0', 117], amigos: ['hjkjokivuswxutzuvzxvvuwwvwvspvuuoljlllm0', 135] }, faixa = 'casal';
+function desenhaOnda() { onda.innerHTML = FAIXAS[faixa][0].split('').map(function (c, i) { return '<i style="--h:' + Math.round(14 + parseInt(c, 36) * 2.45) + '%;--i:' + i + '"></i>'; }).join(''); }
+desenhaOnda();
+function toca() { trilha.dono = ouvir; trilha.volume = .8; var r = trilha.play(); if (r && r.catch) r.catch(function () {}); }
+todos('[data-faixa]').forEach(function (b) { b.onclick = function () { if (faixa !== b.dataset.faixa) { faixa = b.dataset.faixa; trilha.src = faixa + '/trilha.m4a'; desenhaOnda(); todos('[data-faixa]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); } toca(); }; });
+ouvir.onclick = function () { if (trilha.paused) toca(); else trilha.pause(); };
+function botoesDoSom() { var toca = !trilha.paused; ouvir.setAttribute('aria-pressed', String(toca)); todos('.tocador').forEach(function (b) { b.setAttribute('aria-pressed', String(toca && trilha.dono !== ouvir && b.closest('.fone') === trilha.dono.caixa)); }); }
+trilha.addEventListener('play', botoesDoSom); trilha.addEventListener('pause', botoesDoSom);
+trilha.addEventListener('timeupdate', function () { var n = trilha.currentTime / (trilha.duration || FAIXAS[faixa][1]) * onda.children.length; [].forEach.call(onda.children, function (b, i) { b.classList.toggle('foi', i < n); }); });
+
+/* ---------- agora com voces ---------- */
+var CAPITAIS = 'Aracaju,-10.91,-37.07,Maceio;Belém,-1.46,-48.49,Belem;Belo Horizonte,-19.92,-43.94;Boa Vista,2.82,-60.67,Boa_Vista;Brasília,-15.79,-47.88;Campo Grande,-20.47,-54.62,Campo_Grande;Cuiabá,-15.6,-56.1,Cuiaba;Curitiba,-25.43,-49.27;Florianópolis,-27.59,-48.55;Fortaleza,-3.73,-38.52,Fortaleza;Goiânia,-16.69,-49.25;João Pessoa,-7.12,-34.86,Fortaleza;Macapá,.03,-51.07,Belem;Maceió,-9.67,-35.74,Maceio;Manaus,-3.12,-60.02,Manaus;Natal,-5.79,-35.21,Fortaleza;Palmas,-10.18,-48.33,Araguaina;Porto Alegre,-30.03,-51.23;Porto Velho,-8.76,-63.9,Porto_Velho;Recife,-8.05,-34.88,Recife;Rio Branco,-9.97,-67.81,Rio_Branco;Rio de Janeiro,-22.91,-43.17;Salvador,-12.97,-38.5,Bahia;São Luís,-2.53,-44.3,Fortaleza;São Paulo,-23.55,-46.63;Teresina,-5.09,-42.8,Fortaleza;Vitória,-20.32,-40.34'.split(';').map(function (c) { c = c.split(','); return [c[0], +c[1], +c[2], 'America/' + (c[3] || 'Sao_Paulo')]; });
+var NOITE = 'O céu daquela noite', NASCI = 'O céu do dia em que eu nasci';
+/* o que aparece no celular enquanto a pessoa nao poe a foto dela */
+var CENARIO = {
+  noite: { foto: 'n', luz: { capa: 1, conta: 1, fim: 1 }, vaga: 'duas cadeiras e uma fogueira', alt: ['Duas cadeiras de acampamento vazias em volta de uma fogueira, debaixo de um varal de lâmpadas.', 'Fogueira acesa.', 'Varal de lâmpadas entre as árvores.'] },
+  mesa: { foto: 'c', luz: {}, vaga: 'a mesa já está posta', alt: ['Uma mesa de cozinha com um prato de pastéis, farinha e um vaso azul.', 'Rodelas de massa abertas numa tábua.', 'Farinha e um rolo de massa em cima da mesa.'] },
+  cafe: { foto: 'p', luz: { conta: 1, fim: 1 }, vaga: 'o café já está pronto', alt: ['Uma cafeteira e uma caneca de café em cima de um toco, perto da fogueira.', 'Fogueira acesa.', 'Varal de lâmpadas entre as árvores.'] },
+  quintal: { foto: 'g', luz: {}, vaga: 'alguém passou por aqui', alt: ['Pegadas acesas num gramado.', 'Duas pegadas acesas no gramado.', 'Uma pegada acesa no gramado.'] }
+};
+var TIPOS = {
+  amor: { rotulo: 'Juntos há', data: 'Desde quando vocês estão juntos?', para: 'Nome do seu amor', ceuFrase: NOITE, fim: 'Agora olha pra mim.', pedido: 'quem eu namoro',
+    ideias: ['Você conta a mesma história toda festa. Eu rio toda vez, e não é por educação.', 'Você dorme em dois minutos e eu fico ali, ouvindo. É a parte mais calma do meu dia.', 'Eu finjo que não sei fazer o café só pra você levantar primeiro.'] },
+  mae: { cena: 'mesa', rotulo: 'Minha mãe há', data: 'Que dia você nasceu?', para: 'Nome dela', ceuFrase: NASCI, fim: 'Agora me liga, mãe.', pedido: 'minha mãe', saudacao: 'Mãe,',
+    ideias: ['Eu ligo pra perguntar da receita. A receita eu já sei.', 'Eu ainda levo casaco quando a senhora manda. Mesmo no calor. Mesmo longe.', 'Toda vez que eu dobro uma toalha, dobro do seu jeito.'] },
+  pai: { cena: 'cafe', rotulo: 'Meu pai há', data: 'Que dia você nasceu?', para: 'Nome dele', ceuFrase: NASCI, fim: 'Agora me liga, pai.', pedido: 'meu pai', saudacao: 'Pai,',
+    ideias: ['Toda vez que eu confiro se o gás está fechado, sou você.', 'Você nunca falou que tinha orgulho. Falou que o carro estava sem óleo e trocou pra mim.', 'Eu guardei aquele parafuso que você disse que um dia ia servir. Serviu.'] },
+  amigo: { rotulo: 'Amigos há', data: 'Desde quando vocês se conhecem?', para: 'Nome do amigo ou da amiga', ceuFrase: NOITE, fim: 'Agora responde a minha mensagem.', pedido: 'um amigo',
+    ideias: ['A gente some três meses e volta no meio da frase.', 'Você foi me buscar às quatro da manhã e só perguntou se eu tinha jantado.', 'Metade das minhas histórias boas começa com você tendo uma ideia ruim.'] },
+  bicho: { cena: 'quintal', rotulo: 'Em casa há', data: 'Que dia chegou em casa?', para: 'Nome do bicho', ceuFrase: NOITE, fim: 'Isso merece um petisco.', pedido: 'meu bicho',
+    ideias: ['Você ronca mais alto que a televisão. Eu abaixo a televisão.', 'Eu comprei a caminha mais cara da loja. Você gostou da caixa.', 'Tem pelo seu numa roupa que eu comprei ontem e nem tirei da sacola.'] },
+  outra: { rotulo: 'Faz', data: 'Qual foi o dia importante?', para: 'Nome de quem vai ganhar', ceuFrase: NOITE, fim: 'Era isso que eu queria te falar.', pedido: 'outra pessoa',
+    ideias: ['Eu podia ter mandado um áudio. Achei pouco.', 'Você fez uma coisa por mim e nem lembra. Eu lembro o dia e a roupa.', 'Tem gente que muda a semana da gente num cafezinho. Foi numa quinta.'] }
+};
+var ft = $('teste'), PASSOS = ['quem', 'nomes', 'data', 'fotos', 'frase', 'pronto'], passo = 0, vazio = { quem: 'amor', foto: 'n', luz: CENARIO.noite.luz, alt: CENARIO.noite.alt, titulo: 'Faltam vocês.', sub: CENARIO.noite.vaga, rotulo: 'Juntos há', desde: '2023-08-19', hora: '00:00', horaCeu: '21:00', lugar: Presente.BH, legendas: ['uma foto sua aqui', 'outra aqui', 'e a preferida aqui'], carta: '', fim: 'Era isso.' };
+var teste = Presente($('fone2'), vazio, { som: trilha, aoTocar: function () { teste.passeia(false); }, aoFechar: function () { teste.passeia(true); $('cheia').focus(); } }).acende();
+hero.caixa = fone1; teste.caixa = $('fone2');
+function campo(n) { return ft.elements[n]; }
+function valor(n) { return campo(n).value.trim(); }
+function tipo() { return TIPOS[valor('tquem')] || TIPOS.amor; }
+function cenario() { return CENARIO[tipo().cena || 'noite']; }
+function lampadas(svg, n, i0) { svg.innerHTML = fio([[-6, 8], [130, 30], [270, 30], [406, 6]], Array.apply(0, { length: n }).map(function (_, i) { return .1 + i * .8 / (n - 1); }), 5.6, 5.6, i0 || 0, 2); }
+lampadas($('luzes'), 5);
+todos('#luzes .lamp').forEach(function (l) { l.style.setProperty('--i', 0); });
+$('tlugar').innerHTML = CAPITAIS.map(function (c, i) { return '<option value="' + i + '"' + (c[0] === 'Belo Horizonte' ? ' selected' : '') + '>' + c[0] + '</option>'; }).join('');
+campo('tdata').max = new Date(Date.now() - 108e5).toISOString().slice(0, 10);
+
+function textos() {
+  var q = valor('tquem') || 'amor', t = tipo(), de = valor('tde'), pa = valor('tpara'), dt = campo('tdata').value, duplo = q === 'amor' || q === 'amigo', x = { quem: q, rotulo: t.rotulo, de: de, para: pa, ceuFrase: t.ceuFrase, fim: t.fim, saudacao: t.saudacao || '' };
+  if (!de && !pa) { x.titulo = q === 'mae' ? 'Mãe,' : q === 'pai' ? 'Pai,' : 'Faltam vocês.'; x.sub = cenario().vaga; }
+  else if (duplo) { x.titulo = [de || 'Você', pa || '...']; x.sub = dt ? 'desde ' + Presente.extenso(dt) : 'falta o dia'; }
+  else { x.titulo = t.saudacao || pa || '...'; x.sub = de ? 'feito por ' + de : 'tem uma coisa aqui'; }
+  x.carta = valor('tfrase'); return x;
+}
+function pessoa() {
+  var t = textos(), c = cenario(); if ((teste.dados.fotos || []).length || teste.dados.foto === c.foto) return teste.leve(t, 'capa');
+  t.foto = c.foto; t.luz = c.luz; t.alt = c.alt; teste.muda(t, 'capa');
+}
+function erro(p, t) { var n = p.querySelector('.nota'); if (!n.dataset.antes) n.dataset.antes = n.textContent; n.textContent = t || n.dataset.antes; n.classList.toggle('ruim', !!t); }
+function mostraPasso(n, foco) {
+  passo = n; todos('[data-passo]', ft).forEach(function (f) { f.hidden = f.dataset.passo !== PASSOS[n]; });
+  todos('#luzes .lamp').forEach(function (l, i) { l.parentNode === $('luzes') && l.classList.toggle('ligada', i < n); });
+  $('quantas').textContent = n === 0 ? 'Nenhuma luz acesa ainda' : n === 1 ? '1 luz acesa, faltam 4' : n < 5 ? n + ' luzes acesas, falta' + (n === 4 ? ' 1' : 'm ' + (5 - n)) : 'As 5 luzes acesas';
+  $('tvolta').hidden = n === 0; $('tvolta').textContent = n === 5 ? 'Mudar alguma coisa' : 'Voltar'; $('tsegue').hidden = n === 5; $('tsegue').textContent = n === 4 ? 'Acender' : 'Próxima';
+  if (foco) naPergunta();
+}
+/* no celular a tela para com o presente em cima e a pergunta embaixo; no computador os dois ja cabem */
+function naPergunta(vem) {
+  var alvo = ft.querySelector('[data-passo="' + PASSOS[passo] + '"]').querySelector('legend,h3'), y = d.querySelector('.bancada').getBoundingClientRect().top; alvo.tabIndex = -1; alvo.focus({ preventScroll: true });
+  if (innerWidth < 960 && Math.abs(y - 68) > (vem ? 4 : 30)) scrollTo({ top: scrollY + y - 68, behavior: calmo ? 'auto' : 'smooth' });
+}
+todos('a[href="#testar"]').forEach(function (a) { a.addEventListener('click', function (e) { if (innerWidth < 960) { e.preventDefault(); naPergunta(true); } }); });
+if (location.hash === '#testar') addEventListener('load', function () { setTimeout(function () { naPergunta(true); }, 60); });
+function segue() {
+  var p = PASSOS[passo], caixa = ft.querySelector('[data-passo="' + p + '"]');
+  if (p === 'quem') { if (!valor('tquem')) { campo('tquem')[0].checked = true; } $('r-data').textContent = tipo().data; $('r-para').textContent = tipo().para; pessoa(); }
+  if (p === 'nomes') teste.leve(textos(), 'capa');
+  if (p === 'data') { var x = campo('tdata').value; if (!x) return erro(caixa, 'Falta o dia. Se não lembrar, chuta: dá pra mudar depois.'); if (x > campo('tdata').max || x < '1920-01-01') return erro(caixa, 'Essa data não deu certo. Confere o ano.'); erro(caixa); doDia('ceu'); }
+  if (p === 'fotos') teste.vai('carta');
+  if (p === 'frase') { teste.passeia(false).apaga().vai('capa'); setTimeout(function () { teste.acende().passeia(true); }, calmo ? 0 : 650); }
+  mostraPasso(passo + 1, true);
+}
+function doDia(cena) { var x = campo('tdata').value; if (!x || x > campo('tdata').max || x < '1920-01-01') return; var t = textos(); t.desde = x; t.lugar = CAPITAIS[+valor('tlugar')]; teste.leve(t, cena); if (cena === 'ceu') teste.vai('ceu'); }
+ft.onsubmit = function (e) { e.preventDefault(); if (passo < 5) segue(); };
+$('tvolta').onclick = function () { teste.passeia(false).acende(); if (passo === 5) teste.vai('capa'); mostraPasso(passo === 5 ? 0 : passo - 1, true); };
+todos('.fichas label', ft.querySelector('[data-passo=quem]')).forEach(function (l) { l.addEventListener('click', function (e) { if (e.target.tagName !== 'INPUT' || e.detail) setTimeout(function () { if (passo === 0) segue(); }, 180); }); });
+campo('tquem').forEach(function (r) { r.addEventListener('change', pessoa); });
+['tde', 'tpara'].forEach(function (n) { campo(n).addEventListener('input', function () { teste.leve(textos(), 'capa'); }); });
+campo('tdata').addEventListener('change', function () { erro(ft.querySelector('[data-passo=data]')); doDia('conta'); });
+campo('tlugar').addEventListener('change', function () { doDia('ceu'); });
+campo('tfrase').addEventListener('input', function () { teste.leve(textos(), 'carta'); });
+var nIdeia = 0; $('ideia').onclick = function () { var l = tipo().ideias; campo('tfrase').value = l[nIdeia++ % l.length]; this.textContent = 'Me dá outra'; teste.leve(textos(), 'carta'); };
+/* as fotos ficam no aparelho: so diminui e mostra */
+function encolhe(arq) {
+  return new Promise(function (ok, ruim) {
+    var u = URL.createObjectURL(arq), im = new Image();
+    im.onload = function () { var k = Math.min(1, 1100 / Math.max(im.naturalWidth, im.naturalHeight)), c = d.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(function (b) { if (b) ok({ u: URL.createObjectURL(b), r: c.width / c.height }); else ruim(); }, 'image/jpeg', .86); };
+    im.onerror = function () { URL.revokeObjectURL(u); ruim(); }; im.src = u;
+  });
+}
+$('tfotos').onchange = function () {
+  var arqs = [].slice.call(this.files, 0, 3), n = $('n-fotos'), boas = []; if (!arqs.length) return; n.classList.remove('ruim'); n.textContent = 'Pendurando...';
+  arqs.reduce(function (p, a) { return p.then(function () { return encolhe(a).then(function (u) { boas.push(u); }, function () {}); }); }, Promise.resolve()).then(function () {
+    /* a mais em pe vira capa, a mais larga vai na revelada grande */
+    boas.sort(function (a, b) { return a.r - b.r; });
+    if (!boas.length) { n.classList.add('ruim'); n.textContent = 'Essa foto não abriu aqui. Tenta outra, em JPG ou PNG.'; return; }
+    (teste.dados.fotos || []).forEach(function (u) { URL.revokeObjectURL(u); });
+    n.textContent = (boas.length === 1 ? '1 foto pendurada' : boas.length + ' fotos penduradas') + (boas.length < arqs.length ? ' (uma não abriu)' : '') + '. Elas não saíram deste aparelho.';
+    var t = textos(); t.fotos = boas.map(function (x) { return x.u; }); t.razao = boas.map(function (x) { return x.r; }); t.legendas = ['essa aqui', boas[1] ? 'e essa' : 'uma sua aqui', boas[2] ? 'a minha preferida' : 'e a preferida aqui']; t.alt = ['Sua foto', 'Sua foto', 'Sua foto']; teste.muda(t, 'varal');
+  });
+};
+todos('[name=tvaral]').forEach(function (r) { r.onchange = function () { teste.passeia(false).muda({ varal: r.value }, 'capa'); teste.passeia(true); }; });
+$('cheia').onclick = function () { teste.cheia(true); };
+d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('fone2').classList.contains('cheia')) teste.cheia(false); });
+aoVer($('fone2'), function (v) { if (passo === 5 && !$('fone2').classList.contains('cheia')) teste.passeia(v); });
+
+/* ---------- exemplos: cada celular mostra as tres telas uma vez quando aparece ---------- */
+todos('.vitrine').forEach(function (v) {
+  var relogios = [], viu = false;
+  function roda() { relogios.forEach(clearTimeout); relogios = []; if (calmo) return; [1, 2, 0].forEach(function (k, n) { relogios.push(setTimeout(function () { v.style.setProperty('--k', k); }, 1500 * (n + 1))); }); }
+  aoVer(v, function (s) { if (s && !viu) { viu = true; roda(); } }, .55); v.parentNode.addEventListener('mouseenter', roda); v.parentNode.addEventListener('focus', roda);
+});
+
+/* ---------- o que vai dentro ---------- */
+var LAPINHA = G.amor;
+function ceuPeca() { var c = $('ceu-peca'); if (c.clientWidth) Ceu.desenha(c, Ceu.ve({ data: LAPINHA.desde, hora: LAPINHA.hora, lat: LAPINHA.lugar[1], lon: LAPINHA.lugar[2], fuso: LAPINHA.lugar[3] }), { tamanho: c.clientWidth, raio: .9 }); }
+ceuPeca(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(ceuPeca);
+function rola() {
+  var r = Presente.passou(LAPINHA.desde, LAPINHA.hora), u = [['ano', 'anos'], ['mês', 'meses'], ['dia', 'dias']], h = '';
+  u.forEach(function (n, i) { if (r[i]) h += '<b>' + r[i] + '<i>' + n[r[i] === 1 ? 0 : 1] + '</i></b>'; });
+  $('rolando').innerHTML = h + '<small>' + r[3] + ' h ' + ('0' + r[4]).slice(-2) + ' min ' + ('0' + r[5]).slice(-2) + ' s desde a noite em que a Nina conheceu o Caio</small>';
+}
+var tic; aoVer($('rolando'), function (v) { clearInterval(tic); if (v) { rola(); tic = setInterval(rola, 1000); } }); rola();
+(function () {
+  var cx = $('segredos'), t = $('segredo'), S = ['Eram duas cadeiras. Você sempre levava duas, mesmo indo sozinho.', 'O café era horrível. Pedi mais, pra ter motivo de ficar.', 'Você trocou a janta comigo sem falar nada e comeu a queimada.', 'Às duas da manhã você achou Saturno de verdade. Eu chorei e botei a culpa na fumaça.', 'Meu pai te chama de moço do poste até hoje.', 'A segunda cadeira é minha.'];
+  [[.1306, .0641], [.2915, .0834], [.436, .0972], [.6681, .0934], [.777, .0809], [.896, .068]].forEach(function (p, i) {
+    var b = d.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Acender a lâmpada ' + (i + 1)); b.style.left = p[0] * 100 + '%'; b.style.top = p[1] * 100 + '%';
+    b.onclick = function () { b.setAttribute('aria-pressed', 'true'); t.textContent = S[i]; cx.style.setProperty('--claro', (.62 + .38 * todos('button[aria-pressed=true]', cx).length / 6).toFixed(2)); }; cx.appendChild(b);
+  });
+})();
+
+/* ---------- precos: o plano indicado tem as luzes acesas ---------- */
+todos('[data-luzes]').forEach(function (s) { lampadas(s, +s.dataset.luzes); aoVer(s, function (v) { if (v) s.classList.add('aceso'); }, .6); });
+
+/* ---------- pedido: so monta a mensagem ---------- */
+var form = $('pedido'), msg = $('mensagem'), aviso = $('aviso'), doTeste = '';
+function v(n) { return form.elements[n].value.trim(); }
+function texto() {
+  var l = ['Oi! Quero um BemQRer.', 'É pra ' + v('quem') + (v('nome') ? ': ' + v('nome') : '') + '.'];
+  if (v('de')) l.push('Quem dá é ' + v('de') + '.');
+  if (v('jeito')) l.push('Gostei do jeito: ' + v('jeito') + '.');
+  l.push(v('plano') ? 'Plano: ' + v('plano') + '.' : 'Ainda não escolhi o plano.');
+  if (v('data')) l.push('Preciso até ' + v('data').split('-').reverse().join('/') + '.');
+  if (doTeste) l.push(doTeste);
+  if (v('historia')) l.push('Um pedacinho da história: ' + v('historia'));
+  l.push('As fotos eu mando aqui na conversa.');
+  return l.join('\n');
+}
+function mostra() { msg.textContent = texto(); }
+form.addEventListener('input', mostra); form.addEventListener('change', mostra);
+form.onsubmit = function (e) {
+  e.preventDefault();
+  if (F.demonstracao) { aviso.textContent = 'Os pedidos ainda não abriram. Quando abrirem, este botão leva essa mensagem pro nosso WhatsApp.'; return; }
+  if (!F.whatsapp) { aviso.textContent = 'Falta colocar o número do WhatsApp no arquivo config.js. Por enquanto o botão não abre nada.'; return; }
+  window.open('https://wa.me/' + F.whatsapp + '?text=' + encodeURIComponent(texto()), '_blank', 'noopener');
+};
+todos('[data-plano]').forEach(function (a) { a.addEventListener('click', function () { form.elements.plano.value = a.dataset.plano; mostra(); }); });
+$('quero').addEventListener('click', function () {
+  form.elements.quem.value = tipo().pedido; form.elements.nome.value = valor('tpara'); form.elements.de.value = valor('tde'); if (valor('tfrase')) form.elements.historia.value = valor('tfrase'); if (v('de') || v('historia')) $('mais').open = true;
+  doTeste = 'No teste eu usei o dia ' + campo('tdata').value.split('-').reverse().join('/') + ', em ' + CAPITAIS[+valor('tlugar')][0] + ', com ' + { noite: 'lâmpadas', festa: 'bandeirinhas', manha: 'margaridas' }[valor('tvaral')] + ' no varal.'; mostra();
+});
+form.elements.data.min = new Date(Date.now() - 108e5).toISOString().slice(0, 10);
+/* quem veio de um exemplo ja chega com o jeito dele escolhido */
+(function () { var j = { casal: 1, mae: 2, pet: 3, pedido: 4, amigos: 5, pai: 6, vo: 7 }[(location.search.match(/[?&]jeito=(\w+)/) || [])[1]]; if (j) form.elements.jeito.selectedIndex = j; })();
+mostra();
+mostraPasso(0);
+})();
