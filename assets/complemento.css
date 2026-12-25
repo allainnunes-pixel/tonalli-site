@@ -44,3 +44,12 @@
 .painel{margin-top:44px}.painel .quadro{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--linha)}.painel .quadro img{width:100%}.painel figcaption{color:var(--suave)}
 .ptopo.per h1{font-size:clamp(1.6rem,2.9vw,2.35rem);line-height:1.25;max-width:880px}.ptopo.per{padding-bottom:clamp(36px,5vw,60px)}
 .ft2{margin:0;max-width:340px}.ft2 img{border-radius:18px;width:100%;height:auto}
+/* 25/12/2026: ajustes de layout */
+.sec.clara+.sec.clara,.sec:not(.clara):not(.noite)+.sec:not(.clara):not(.noite){padding-top:0}
+.priv{left:0;right:0;bottom:0;max-width:none;border-width:1px 0 0;border-radius:0;justify-content:center;gap:12px 20px;padding:7px 20px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(3,8,18,.14)}
+.priv:not([hidden])~.sol-wa{bottom:var(--priv,78px)}
+body:has(>.priv:not([hidden])){padding-bottom:60px}
+.mais{border:1.5px solid var(--linha);border-radius:10px;padding:0 16px}.mais summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:48px}.mais>div{display:grid;gap:18px;padding:4px 0 18px}
+#r-porque{margin-top:8px;font-size:.97rem}
+@media(min-width:901px){.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.cards:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.cards:has(>:nth-child(5):last-child)>*{grid-column:span 2}.cards:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}}
+@media(max-width:560px){.priv{right:0;padding-inline:14px;font-size:.9rem;line-height:1.35;gap:12px;justify-content:space-between}.sol-wa .sol-btn{width:48px;height:48px}.sol-wa .sol-btn img{width:28px;height:28px}.sol-wa .sol-btn:before{width:28px;height:28px;margin:-14px 0 0 -14px}.sol-wa .wa-badge{width:22px;height:22px}.hero2{padding-top:24px}.hero2 .w{gap:22px}.hero2 .tx p{margin-top:12px}.hero2 .nao{margin-bottom:0}.hero2 .bs{margin-top:18px;gap:10px}.hero2 .so{margin-top:16px!important}}
