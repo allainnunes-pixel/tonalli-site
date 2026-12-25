@@ -47,6 +47,8 @@ Posicao dos planetas: elementos orbitais aproximados do JPL, NASA. A de Saturno 
 
 LETRAS (assets/fontes/)
   gabarito.woff2                     Gabarito. Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito). SIL OFL 1.1
+  milonga.woff2                      Milonga. Copyright (c) 2011, Pablo Impallari (www.impallari.com), Brenda Gallo e Rodrigo Fuenzalida (www.rfuenzalida.com), with Reserved Font Name Milonga. SIL OFL 1.1. O aviso completo dos autores vem dentro do arquivo da letra
+  quicksand.woff2                    Quicksand. Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily), with Reserved Font Name "Quicksand". SIL OFL 1.1
   playwrite-br.woff2                 Playwrite BR. Copyright 2023 The Playwrite Project Authors (https://github.com/TypeTogether/Playwrite). SIL OFL 1.1
   zilla.woff2, zilla-forte.woff2     Zilla Slab. Copyright 2017, The Mozilla Foundation. SIL OFL 1.1
   courier-prime.woff2, courier-prime-forte.woff2  Courier Prime. Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime). SIL OFL 1.1

@@ -1,7 +1,7 @@
 /* BemQRer: o presente dentro do celular. Tudo em em: 1em e a largura da tela dividida por 20,
    entao a mesma peca serve pequena, grande e em tela cheia. */
-.fone{--w:310px;position:relative;width:calc(var(--w) + var(--w)*.062);font-size:calc(var(--w)/20);line-height:1.4;background:#05080f;border-radius:3.1em;padding:.62em;box-shadow:0 0 0 .07em #33425f,0 0 0 .2em #0d1626,0 3em 5em -1.5em rgba(0,0,0,.75)}
-.tela{position:relative;width:20em;height:42em;overflow:hidden;border-radius:2.5em;color:#eef5ff;background:#081120;font-family:Gabarito,system-ui,sans-serif;isolation:isolate;container-type:size}
+.fone{--w:310px;position:relative;width:calc(var(--w) + var(--w)*.062);font-size:calc(var(--w)/20);line-height:1.4;background:#fff4f2;border-radius:3.1em;padding:.62em;box-shadow:0 0 0 .1em #f2b3c0,0 2.600em 4.400em -1.500em rgba(77,12,44,.7)}
+.tela{position:relative;width:20em;height:42em;overflow:hidden;border-radius:2.5em;color:#fff1ef;background:#33101f;font-family:Quicksand,system-ui,sans-serif;font-weight:500;isolation:isolate;container-type:size}
 .tela p{margin:0;max-width:none;font-size:1em}
 .tela img{display:block;max-width:none}
 
@@ -11,12 +11,12 @@
 
 /* o varal: lampada, bandeirinha ou margarida */
 .fio{position:absolute;z-index:3;left:0;top:0;width:20em;height:9em;overflow:visible;pointer-events:none;transition:opacity .6s}
-.arame{fill:none;stroke:#2b3347;stroke-linecap:round}
-.tela .arame{stroke:#10182a}
+.arame{fill:none;stroke:#4b2136;stroke-linecap:round}
+.tela .arame{stroke:#3a1428}
 .so-foto .arame,.so-foto .soq,.so-foto .vid{opacity:0}
 .lamp .halo{opacity:0;transition:opacity .7s calc(var(--i)*var(--passo,110ms))}
-.lamp .soq{fill:#1a2338}
-.lamp .vid{fill:#53658c;transition:fill .35s calc(var(--i)*var(--passo,110ms))}
+.lamp .soq{fill:#4b2136}
+.lamp .vid{fill:#a4627f;transition:fill .35s calc(var(--i)*var(--passo,110ms))}
 .aceso .lamp .halo{opacity:1}
 .aceso .lamp .vid{fill:#fff4d2}
 .lamp .flag{fill:var(--c);filter:grayscale(1) brightness(.5);transition:filter .5s calc(var(--i)*var(--passo,110ms))}
@@ -31,23 +31,23 @@
 .aceso .letreiro{opacity:1;transform:none}
 .nomes{font-family:Mao,cursive;font-weight:300;line-height:1.42;color:#fff7e2;overflow-wrap:anywhere}
 .nomes span{display:inline-block;font-size:var(--t,2.900em)}
-.letreiro .sub{margin-top:.75em;font-size:1.12em;color:#cbd8ee}
-.acender{position:absolute;z-index:6;left:50%;bottom:6.6em;transform:translateX(-50%);min-height:3.2em;padding:.5em 1.9em .6em;font:700 1.250em/1.2 Gabarito,sans-serif;color:#1a1204;background:#e9bc4f;border:0;border-radius:9em;cursor:pointer;transition:opacity .4s,visibility 0s .4s}
+.letreiro .sub{margin-top:.75em;font-size:1.12em;color:#f6d5db}
+.acender{position:absolute;z-index:6;left:50%;bottom:6.6em;transform:translateX(-50%);min-height:3.2em;padding:.5em 1.9em .6em;font:700 1.200em/1.2 Quicksand,sans-serif;color:#4d1231;background:#ffc2cd;border:0;border-radius:9em;cursor:pointer;transition:opacity .4s,visibility 0s .4s}
 .aceso .acender{opacity:0;visibility:hidden}
 
 /* contador */
 .conta .foto{height:calc(100% - 20em)}
 .bloco{position:absolute;left:1.5em;right:1em;bottom:5.300em}
-.bloco .rotulo{font-size:1.350em;color:#cbd8ee}
-.bloco .n{display:flex;align-items:baseline;gap:.16em;font-weight:800;font-size:4em;line-height:1;letter-spacing:-.035em;color:#f6d98c;font-variant-numeric:tabular-nums}
-.bloco .n i{font-style:normal;font-weight:600;font-size:.42em;letter-spacing:0;color:#eef5ff}
-.bloco .relogio{margin-top:.3em;font-size:1.350em;font-weight:500;color:#cbd8ee;font-variant-numeric:tabular-nums}
+.bloco .rotulo{font-size:1.350em;color:#f6d5db}
+.bloco .n{display:flex;align-items:baseline;gap:.16em;font-family:Milonga,Georgia,serif;font-size:4.200em;line-height:1;color:#ffdf9c;font-variant-numeric:tabular-nums}
+.bloco .n i{font:600 .400em/1 Quicksand,sans-serif;color:#fff1ef}
+.bloco .relogio{margin-top:.3em;font-size:1.350em;font-weight:500;color:#f6d5db;font-variant-numeric:tabular-nums}
 
 /* varal de fotos */
-.varal{background:linear-gradient(#0a1630,#0d1c3d)}
+.varal{background:linear-gradient(#451531,#5c1c40)}
 .revelada{position:absolute;width:8.500em;padding:.46em .46em 0;background:#fdfdfb;box-shadow:0 .7em 1.300em -.3em rgba(0,0,0,.65);transform:rotate(var(--g,-3deg));transform-origin:50% -.4em}
 .revelada img{width:100%;height:8.200em;object-fit:cover}
-.revelada p{padding:.25em 0 .55em;font:300 .84em/1.550 Mao,cursive;text-align:center;color:#25459f;overflow-wrap:anywhere}
+.revelada p{padding:.25em 0 .55em;font:300 .84em/1.550 Mao,cursive;text-align:center;color:#96295c;overflow-wrap:anywhere}
 .revelada .pregador{position:absolute;left:50%;top:-1.150em;width:.72em;height:2em;margin-left:-.36em}
 .r1{left:1.050em;top:3.550em;--g:-3deg}.r2{right:1em;top:3.350em;--g:3deg}.r3{left:1.900em;top:min(19.700em,100cqh - 17em);width:16.200em;--g:-1.500deg}
 .r3 img{height:9.600em}.r3 .pregador{left:22%}.r3 .pregador+.pregador{left:78%}
@@ -57,17 +57,17 @@
 @keyframes balanca{0%{transform:rotate(calc(var(--g) + 11deg)) translateY(-1.500em);opacity:0}16%{opacity:1}32%{transform:rotate(calc(var(--g) - 6deg))}54%{transform:rotate(calc(var(--g) + 3.500deg))}76%{transform:rotate(calc(var(--g) - 1.500deg))}100%{transform:rotate(var(--g))}}
 
 /* ceu */
-.ceu{background:linear-gradient(#0a1630,#081120)}
+.ceu{background:linear-gradient(#451531,#33101f)}
 .ceu canvas{--d:min(19.200em,100cqh - var(--l,7.100em) - 10.900em);position:absolute;left:calc(50% - var(--d)/2);top:5.200em;width:var(--d);height:var(--d)}
 .ceu .legenda{position:absolute;left:1.500em;right:1.200em;bottom:5.200em}
 .ceu .legenda b{display:block;font:300 1.500em/1.550 Mao,cursive;color:#fff7e2}
-.ceu .legenda span{display:block;margin-top:.3em;font-size:1.060em;color:#cbd8ee}
+.ceu .legenda span{display:block;margin-top:.3em;font-size:1.060em;color:#f6d5db}
 .ativa canvas{animation:gira 1.800s cubic-bezier(.2,.7,.2,1) both}
 @keyframes gira{from{opacity:0;transform:rotate(-38deg) scale(.9)}}
 
 /* carta */
-.carta-cena{background:linear-gradient(#0a1630,#0d1c3d)}
-.folha-carta{position:absolute;left:1.050em;right:1.050em;top:2.900em;max-height:28.500em;font-size:1.140em;padding:2.300em 1em 1.300em 2.900em;color:#25459f;background:linear-gradient(90deg,transparent 2.150em,#e58d88 2.150em,#e58d88 2.230em,transparent 2.230em),repeating-linear-gradient(transparent 0,transparent 1.920em,#c3d4ee 1.920em,#c3d4ee 2em) 0 .3em,#fdfdfb;box-shadow:0 1em 2em -.5em rgba(0,0,0,.7);overflow:hidden}
+.carta-cena{background:linear-gradient(#451531,#5c1c40)}
+.folha-carta{position:absolute;left:1.050em;right:1.050em;top:2.900em;max-height:28.500em;font-size:1.140em;padding:2.300em 1em 1.300em 2.900em;color:#96295c;background:linear-gradient(90deg,transparent 2.150em,#f3a3ad 2.150em,#f3a3ad 2.230em,transparent 2.230em),repeating-linear-gradient(transparent 0,transparent 1.920em,#f6dadd 1.920em,#f6dadd 2em) 0 .3em,#fdfdfb;box-shadow:0 1em 2em -.5em rgba(0,0,0,.7);overflow:hidden}
 .folha-carta p{font:300 1em/2em Mao,cursive;overflow-wrap:anywhere}
 .folha-carta p b{font-weight:300;transition:opacity .5s}
 .ativa .folha-carta:not(.parada) b{animation:escreve .5s both;animation-delay:calc(var(--k)*70ms + .5s)}
@@ -89,49 +89,49 @@
 .r3.inteira{--alt:min(11.200em,15.280em/var(--r));left:calc(10em - var(--alt)*var(--r)/2 - .46em);top:min(19.700em,100cqh - 18.400em);width:calc(var(--alt)*var(--r) + .92em)}
 .r3.inteira img{height:var(--alt)}
 /* barra de baixo: a musica e os passos */
-.tocador{position:absolute;z-index:7;left:1em;right:1em;bottom:1em;display:flex;align-items:center;gap:.7em;height:3.100em;padding:0 1em 0 .45em;font:500 1em/1 Gabarito,sans-serif;text-align:left;color:#eef5ff;background:rgba(24,40,74,.94);border:0;border-radius:9em;cursor:pointer}
+.tocador{position:absolute;z-index:7;left:1em;right:1em;bottom:1em;display:flex;align-items:center;gap:.7em;height:3.100em;padding:0 1em 0 .45em;font:600 1em/1 Quicksand,sans-serif;text-align:left;color:#fff1ef;background:rgba(110,34,72,.94);border:0;border-radius:9em;cursor:pointer}
 .tocador::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}
-.tocador .bola{display:grid;place-items:center;flex:none;width:2.200em;height:2.200em;color:#1a1204;background:#e9bc4f;border-radius:50%}
+.tocador .bola{display:grid;place-items:center;flex:none;width:2.200em;height:2.200em;color:#4d1231;background:#ffc2cd;border-radius:50%}
 .tocador svg{width:1.100em;height:1.100em}
 .tocador .para{display:none}.tocador[aria-pressed=true] .para{display:block}.tocador[aria-pressed=true] .vai{display:none}
 /* o artista so aparece se couber inteiro: senao cai pra linha de baixo, que fica escondida */
 .tocador .texto{flex:1;display:flex;flex-wrap:wrap;min-width:0;height:1.300em;line-height:1.300;white-space:nowrap;overflow:hidden}
 .tocador .texto b{flex:none;max-width:100%;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.tocador.muda{cursor:default;color:#b3c4df}.tocador.muda .bola{color:#b3c4df;background:#2b4273}
+.tocador.muda{cursor:default;color:#f0c3cd}.tocador.muda .bola{color:#f0c3cd;background:#8d2f59}
 .passos{display:flex;gap:.32em}
-.passos i{width:.5em;height:.5em;border-radius:50%;background:#5c7099;transition:background .3s,box-shadow .3s}
+.passos i{width:.5em;height:.5em;border-radius:50%;background:#a4627f;transition:background .3s,box-shadow .3s}
 .passos i.foi{background:#ffe7a8;box-shadow:0 0 .6em .1em rgba(255,215,120,.75)}
 .vira{position:absolute;z-index:5;top:0;bottom:4.600em;padding:0;background:none;border:0;cursor:pointer}
 .vira.volta{left:0;width:32%;min-width:44px}.vira.passa{right:0;width:66%}
 .vira:focus-visible{outline-offset:-6px;border-radius:2.300em}
 
 /* tela cheia: o resto da pagina sai. Com musica, o tocador do YouTube fica logo abaixo do presente (de pe) ou ao lado (deitado), sem nada por cima */
-.so-presente{--alto:100vh;--som:0px;background:#081120}
+.so-presente{--alto:100vh;--som:0px;background:#33101f}
 @supports (height:100dvh){.so-presente{--alto:100dvh}}
 .so-presente body>:not(main):not(svg),.so-presente main>:not(.testar),.so-presente .testar>.chamar,.so-presente #teste>:not(.radio),.so-presente .radio>:not(.musica),.so-presente .lencol>:not(.pano),.so-presente .prega{display:none!important}
-.so-presente .testar{display:block;padding:0;background:#081120}
+.so-presente .testar{display:block;padding:0;background:#33101f}
 .so-presente .com-musica{--som:max(200px,56.250vw)}
 .so-presente .bancada{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0 4vw;height:var(--alto);margin:0}
 .so-presente #teste{flex:none;display:block;width:100%;min-height:0;margin:0}
 .so-presente .curto,.so-presente .musica,.so-presente .pano{display:block;max-width:none;margin:0!important;padding:0!important}.so-presente .pano::before{content:none}
-.fone.cheia{--w:min(100vw,(var(--alto) - var(--som))/1.600)!important;flex:none;width:var(--w);height:calc(var(--alto) - var(--som));margin:0!important;padding:0;border-radius:0;box-shadow:none;background:#081120}
+.fone.cheia{--w:min(100vw,(var(--alto) - var(--som))/1.600)!important;flex:none;width:var(--w);height:calc(var(--alto) - var(--som));margin:0!important;padding:0;border-radius:0;box-shadow:none;background:#33101f}
 @media (min-aspect-ratio:1/1){.so-presente .bancada{flex-direction:row}.so-presente .com-musica{--som:0px}.so-presente #teste{width:min(46vw,680px)}.so-presente .testar:not(.com-musica) #teste{display:none}.fone.cheia{--w:min(46vw,var(--alto)*.46)!important}}
 .cheia .tela{width:100%;height:100%;border-radius:0}
 .fecha{display:none}
-.cheia .fecha{display:grid;place-items:center;position:absolute;z-index:9;top:max(10px,env(safe-area-inset-top));right:10px;width:46px;height:46px;color:#eef5ff;background:rgba(8,17,32,.78);border:0;border-radius:50%;cursor:pointer}
+.cheia .fecha{display:grid;place-items:center;position:absolute;z-index:9;top:max(10px,env(safe-area-inset-top));right:10px;width:46px;height:46px;color:#fff1ef;background:rgba(51,16,31,.8);border:0;border-radius:50%;cursor:pointer}
 .cheia .fecha svg{width:20px;height:20px}
 .cheia .tocador{bottom:max(1em,env(safe-area-inset-bottom))}
 
 /* outros varais */
-[data-varal=festa] .tela{background:#2a1238}
-[data-varal=festa] .varal,[data-varal=festa] .carta-cena,[data-varal=festa] .ceu{background:linear-gradient(#3a1747,#24103a)}
-[data-varal=manha] .tela{background:#dfeaf8;color:#0b1a33}
-[data-varal=manha] .varal,[data-varal=manha] .carta-cena,[data-varal=manha] .ceu{background:linear-gradient(#cfe0f6,#e9f1fb)}
-[data-varal=manha] .arame{stroke:#6f86ad}
-[data-varal=manha] .nomes,[data-varal=manha] .ceu .legenda b,.fone[data-varal=manha] .fim-cena p{color:#0b1a33}
-[data-varal=manha] .letreiro .sub,[data-varal=manha] .bloco .rotulo,[data-varal=manha] .bloco .relogio,[data-varal=manha] .ceu .legenda span{color:#3a4c6e}
-[data-varal=manha] .bloco .n{color:#1f4fa8}[data-varal=manha] .bloco .n i{color:#0b1a33}
-[data-varal=manha] .tocador{color:#0b1a33;background:rgba(255,255,255,.95)}[data-varal=manha] .tocador.muda .bola{color:#3a4c6e;background:#d5e1f3}
-[data-varal=manha] .passos i{background:#a9bbd8}[data-varal=manha] .passos i.foi{background:#d99a17;box-shadow:none}
+[data-varal=festa] .tela{background:#2f1035}
+[data-varal=festa] .varal,[data-varal=festa] .carta-cena,[data-varal=festa] .ceu{background:linear-gradient(#4a1a52,#24103a)}
+[data-varal=manha] .tela{background:#ffeae4;color:#4d1231}
+[data-varal=manha] .varal,[data-varal=manha] .carta-cena,[data-varal=manha] .ceu{background:linear-gradient(#ffd9d6,#fff3ee)}
+[data-varal=manha] .arame{stroke:#c58199}
+[data-varal=manha] .nomes,[data-varal=manha] .ceu .legenda b,.fone[data-varal=manha] .fim-cena p{color:#4d1231}
+[data-varal=manha] .letreiro .sub,[data-varal=manha] .bloco .rotulo,[data-varal=manha] .bloco .relogio,[data-varal=manha] .ceu .legenda span{color:#683850}
+[data-varal=manha] .bloco .n{color:#b3265a}[data-varal=manha] .bloco .n i{color:#4d1231}
+[data-varal=manha] .tocador{color:#4d1231;background:rgba(255,255,255,.95)}[data-varal=manha] .tocador.muda .bola{color:#683850;background:#ffd9dc}
+[data-varal=manha] .passos i{background:#eeb4c0}[data-varal=manha] .passos i.foi{background:#d99a17;box-shadow:none}
 
 .calmo .ativa .revelada,.calmo .ativa canvas,.calmo .ativa .folha-carta b{animation:none!important}

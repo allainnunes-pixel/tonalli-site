@@ -96,17 +96,17 @@
 
   var COR = ['#cfe0ff', '#eef3ff', '#fff6e0', '#ffe3b4', '#ffcb98'];
   function desenha(cv, c, o) {
-    o = o || {}; var t = o.tamanho || cv.clientWidth; if (!t) return; var dpr = Math.min(w.devicePixelRatio || 1, 2.5), g = cv.getContext('2d'), e = t / 2 * (o.raio || .9), z = Math.max(.62, t / 520), f;
+    o = o || {}; var t = o.tamanho || cv.clientWidth; if (!t) return; var tom = o.cores || ['#1b3068', '#11204c', '#0a1330', '#2b3c69'], fonte = o.letra || 'Gabarito,sans-serif', dpr = Math.min(w.devicePixelRatio || 1, 2.5), g = cv.getContext('2d'), e = t / 2 * (o.raio || .9), z = Math.max(.62, t / 520), f;
     cv.width = cv.height = Math.round(t * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.translate(t / 2, t / 2);
     g.save(); g.beginPath(); g.arc(0, 0, e, 0, 7); g.clip();
-    f = g.createRadialGradient(0, 0, 0, 0, 0, e); f.addColorStop(0, '#1b3068'); f.addColorStop(.72, '#11204c'); f.addColorStop(1, '#0a1330'); g.fillStyle = f; g.fillRect(-e, -e, 2 * e, 2 * e);
+    f = g.createRadialGradient(0, 0, 0, 0, 0, e); f.addColorStop(0, tom[0]); f.addColorStop(.72, tom[1]); f.addColorStop(1, tom[2]); g.fillStyle = f; g.fillRect(-e, -e, 2 * e, 2 * e);
     g.globalCompositeOperation = 'lighter';
     c.via.forEach(function (v) { var x = v[0] * e, y = v[1] * e, r = v[2] * e * 1.05; f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, 'rgba(168,176,224,' + v[3] * .05 + ')'); f.addColorStop(1, 'rgba(168,176,224,0)'); g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
     g.globalCompositeOperation = 'source-over';
     g.strokeStyle = 'rgba(233,188,79,.3)'; g.lineWidth = Math.max(.6, .9 * z); g.beginPath(); c.linhas.forEach(function (l) { g.moveTo(l[0] * e, l[1] * e); g.lineTo(l[2] * e, l[3] * e); }); g.stroke();
     c.estrelas.forEach(function (s) { g.globalAlpha = Math.min(1, .35 + (5 - s[2]) * .2); g.fillStyle = COR[s[3]]; g.beginPath(); g.arc(s[0] * e, s[1] * e, Math.max(.45, (5.5 - s[2]) * .46 * z), 0, 7); g.fill(); }); g.globalAlpha = 1;
     function brilho(x, y, r, cor) { f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, cor); f.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-    var letra = Math.max(9, 15 * z); g.font = '600 ' + letra + 'px Gabarito,sans-serif'; g.textBaseline = 'middle';
+    var letra = Math.max(9, 15 * z); g.font = '600 ' + letra + 'px ' + fonte; g.textBaseline = 'middle';
     /* o nome procura um lado livre: nunca em cima de outro nome, de outro astro nem fora do circulo; sem lugar, fica sem nome */
     var ocupado = [], nomes = [];
     function marca(x, y, r, n, folga) { ocupado.push([x - r, y - r, x + r, y + r]); nomes.push([x, y, Math.max(r, folga || 0), n]); }
@@ -117,11 +117,11 @@
         if (Math.hypot(Math.max(-a[0], a[2]), Math.max(-a[1], a[3])) > e - 1 || ocupado.some(function (b) { return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; })) return false;
         achou = a; return true;
       });
-      if (!achou) return; ocupado.push(achou); g.fillStyle = '#ffe9b8'; g.textAlign = 'left'; g.shadowColor = '#0a1330'; g.shadowBlur = 5; g.fillText(n, achou[0] + 2, (achou[1] + achou[3]) / 2); g.shadowBlur = 0;
+      if (!achou) return; ocupado.push(achou); g.fillStyle = '#ffe9b8'; g.textAlign = 'left'; g.shadowColor = tom[2]; g.shadowBlur = 5; g.fillText(n, achou[0] + 2, (achou[1] + achou[3]) / 2); g.shadowBlur = 0;
     }    if (c.lua.alt > 1 && c.lua.luz > .02) {
       var lx = c.lua.x * e, ly = c.lua.y * e, lr = 11 * z + 3; brilho(lx, ly, lr * 4, 'rgba(255,244,214,.4)');
       /* o lado aceso aponta para o sol */
-      var alvo = chao(Math.max(-60, c.sol.alt), c.sol.az), an = Math.atan2(alvo[1] - c.lua.y, alvo[0] - c.lua.x); g.save(); g.translate(lx, ly); g.rotate(an); g.fillStyle = '#2b3c69'; g.beginPath(); g.arc(0, 0, lr, 0, 7); g.fill();
+      var alvo = chao(Math.max(-60, c.sol.alt), c.sol.az), an = Math.atan2(alvo[1] - c.lua.y, alvo[0] - c.lua.x); g.save(); g.translate(lx, ly); g.rotate(an); g.fillStyle = tom[3]; g.beginPath(); g.arc(0, 0, lr, 0, 7); g.fill();
       g.fillStyle = '#fff6dc'; g.beginPath(); g.arc(0, 0, lr, -Math.PI / 2, Math.PI / 2); var k = 1 - 2 * c.lua.luz; g.ellipse(0, 0, Math.abs(k) * lr, lr, 0, Math.PI / 2, -Math.PI / 2, k > 0); g.fill(); g.restore();
       marca(lx, ly, lr, 'Lua');
     }
@@ -131,7 +131,7 @@
     if (o.nomes !== false) nomes.forEach(function (n) { rotulo(n[0], n[1], n[2], n[3]); });
     g.restore();
     g.strokeStyle = '#e9bc4f'; g.lineWidth = Math.max(1, 1.4 * z); g.beginPath(); g.arc(0, 0, e, 0, 7); g.stroke();
-    if (o.pontos !== false) { g.fillStyle = '#f3dfae'; g.textAlign = 'center'; g.font = '700 ' + letra + 'px Gabarito,sans-serif'; var q = (e + t / 2) / 2; [['N', 0, -1], ['S', 0, 1], ['L', -1, 0], ['O', 1, 0]].forEach(function (p) { g.fillText(p[0], p[1] * q, p[2] * q + 1); }); }
+    if (o.pontos !== false) { g.fillStyle = '#f3dfae'; g.textAlign = 'center'; g.font = '700 ' + letra + 'px ' + fonte; var q = (e + t / 2) / 2; [['N', 0, -1], ['S', 0, 1], ['L', -1, 0], ['O', 1, 0]].forEach(function (p) { g.fillText(p[0], p[1] * q, p[2] * q + 1); }); }
   }
   w.Ceu = { ve: ve, desenha: desenha, conta: conta, fase: faseDaLua, instante: instante };
 })(window);

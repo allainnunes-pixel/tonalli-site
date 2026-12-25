@@ -16,9 +16,9 @@ function redondo(texto, nivel, rotulo) {
     var A = e || t ? 0 : k, B = r || t ? 0 : k, C = r || b ? 0 : k, D = e || b ? 0 : k, f = function (q, dx, dy) { return q ? 'a' + q + ' ' + q + ' 0 0 1 ' + dx * q + ' ' + dy * q : ''; };
     d += 'M' + (x + A) + ' ' + y + 'H' + (x + 1 - B) + f(B, 1, 1) + 'V' + (y + 1 - C) + f(C, -1, 1) + 'H' + (x + D) + f(D, -1, -1) + 'V' + (y + A) + f(A, 1, -1) + 'z';
   }
-  return '<svg viewBox="0 0 ' + n + ' ' + n + '" role="img" aria-label="' + rotulo + '"><path fill="#0b1a33" stroke="#0b1a33" stroke-width=".03" d="' + d + '"/></svg>';
+  return '<svg viewBox="0 0 ' + n + ' ' + n + '" role="img" aria-label="' + rotulo + '"><path fill="#4a0f2b" stroke="#4a0f2b" stroke-width=".03" d="' + d + '"/></svg>';
 }
-todos('[data-qr]').forEach(function (q) { q.innerHTML = 'redondo' in q.dataset ? redondo(BemQR.endereco(q.dataset.qr), q.dataset.nivel, q.dataset.rotulo) : BemQR.svg(BemQR.endereco(q.dataset.qr), { nivel: q.dataset.nivel || 'M', margem: +(q.dataset.margem || 4), fundo: 'nenhum', cor: '#0b1a33', rotulo: q.dataset.rotulo || 'QR Code que abre o exemplo do Caio' }); });
+todos('[data-qr]').forEach(function (q) { q.innerHTML = 'redondo' in q.dataset ? redondo(BemQR.endereco(q.dataset.qr), q.dataset.nivel, q.dataset.rotulo) : BemQR.svg(BemQR.endereco(q.dataset.qr), { nivel: q.dataset.nivel || 'M', margem: +(q.dataset.margem || 4), fundo: 'nenhum', cor: '#4a0f2b', rotulo: q.dataset.rotulo || 'QR Code que abre o exemplo do Caio' }); });
 if ($('onde') && F.endereco) $('onde').textContent = F.endereco.replace(/^https?:\/\//, '').replace(/\/$/, '');
 /* o QR Code do cartao se monta sozinho: os quadradinhos chegam voando, cada um pro seu lugar */
 (function () {
@@ -33,7 +33,7 @@ if ($('onde') && F.endereco) $('onde').textContent = F.endereco.replace(/^https?
       if (!t0) t0 = t + 500; var falta = false; g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, L * 3, L * 3);
       P.forEach(function (p) {
         var u = Math.max(0, Math.min(1, (t - t0 - p[4]) / 950)), e = 1 - Math.pow(1 - u, 4); if (u < 1) falta = true; if (!u) return;
-        g.globalAlpha = Math.min(1, u * 5); g.fillStyle = 'rgb(' + Math.round(233 - 222 * e) + ',' + Math.round(188 - 162 * e) + ',' + Math.round(79 - 28 * e) + ')';
+        g.globalAlpha = Math.min(1, u * 5); g.fillStyle = 'rgb(' + Math.round(255 - 181 * e) + ',' + Math.round(140 - 125 * e) + ',' + Math.round(166 - 123 * e) + ')';
         g.fillRect(p[2] + (p[0] - p[2]) * e, p[3] + (p[1] - p[3]) * e, k + .4, k + .4);
       });
       if (falta) requestAnimationFrame(quadro); else { q.classList.remove('montando'); q.removeChild(c); }
@@ -217,7 +217,7 @@ function mostraPasso(n, foco) {
 /* no celular a tela para com o presente em cima e a pergunta embaixo; no computador desce so o bastante pra aparecerem os botoes */
 function naPergunta(vem) {
   var q = ft.querySelector('[data-passo="' + PASSOS[passo] + '"]'), alvo = q.querySelector('legend,h3') || q, y = d.querySelector('.bancada').getBoundingClientRect().top; alvo.tabIndex = -1; alvo.focus({ preventScroll: true });
-  if (innerWidth < 960) { if (Math.abs(y - 68) > (vem ? 4 : 30)) scrollTo({ top: scrollY + y - 68, behavior: calmo ? 'auto' : 'smooth' }); return; }
+  if (innerWidth < 960) { if (Math.abs(y - 78) > (vem ? 4 : 30)) scrollTo({ top: scrollY + y - 78, behavior: calmo ? 'auto' : 'smooth' }); return; }
   var alto = alvo.getBoundingClientRect().top - 96, falta = $('anda').getBoundingClientRect().bottom + 22 - innerHeight, k = alto < 0 ? alto : Math.max(0, Math.min(alto, falta));
   if (k) scrollBy({ top: k, behavior: calmo ? 'auto' : 'smooth' });
 }
@@ -294,12 +294,12 @@ if (F.exemploReal.ligado) {
 
 /* ---------- o que vai dentro ---------- */
 var LAPINHA = G.amor;
-function ceuPeca() { var c = $('ceu-peca'); if (c.clientWidth) Ceu.desenha(c, Ceu.ve({ data: LAPINHA.desde, hora: LAPINHA.hora, lat: LAPINHA.lugar[1], lon: LAPINHA.lugar[2], fuso: LAPINHA.lugar[3] }), { tamanho: c.clientWidth, raio: .9 }); }
+function ceuPeca() { var c = $('ceu-peca'); if (c.clientWidth) Ceu.desenha(c, Ceu.ve({ data: LAPINHA.desde, hora: LAPINHA.hora, lat: LAPINHA.lugar[1], lon: LAPINHA.lugar[2], fuso: LAPINHA.lugar[3] }), { tamanho: c.clientWidth, raio: .9, cores: Presente.CEU, letra: 'Quicksand,sans-serif' }); }
 ceuPeca(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(ceuPeca);
 function rola() {
   var r = Presente.passou(LAPINHA.desde, LAPINHA.hora), u = [['ano', 'anos'], ['mês', 'meses'], ['dia', 'dias']], h = '';
   u.forEach(function (n, i) { if (r[i]) h += '<b>' + r[i] + '<i>' + n[r[i] === 1 ? 0 : 1] + '</i></b>'; });
-  $('rolando').innerHTML = h + '<small>' + r[3] + ' h ' + ('0' + r[4]).slice(-2) + ' min ' + ('0' + r[5]).slice(-2) + ' s desde a noite em que a Nina conheceu o Caio</small>';
+  $('rolando').innerHTML = h + '<small><span class="hms">' + r[3] + ' h ' + ('0' + r[4]).slice(-2) + ' min ' + ('0' + r[5]).slice(-2) + ' s</span> desde a noite em que a Nina conheceu o Caio</small>';
 }
 var tic; aoVer($('rolando'), function (v) { clearInterval(tic); if (v) { rola(); tic = setInterval(rola, 1000); } }); rola();
 (function () {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BemQRer: a história de vocês num QR Code</title>
 <meta name="description" content="Um site de presente feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e até o céu da noite que você escolher. Você só paga depois de ver pronto.">
-<meta name="theme-color" content="#081120">
+<meta name="theme-color" content="#ffe6da">
 <link rel="canonical" href="https://tonalli.com.br/bemqrer/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -15,7 +15,8 @@
 <meta property="og:image" content="https://tonalli.com.br/bemqrer/assets/img/capa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/milonga.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/quicksand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/gente/a-capa.webp" as="image">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/presente.css">
@@ -29,8 +30,8 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="margarida" viewBox="0 0 64 64"><g transform="translate(32 32)" fill="#fff"><path id="mp" d="M0-10C-7-11-9.500-23-8-28.500C-6.500-32.500-2-32.700 0-31C2-32.700 6.500-32.500 8-28.500C9.500-23 7-11 0-10Z"/><use href="#mp" transform="rotate(45)"/><use href="#mp" transform="rotate(90)"/><use href="#mp" transform="rotate(135)"/><use href="#mp" transform="rotate(180)"/><use href="#mp" transform="rotate(225)"/><use href="#mp" transform="rotate(270)"/><use href="#mp" transform="rotate(315)"/><circle r="15.500" fill="#f2c95c"/><path d="M-9-9H9V9H-9zM-6-6V6H6V-6z" fill="#0b1a33" fill-rule="evenodd"/><path d="M-3.400-3.400H3.400V3.400H-3.400z" fill="#0b1a33"/></g></symbol>
-  <symbol id="pregador" viewBox="0 0 9 25"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#8b95a6"/></symbol>
+  <symbol id="margarida" viewBox="0 0 64 64"><g transform="translate(32 32)" style="fill:var(--flor,#fff);stroke:var(--flor-fio,none);stroke-width:1.500"><path id="mp" d="M0-10C-7-11-9.500-23-8-28.500C-6.500-32.500-2-32.700 0-31C2-32.700 6.500-32.500 8-28.500C9.500-23 7-11 0-10Z"/><use href="#mp" transform="rotate(45)"/><use href="#mp" transform="rotate(90)"/><use href="#mp" transform="rotate(135)"/><use href="#mp" transform="rotate(180)"/><use href="#mp" transform="rotate(225)"/><use href="#mp" transform="rotate(270)"/><use href="#mp" transform="rotate(315)"/><g stroke="none"><circle r="15.500" fill="#ffd05c"/><path d="M-9-9H9V9H-9zM-6-6V6H6V-6z" fill="#4d1231" fill-rule="evenodd"/><path d="M-3.400-3.400H3.400V3.400H-3.400z" fill="#4d1231"/></g></g></symbol>
+  <symbol id="pregador" viewBox="0 0 9 25"><path d="M1.100 0h3.200v25H2L.5 8z" fill="#dcab6c"/><path d="M7.900 0H4.700v25H7L8.500 8z" fill="#c8935a"/><path d="M0 8.300h9M0 10h9" stroke="#b98a78"/></symbol>
   <radialGradient id="halo"><stop offset="0" stop-color="#fff3cf" stop-opacity=".95"/><stop offset=".14" stop-color="#ffdf97" stop-opacity=".6"/><stop offset=".45" stop-color="#ffc95c" stop-opacity=".16"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
@@ -55,6 +56,8 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
       <p class="linha" data-vem="esq">Por R$&nbsp;19,90, fica 1 mês no ar. Por R$&nbsp;29,90, fica pra sempre, como o exemplo do celular. Você só paga depois de ver pronto.</p>
     </div>
     <div class="mostra">
+      <i class="solta s1" aria-hidden="true"></i><i class="solta s2" aria-hidden="true"></i><i class="solta s3" aria-hidden="true"></i>
+      <img class="flor-atras" data-vem="gira" src="assets/flor.webp" width="900" height="900" alt="" decoding="async">
       <div class="fone" id="fone1" data-vem="dir"><div class="tela aceso"><div class="cena capa ativa"><img class="foto" src="assets/img/gente/a-capa.webp" width="760" height="1139" alt="Um casal de rosto colado, debaixo de um varal de lâmpadas." fetchpriority="high"><div class="letreiro"><p class="nomes"><span style="--t:2.64em">Nina &amp; Caio</span></p><p class="sub">19 de agosto de 2023</p></div></div></div></div>
       <div class="escolha so-js" id="escolha" data-vem="baixo" style="--d:4" role="group" aria-label="Trocar o exemplo do celular"><span>Exemplo</span><button type="button" data-quem="amor" aria-pressed="true">Namorados</button><button type="button" data-quem="mae" aria-pressed="false">Mãe</button><button type="button" data-quem="bicho" aria-pressed="false">Bicho</button><button type="button" class="pausa" id="pausa" aria-pressed="false" aria-label="Pausar o celular"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" fill="currentColor" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/><path class="p2" fill="currentColor" d="M7 4.500v15l12-7.500z"/></svg></button></div>
       <a class="abre-este" id="abre-este" data-vem="baixo" style="--d:5" href="casal/">Abrir este presente</a>
@@ -62,6 +65,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
   </section>
 
   <section class="testar so-js" id="testar" aria-labelledby="t-testar">
+    <i class="barrado" style="--cima:#f7a9c0" aria-hidden="true"></i>
     <div class="chamar">
       <h2 id="t-testar" data-vem="dir">Agora com vocês</h2>
       <p data-vem="dir" style="--d:1">Seis perguntas rápidas. Cada resposta acende uma luz, e o presente vai aparecendo no celular.</p>
@@ -120,12 +124,13 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
   </section>
 
   <section class="exemplos" id="exemplos" aria-labelledby="t-ex">
+    <i class="barrado" style="--cima:var(--noite2)" aria-hidden="true"></i>
     <div class="chamar">
       <h2 id="t-ex" data-vem="esq">Abre um e vê como é</h2>
       <p data-vem="dir">São exemplos do Completo. Se der, abre com som: a música toca pelo YouTube.</p>
     </div>
     <div class="corda um do-real" id="de-verdade" data-cena>
-      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 8C180 54 380 52 600 42S1010 30 1210 8" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 8C180 54 380 52 600 42S1010 30 1210 8" fill="none" stroke="#a35f7e" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
       <article class="pendurado" data-cena>
         <a class="print" data-real target="_blank" rel="noopener" aria-label="Abrir o presente da Duda, em outra aba"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine abajur"><img src="assets/img/real-1.webp" width="600" height="1067" loading="lazy" alt="Tela do presente da Duda: um abajur com uma cordinha, e o pedido, Duda, acende a luz."><img src="assets/img/real-2.webp" width="600" height="1067" loading="lazy" alt=""></span></a>
         <div class="um-diz">
@@ -144,7 +149,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
     </div>
     <p class="estes" data-vem="esq">Nestes aqui a gente inventou as pessoas e a história, e as fotos são de banco de imagens. O seu sai com a história de verdade.</p>
     <div class="corda" data-cena>
-      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 12C200 62 420 58 610 40S1000 62 1210 10" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 12C200 62 420 58 610 40S1000 62 1210 10" fill="none" stroke="#a35f7e" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
       <article class="pendurado" data-cena>
         <a class="print" href="casal/" aria-label="Abrir o presente do Caio"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/casal-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Caio: um casal de rosto colado debaixo de um varal de lâmpadas."><img src="assets/img/casal-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Caio: uma foto virada, com o recado escrito atrás, e outra pendurada no varal."><img src="assets/img/casal-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo do Caio: o mapa do céu daquela noite, com Saturno circulado."></span></a>
         <h3>Da Nina pro Caio</h3>
@@ -165,7 +170,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
       </article>
     </div>
     <div class="corda quatro" data-cena>
-      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 8C160 50 380 58 600 56S1040 50 1210 8" fill="none" stroke="#2b3b60" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="fio-largo" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M-10 8C160 50 380 58 600 56S1040 50 1210 8" fill="none" stroke="#a35f7e" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
       <article class="pendurado" data-cena>
         <a class="print" href="pedido/" aria-label="Abrir o presente da Carol"><svg class="prega" viewBox="0 0 9 25" aria-hidden="true"><use href="#pregador"/></svg><span class="vitrine"><img src="assets/img/pedido-1.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da Carol: uma revista de palavras cruzadas, com a foto do casal na capa."><img src="assets/img/pedido-2.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da Carol: a palavra cruzada preenchida, com o pedido de casamento em destaque."><img src="assets/img/pedido-3.webp" width="600" height="1298" loading="lazy" alt="Tela do exemplo da Carol: a foto dos dois, que ganhou cor."></span></a>
         <h3>Do Vinícius pra Carol</h3>
@@ -196,7 +201,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
 
   <section class="ano do-ano" id="ano-novo" aria-labelledby="t-ano">
     <svg class="luzes" id="fio-ano" aria-hidden="true"></svg>
-    <svg class="orla" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#050a15" d="M0 90V52C70 30 130 18 205 40C262 57 300 74 380 80C520 88 640 86 760 78C850 72 905 40 975 30C1050 20 1130 40 1200 58V90z"/><path fill="#ffd98a" d="M42 62h2v2h-2zM71 55h2v2h-2zM96 66h2v2h-2zM118 46h2v2h-2zM139 58h2v2h-2zM163 49h2v2h-2zM187 63h2v2h-2zM205 53h2v2h-2zM232 68h2v2h-2zM258 73h2v2h-2zM292 79h2v2h-2zM874 74h2v2h-2zM902 62h2v2h-2zM927 70h2v2h-2zM948 53h2v2h-2zM969 61h2v2h-2zM988 44h2v2h-2zM1012 57h2v2h-2zM1034 39h2v2h-2zM1059 66h2v2h-2zM1083 51h2v2h-2zM1110 60h2v2h-2zM1142 55h2v2h-2zM1171 69h2v2h-2z"/></svg>
+    <svg class="orla" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#2c0a1d" d="M0 90V52C70 30 130 18 205 40C262 57 300 74 380 80C520 88 640 86 760 78C850 72 905 40 975 30C1050 20 1130 40 1200 58V90z"/><path fill="#ffd98a" d="M42 62h2v2h-2zM71 55h2v2h-2zM96 66h2v2h-2zM118 46h2v2h-2zM139 58h2v2h-2zM163 49h2v2h-2zM187 63h2v2h-2zM205 53h2v2h-2zM232 68h2v2h-2zM258 73h2v2h-2zM292 79h2v2h-2zM874 74h2v2h-2zM902 62h2v2h-2zM927 70h2v2h-2zM948 53h2v2h-2zM969 61h2v2h-2zM988 44h2v2h-2zM1012 57h2v2h-2zM1034 39h2v2h-2zM1059 66h2v2h-2zM1083 51h2v2h-2zM1110 60h2v2h-2zM1142 55h2v2h-2zM1171 69h2v2h-2z"/></svg>
     <div class="ano-diz">
       <h2 id="t-ano" data-vem="esq">Cartão de Ano Novo de graça</h2>
       <p data-vem="esq" style="--d:1">A pessoa acende doze luzes, uma pra cada mês de 2027. A cada luz, o relógio anda. Deu meia-noite, vêm os fogos, a música e o seu recado.</p>
@@ -230,11 +235,12 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
   </section>
 
   <section class="dentro" id="dentro" aria-labelledby="t-dentro">
+    <i class="barrado" style="--cima:var(--noite2)" aria-hidden="true"></i>
     <h2 id="t-dentro" data-vem="esq">O que vai dentro</h2>
     <p class="abre" data-vem="dir">Fotos, carta e música vêm em qualquer plano. Contador e céu também, se você quiser. A brincadeira só vem no Completo.</p>
     <div class="mesa">
       <article class="peca p-fotos">
-        <div class="varalzinho" data-cena aria-hidden="true"><svg class="fio-largo" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M-5 6C120 40 260 44 330 34S520 34 605 4" fill="none" stroke="#6d80a3" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>
+        <div class="varalzinho" data-cena aria-hidden="true"><svg class="fio-largo" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M-5 6C120 40 260 44 330 34S520 34 605 4" fill="none" stroke="#cf92a9" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>
           <figure class="revelada"><svg class="pregador" viewBox="0 0 9 25"><use href="#pregador"/></svg><img src="assets/img/gente/a-2.webp" width="440" height="484" loading="lazy" alt=""><p>o café</p></figure>
           <figure class="revelada"><svg class="pregador" viewBox="0 0 9 25"><use href="#pregador"/></svg><img src="assets/img/gente/m-1.webp" width="440" height="484" loading="lazy" alt=""><p>larga isso</p></figure>
           <figure class="revelada"><svg class="pregador" viewBox="0 0 9 25"><use href="#pregador"/></svg><img src="assets/img/gente/b-1.webp" width="440" height="484" loading="lazy" alt=""><p>o réu</p></figure></div>
@@ -340,6 +346,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
   </section>
 
   <section class="pedir" aria-labelledby="t-pedir">
+    <i class="barrado" style="--cima:var(--claro)" aria-hidden="true"></i>
     <img class="fundo" src="assets/img/noite.webp" width="1600" height="1068" loading="lazy" alt="">
     <div class="ficha" id="pedir" data-vem="esq">
       <h2 id="t-pedir">Pede o seu</h2>
@@ -365,6 +372,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
   </section>
 
   <section class="bemmequer so-js" aria-labelledby="t-flor">
+    <i class="barrado" style="--cima:var(--noite)" aria-hidden="true"></i>
     <div class="margaridona" data-cena>
       <img src="assets/margarida.webp" srcset="assets/margarida-p.webp 760w, assets/margarida.webp 1300w" sizes="(max-width:959px) 122vw, 640px" width="1300" height="1300" alt="" loading="lazy" decoding="async">
       <div class="centro-qr" data-qr="" data-nivel="Q" data-redondo data-rotulo="QR Code que abre o BemQRer"></div>
@@ -379,6 +387,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
 </main>
 
 <footer>
+  <i class="barrado" style="--cima:var(--bordo)" aria-hidden="true"></i>
   <p class="marca"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#margarida"/></svg><span>Bem<b>QR</b>er</span></p>
   <p class="lema">Quer bem? Mostra.</p>
   <p id="vende" class="aberta">Quem vende: <span class="vende"></span> O pagamento vai pra esse nome.</p>

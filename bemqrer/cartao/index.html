@@ -7,7 +7,8 @@
 <title>Cartão pra imprimir | BemQRer</title>
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:Gabarito;src:url(../assets/fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Milonga;src:url(../assets/fontes/milonga.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Quicksand;src:url(../assets/fontes/quicksand.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Mao;src:url(../assets/fontes/playwrite-br.woff2) format("woff2");font-weight:100 400;font-display:swap}
 @font-face{font-family:Elite;src:url(../assets/fontes/special-elite.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Carimbo;src:url(../assets/fontes/stencil.woff2) format("woff2");font-display:swap}
@@ -18,19 +19,20 @@
 @font-face{font-family:Pincel;src:url(../assets/fontes/caveat-pincel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Capra;src:url(../assets/fontes/caprasimo.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:500 17px/1.450 Gabarito,system-ui,sans-serif;color:#0b1a33;background:#d9e1ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:500 17px/1.450 Quicksand,system-ui,sans-serif;color:#4d1231;background:#fde1e4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit}svg{display:block;width:100%;height:auto}img{display:block;width:100%;height:100%;object-fit:cover}
-:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
-.barra{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:12px 20px;color:#fff;background:#081120}
+:focus-visible{outline:3px solid #8f315f;outline-offset:3px}
+.barra{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;position:relative;z-index:1;padding:12px 20px;color:#4d1231;background:#fffaf7}
+.barra::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;margin-top:-1px;background:radial-gradient(ellipse 50% 100% at 50% 0,#fffaf7 96%,transparent) 50% 0/20px 100% repeat-x;pointer-events:none}
 .barra a{display:inline-flex;align-items:center;min-height:44px}
-.barra .marca{gap:9px;font-weight:800;font-size:1.300rem;letter-spacing:-.02em;text-decoration:none}.marca img{width:32px;height:32px}.marca b{color:#e9bc4f;font-weight:900}
+.barra .marca{gap:9px;font:400 1.700rem/1 Milonga,Georgia,serif;text-decoration:none}.marca img{width:32px;height:32px}.marca b{color:#cb2f5d;font-weight:400}
 .barra nav{display:flex;flex-wrap:wrap;gap:0 18px;flex:1 1 280px}
-.barra nav span{display:inline-flex;align-items:center;margin-right:-8px;color:#b3c4df}.barra [aria-current]{color:#e9bc4f;text-decoration:none}
-button{min-height:48px;padding:0 24px;font:700 17px Gabarito,sans-serif;color:#1a1204;background:#e9bc4f;border:0;border-radius:99px;cursor:pointer}button:hover{background:#f6d98c}
-.local{padding:10px 20px;color:#1a1204;background:#ffd76b}[hidden]{display:none!important}
+.barra nav span{display:inline-flex;align-items:center;margin-right:-8px;color:#683850}.barra [aria-current]{color:#b3265a;font-weight:700;text-decoration:none}
+button{min-height:48px;padding:0 24px;font:700 17px Quicksand,sans-serif;color:#fff;background:#cb2f5d;border:0;border-radius:99px;cursor:pointer}button:hover{background:#a8214a}
+.local{padding:18px 20px 10px;color:#4d1231;background:#ffd76b}[hidden]{display:none!important}
 
-.folha{position:relative;width:210mm;height:297mm;margin:24px auto 40px;background:#fff;box-shadow:0 10px 40px -10px rgba(11,26,51,.5);overflow:hidden}
-.cartao,.revelada{position:absolute;outline:.25mm dashed #8b98ae;overflow:hidden;background:#fff}
+.folha{position:relative;width:210mm;height:297mm;margin:24px auto 40px;background:#fff;box-shadow:0 10px 40px -10px rgba(110,24,62,.4);overflow:hidden}
+.cartao,.revelada{position:absolute;outline:.25mm dashed #c08a9c;overflow:hidden;background:#fff}
 .cartao{left:14mm;top:14mm;width:105mm;height:148mm}
 .revelada{width:57mm;height:68mm;padding:3.500mm 3.500mm 0}
 .revelada:nth-of-type(2){left:139mm;top:14mm}.revelada:nth-of-type(3){left:139mm;top:94mm}
@@ -40,9 +42,9 @@ button{min-height:48px;padding:0 24px;font:700 17px Gabarito,sans-serif;color:#1
 .frase,.de,.revelada p{font-family:Mao,cursive;font-weight:300;color:#25459f}
 .frase,.de,.foto,.papel,.cartao .qr{position:absolute}
 .dica{position:absolute;left:14mm;right:14mm;top:248mm;display:grid;grid-template-columns:58mm 1fr;gap:6mm;font-size:3.900mm;line-height:1.400}
-.dica h1{font-size:9.500mm;font-weight:900;letter-spacing:-.03em;line-height:1}
+.dica h1{font:400 9.300mm/1.050 Milonga,Georgia,serif}
 .dica li{margin:0 0 1.200mm 4mm;padding-left:1mm}
-.dica h1+p{margin-top:3mm}.dica p{color:#4a5870}
+.dica h1+p{margin-top:3mm}.dica p{color:#683850}
 
 /* do Caio */
 .casal .foto{left:0;right:0;top:0;height:86mm}.casal .foto img{object-position:50% 0}

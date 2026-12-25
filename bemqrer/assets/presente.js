@@ -109,7 +109,7 @@
       }
       /* o mapa ocupa o que a legenda deixar; pequeno demais, fica sem N, S, L e O */
       cv.style.setProperty('--l', leg.offsetHeight + 'px'); t = cv.clientWidth; if (k + t === ceuPronto) return; ceuPronto = k + t;
-      w.Ceu.desenha(cv, ceuVisto, { tamanho: t, raio: .9, pontos: t > 190 });
+      w.Ceu.desenha(cv, ceuVisto, { tamanho: t, raio: .9, pontos: t > 190, cores: Presente.CEU, letra: 'Quicksand,sans-serif' });
     }
 
     p.vai = function (nome) {
@@ -142,5 +142,5 @@
     p.dados = o; p.refaz = function () { ceuPronto = ''; if (atual === 'ceu') ceu(); };
     monta(); p.vai('capa'); return p;
   }
-  w.Presente = Presente; Presente.gente = GENTE; Presente.pende = pende; Presente.extenso = extenso; Presente.passou = passou; Presente.calmo = calmo; Presente.BH = BH;
+  w.Presente = Presente; Presente.gente = GENTE; Presente.pende = pende; Presente.extenso = extenso; Presente.passou = passou; Presente.calmo = calmo; Presente.BH = BH; Presente.CEU = ['#6d2b62', '#4a1a42', '#2b0c26', '#8c567b'];   /* o ceu cor de ameixa, so nesta pagina */
 })(window);
