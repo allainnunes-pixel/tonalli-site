@@ -145,6 +145,7 @@ img{filter:contrast(1.060)}
 #sim h2{font-size:clamp(3.300rem,16vw,6.400rem)}
 #sim p{margin-top:.9em;font-size:1.350rem;line-height:1.450;text-wrap:balance}
 #sim .mao{font-size:2.200rem}
+.so-olhar,.olhar .so-sim,.olhar .joia{display:none}.olhar .so-olhar{display:inline}
 .js #sim{display:none}.js .disse #sim{display:grid}.disse #pergunta{display:none}
 @keyframes saco{from{opacity:0;translate:-120% 0;rotate:-14deg}}
 @keyframes joia{0%{translate:0 90px}60%{translate:0 -14px}100%{translate:0 0}}

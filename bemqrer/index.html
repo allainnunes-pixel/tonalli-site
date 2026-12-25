@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BemQRer: a história de vocês num QR Code</title>
-<meta name="description" content="Um site de presente feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e até o céu da noite em que vocês se conheceram. Você só paga depois de ver pronto.">
+<meta name="description" content="Um site de presente feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e até o céu da noite que você escolher. Você só paga depois de ver pronto.">
 <meta name="theme-color" content="#081120">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tonalli.com.br/bemqrer/">
@@ -48,9 +48,9 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
     <svg class="fio-grande" id="fio-grande" aria-hidden="true"></svg>
     <div class="dizer" data-fila="9">
       <h1 data-vem="esq">A história de vocês num QR Code.</h1>
-      <p class="sub" data-vem="esq">É um site de presente, feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e o céu da noite em que vocês se conheceram.</p>
+      <p class="sub" data-vem="esq">É um site de presente, feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e o céu da noite que você escolher.</p>
       <p class="botoes" data-vem="esq"><a class="botao ouro" href="#testar">Testar com os nossos nomes</a><a class="botao vazado" href="casal/">Abrir um pronto</a></p>
-      <p class="linha" data-vem="esq">A partir de R$&nbsp;19,90, com 1 ano no ar. Você só paga depois de ver pronto.</p>
+      <p class="linha" data-vem="esq">A partir de R$&nbsp;19,90, com 1 ano no ar. O exemplo do celular é o Completo, de R$&nbsp;29,90. Você só paga depois de ver pronto.</p>
     </div>
     <div class="mostra">
       <div class="fone" id="fone1" data-vem="dir"><div class="tela aceso"><div class="cena capa ativa"><img class="foto" src="assets/img/gente/a-capa.webp" width="760" height="1139" alt="Um casal de rosto colado, debaixo de um varal de lâmpadas." fetchpriority="high"><div class="letreiro"><p class="nomes"><span style="--t:2.64em">Nina &amp; Caio</span></p><p class="sub">19 de agosto de 2023</p></div></div></div></div>
@@ -80,7 +80,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
 
         <fieldset data-passo="data" hidden><legend id="r-data">Desde quando vocês estão juntos?</legend>
           <div class="dois"><label><span>Dia</span><input name="tdata" type="date" min="1920-01-01"></label><label><span>Onde foi</span><select name="tlugar" id="tlugar"></select></label></div>
-          <p class="nota">Escolhe a capital mais perto. É com isso que a gente calcula o céu daquela noite.</p>
+          <p class="nota">Escolhe a capital mais perto. Aqui o céu sai sempre às 21h. No presente de verdade, você diz a hora.</p>
         </fieldset>
 
         <fieldset data-passo="fotos" hidden><legend>Escolhe até três fotos</legend>
@@ -174,7 +174,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
       </article>
       <article class="peca p-ceu">
         <canvas data-vem="gira" id="ceu-peca" width="10" height="10" role="img" aria-label="Mapa das estrelas de uma noite de 2023"></canvas>
-        <h3 data-vem="dir">O céu daquela noite</h3><p data-vem="dir" style="--d:1">Você fala o dia, a hora e a cidade. A gente calcula onde estava cada estrela.</p>
+        <h3 data-vem="dir">O céu daquela noite</h3><p data-vem="dir" style="--d:1">Você fala o dia, a hora e a cidade. A gente calcula onde estavam a lua, os planetas e as estrelas.</p>
       </article>
       <article class="peca p-carta">
         <div class="bilhete" data-vem="dir" aria-hidden="true"><p>Mãe,</p><p>eu ligo pra perguntar da receita. A receita eu já sei.</p><p class="assina">Lívia</p></div>
@@ -233,7 +233,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
         <p class="rev">preço a confirmar</p>
         <ul><li>1 ano no ar</li><li>até 10 fotos, com legenda sua</li><li>carta, contador, trilha e o céu do dia que você escolher</li><li>link e QR Code</li></ul>
         <a class="botao" href="#pedir" data-plano="Básico, R$ 19,90">Quero o Básico</a>
-        <p class="nota">Não leva brincadeira, trocas nem cartão. Pra continuar depois de 1 ano, R$&nbsp;9,90 por ano, se você quiser.</p>
+        <p class="nota">Não leva brincadeira, trocas nem cartão. Pra continuar depois de 1 ano, R$&nbsp;9,90 por ano, se você quiser. Pra ficar mais de 2 anos, o Completo sai mais barato.</p>
       </article>
     </div>
     <dl class="quem-vende">
@@ -253,7 +253,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
       <details data-vem="dir"><summary>E se um dia o BemQRer acabar?</summary><p>Você recebe o aviso 90 dias antes, uma cópia do site pra guardar e, de volta, o dinheiro dos anos que faltarem.</p></details>
       <details data-vem="esq"><summary>Quem consegue ver?</summary><p>Quem tiver o link ou o QR Code. A página pede pros buscadores não mostrarem, mas ela não tem senha. Então não coloque nada que outra pessoa não possa ver.</p></details>
       <details data-vem="dir"><summary>Dá pra colocar a nossa música?</summary><p>Dá pra colocar um botão que abre a música de vocês no aplicativo onde ela está. Lá pode ter propaganda ou pedir cadastro, e isso é com eles. Dentro da página toca uma das nossas, que são livres. Música de artista tem dono.</p></details>
-      <details data-vem="esq"><summary>Posso mudar alguma coisa depois?</summary><p>No Completo, sim: até 3 trocas por ano. Cada troca é uma foto ou um trecho do texto. É só chamar. No Básico, as mudanças vão até a entrega. Erro nosso a gente conserta sempre.</p></details>
+      <details data-vem="esq"><summary>Posso mudar alguma coisa depois?</summary><p>No Completo, sim: até 3 trocas por ano. Cada troca é uma foto ou um trecho do texto, e a que sobrar não passa pro ano seguinte. É só chamar. No Básico, as mudanças vão até a entrega. Erro nosso a gente conserta sempre.</p></details>
       <details data-vem="dir"><summary>Posso desistir depois de pagar?</summary><p>Pode, em até 7 dias depois de receber o QR Code. É só escrever no mesmo WhatsApp. A gente confirma, devolve o Pix inteiro, tira o site do ar e apaga as fotos.</p></details>
       <details data-vem="esq"><summary>O que acontece com as minhas fotos?</summary><p>No teste desta página, nada: elas não saem do seu aparelho. No pedido, servem pra montar o seu site e mais nada. Passam pelo WhatsApp, pela inteligência artificial que ajuda a gente a montar e pela empresa que hospeda a página. Só viram propaganda com o sim por escrito seu e de quem aparece. Se você não comprar ou não renovar, são apagadas em até 30 dias. Quer apagar antes, é só pedir. Está tudo na página de <a href="privacidade/">privacidade</a>.</p></details>
       <details data-vem="dir"><summary>Tem alguma regra?</summary><p>Quem compra tem 18 anos ou mais. Foto de menor de 18, só com o sim por escrito do pai, da mãe ou do responsável. Nudez, ofensa e brincadeira pra humilhar, não. Você garante que pode usar as fotos que mandar. E quem aparece no site pode pedir pra sair: a gente tira do ar e avisa quem comprou.</p></details>

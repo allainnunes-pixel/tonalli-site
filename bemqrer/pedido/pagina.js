@@ -112,8 +112,10 @@ todas.onclick = function () {
 /* ---------- a resposta ---------- */
 todos('#pergunta button').forEach(function (b) {
   b.onclick = function () {
-    var g = $('sem-granola'); g.textContent = b.dataset.r; g.hidden = !b.dataset.r; $('resposta').classList.add('disse');
-    [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { BQ.toc(f, .5, .15, 'triangle'); }, i * 130); });
+    var g = $('sem-granola'), calma = b.hasAttribute('data-calma'); g.textContent = b.dataset.r || ''; g.hidden = !b.dataset.r;
+    /* quem quer responder de viva voz nao ve alianca nem data: a tela so devolve o olhar */
+    $('resposta').classList.add('disse'); $('resposta').classList.toggle('olhar', calma);
+    (calma ? [523, 659] : [523, 659, 784, 1047]).forEach(function (f, i) { setTimeout(function () { BQ.toc(f, .5, .15, 'triangle'); }, i * 130); });
     var s = $('sim'); s.focus({ preventScroll: true }); s.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' });
   };
 });
