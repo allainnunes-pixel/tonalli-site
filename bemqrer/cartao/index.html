@@ -93,6 +93,9 @@ button{min-height:48px;padding:0 24px;font:700 17px Gabarito,sans-serif;color:#1
 .amigos .frase,.amigos .de{left:12mm;right:12mm;font-family:Anybody,sans-serif;text-align:center;color:#231945}
 .amigos .frase{bottom:20.500mm;font-weight:800;font-size:4.900mm;line-height:1.200;text-wrap:balance}.amigos .de{bottom:14mm;font-weight:700;font-size:4.300mm;line-height:1.200}
 .amigos .revelada{background:#fffdf8}.amigos .revelada p{font:900 4.700mm/1 Anybody,sans-serif;font-stretch:92%;color:#231945}
+/* as figurinhas da turma sao deitadas: cabe todo mundo, e embaixo vai o nome e a ficha */
+.amigos .revelada div:not(.qr){height:33.400mm}.amigos .revelada div:not(.qr)+p{display:flex;align-items:center;gap:2.500mm;height:11mm;padding:0 2.500mm;font-size:5.200mm;color:#fffdf8;background:#231945}
+.amigos .revelada b{display:grid;place-items:center;width:8mm;height:8mm;font-size:4.300mm;color:#231945;background:#ffb71f;border-radius:50%}.amigos .revelada small{display:grid;place-items:center;height:16.500mm;font:700 4.300mm/1.250 Anybody,sans-serif;font-stretch:88%;text-align:center;text-wrap:balance;color:#231945}
 
 /* do Seu Osvaldo */
 .pai .cartao{background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,150,.34),transparent 60%,rgba(40,18,4,.42)),radial-gradient(circle,#3d2411 0 .6mm,rgba(61,36,17,0) .85mm) 0 0/6.560mm 6.560mm,#a56c3e}
@@ -145,7 +148,7 @@ var qr='<div class="qr">'+BemQR.svg(alvo,{nivel:'Q',margem:0,fundo:'nenhum',cor:
 function im(n,alt){return '<img src="'+(/\.svg$/.test(n)?'img/'+n:'../'+de+'/img/'+n+'.webp')+'" alt="'+(alt||'')+'">'}
 function letras(t){return t.split('').map(function(l){return '<b>'+l+'</b>'}).join('')}
 var D={
-  casal:{c:'<div class="foto">'+im('capa-cel','Nina e Caio de rosto colado, debaixo do varal de lâmpadas.')+'</div>'+qr+'<p class="frase">Caio, apaga a luz e aponta a câmera.</p><p class="de">Nina</p>',
+  casal:{c:'<div class="foto">'+im('capa-cel','Nina e Caio de rosto colado, debaixo do varal de lâmpadas.')+'</div>'+qr+'<p class="frase">Caio, aponta a câmera. Depois apaga a luz.</p><p class="de">Nina</p>',
     f:[['f5-dudu','foto do Dudu'],['f1-cafe','o café'],['f2-cadeiras','duas cadeiras'],['f4-luzinhas','as luzinhas']]},
   mae:{c:'<div class="foto">'+im('capa','Lívia e a mãe na cozinha, sorrindo pra foto.')+'</div><div class="papel"></div>'+qr+'<p class="frase">Mãe, lava a mão e aponta a câmera.</p><p class="de">Lívia</p>',
     f:[['fim-cel','agora senta'],['b1','Lívia, larga isso'],['p4','abra bem fina'],['p7','sirva todo mundo']]},
@@ -154,13 +157,13 @@ var D={
   pedido:{c:'<div class="foto">'+im('capa','Em preto e branco, Carol ri alto e Vinícius ri encostado no rosto dela.')+'</div><div class="palavra" role="img" aria-label="Cruzada de sábado">'+letras('CRUZADASÁBDO')+'</div>'+qr+'<p class="frase">Carol, pega o lápis e aponta a câmera.</p><p class="de">Vinícius</p>',
     f:[['capa','a risada'],['padaria','a padaria'],['erros','procura o erro'],['cor','esta fica pro fim']]},
   amigos:{c:'<div class="saco"></div><img class="escudo" src="img/escudo.svg" alt="Escudo do Sofá F.C., com um sofá e uma bola."><p class="nome">Sofá<br>F.C.</p><div class="fig">'+qr+'<p><b>12</b>É a que falta</p></div><p class="frase">Rafa, aponta a câmera pra rasgar.</p><p class="de">A turma do sofá</p>',
-    f:[['s7','7. O hino'],['s8','8. O quase'],['s10','10. O pênalti'],['s11','11. A sala']]},
+    f:[['s7','<b>7</b>O hino','A Lu só achou bandeira do Canadá.'],['s8','<b>8</b>O quase','Aos 44 do segundo tempo.'],['s10','<b>10</b>O pênalti','O Otávio levantou. Bola na trave.'],['s11','<b>11</b>A sala','Toda quarta, seis num sofá de quatro.']]},
   pai:{c:'<p class="placa">Oficina do Seu Osvaldo</p><img class="quadro" src="img/quadro.svg" alt="Quadro de ferramentas: martelo, alicate, chave de boca e o contorno vazio de uma chave de fenda."><p class="fita cade">cadê?</p>'+qr+'<p class="fita f1">Pai, aponta</p><p class="fita f2">a câmera</p><p class="fita f3">pra abrir.</p><p class="fita f4">Rodrigo</p>',
     f:[['oficina','a oficina'],['martelo','o martelo'],['sorriso-cel','encaixou'],['desenho.svg','arrumando o sol']]},
-  vo:{c:'<div class="bolas" role="img" aria-label="Bingo">'+letras('BINGO')+'</div><div class="cartela">'+[3,22,42,60,64,12,70,7,63,4,68,9,19,40,55,75].map(function(n){return '<i>'+n+'</i>'}).join('')+qr+'</div><p class="frase">Vó, vô, a pedra do meio quem canta é a câmera.</p><p class="de">Manu</p>',
-    f:[['p64','64, a bicicleta'],['p42','42, o pé do vô'],['p9','9, o brinco'],['p60','60, os anos']]}}[de];
+  vo:{c:'<div class="bolas" role="img" aria-label="Bingo">'+letras('BINGO')+'</div><div class="cartela">'+[3,22,42,60,64,12,70,7,63,4,68,9,19,40,55,75].map(function(n){return '<i>'+n+'</i>'}).join('')+qr+'</div><p class="frase">Vó, vô, apontem a câmera pra pedra do meio.</p><p class="de">Manu</p>',
+    f:[['p64-pc','64, a bicicleta'],['p22','22, dois patinhos'],['p9','9, o brinco'],['p60','60, os anos']]}}[de];
 d.getElementById('local').hidden=!/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);d.body.className=de;d.getElementById('cartao').innerHTML=D.c;d.querySelector('[data-de='+de+']').setAttribute('aria-current','page');
-[].forEach.call(d.querySelectorAll('.revelada'),function(e,i){e.innerHTML=i?'<div>'+im(D.f[i-1][0])+'</div><p>'+D.f[i-1][1]+'</p>':qr+'<p>aponta a câmera</p>'});
+[].forEach.call(d.querySelectorAll('.revelada'),function(e,i){var f=D.f[i-1];e.innerHTML=i?'<div>'+im(f[0])+'</div><p>'+f[1]+'</p>'+(f[2]?'<small>'+f[2]+'</small>':''):qr+'<p>aponta a câmera</p>'});
 /* na tela pequena a folha encolhe; no papel, tamanho real */
 var folha=d.getElementById('folha');function cabe(){folha.style.zoom=Math.min(1,(d.documentElement.clientWidth-16)/794)}cabe();addEventListener('resize',cabe);
 })();

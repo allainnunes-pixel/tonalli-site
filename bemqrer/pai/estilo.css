@@ -128,7 +128,7 @@ h2{font-weight:700;font-size:clamp(2.700rem,12.500vw,5.600rem);line-height:.96;l
 
 /* a lanterna */
 #luz{padding:66px 0 60px;text-align:center;background:#050508}
-#luz h2{padding:0 18px;color:#ffe6a6}
+#luz h2{padding:0 18px;color:#ffe6a6}#luz .reclama{margin-top:12px;padding:0 18px;color:#e9e2d2}
 #lanterna{--x:24%;--y:82%;position:relative;margin-top:26px;overflow:hidden;height:min(74svh,700px);background:#000}
 #lanterna img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .js #lanterna:not(.acesa){touch-action:none;cursor:none}

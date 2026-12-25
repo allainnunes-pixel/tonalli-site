@@ -227,7 +227,7 @@ var form = $('pedido'), msg = $('mensagem'), aviso = $('aviso'), doTeste = '';
 function v(n) { return form.elements[n].value.trim(); }
 function texto() {
   var l = ['Oi! Quero um BemQRer.', 'É pra ' + v('quem') + (v('nome') ? ': ' + v('nome') : '') + '.'];
-  if (v('de')) l.push('Quem dá é ' + v('de') + '.');
+  if (v('de')) l.push('Meu nome é ' + v('de') + '.');
   if (v('jeito')) l.push('Gostei do jeito: ' + v('jeito') + '.');
   l.push(v('plano') ? 'Plano: ' + v('plano') + '.' : 'Ainda não escolhi o plano.');
   if (v('data')) l.push('Preciso até ' + v('data').split('-').reverse().join('/') + '.');
@@ -250,8 +250,8 @@ $('quero').addEventListener('click', function () {
   doTeste = 'No teste eu usei o dia ' + campo('tdata').value.split('-').reverse().join('/') + ', em ' + CAPITAIS[+valor('tlugar')][0] + ', com ' + { noite: 'lâmpadas', festa: 'bandeirinhas', manha: 'margaridas' }[valor('tvaral')] + ' no varal.'; mostra();
 });
 form.elements.data.min = new Date(Date.now() - 108e5).toISOString().slice(0, 10);
-/* quem veio de um exemplo ja chega com o jeito dele escolhido */
-(function () { var j = { casal: 1, mae: 2, pet: 3, pedido: 4, amigos: 5, pai: 6, vo: 7 }[(location.search.match(/[?&]jeito=(\w+)/) || [])[1]]; if (j) form.elements.jeito.selectedIndex = j; })();
+/* quem veio de um exemplo ja chega com o jeito dele e com a pessoa certa */
+(function () { var j = { casal: [1, 'quem eu namoro'], mae: [2, 'minha mãe'], pet: [3, 'meu bicho'], pedido: [4, 'quem eu vou pedir em casamento'], amigos: [5, 'um amigo'], pai: [6, 'meu pai'], vo: [7, 'meus avós'] }[(location.search.match(/[?&]jeito=(\w+)/) || [])[1]]; if (j) { form.elements.jeito.selectedIndex = j[0]; form.elements.quem.value = j[1]; } })();
 mostra();
 mostraPasso(0);
 })();

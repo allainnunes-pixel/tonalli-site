@@ -163,7 +163,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
 
   <section class="dentro" id="dentro" aria-labelledby="t-dentro">
     <h2 id="t-dentro" data-vem="esq">O que vai dentro</h2>
-    <p class="abre" data-vem="dir">Fotos, carta, contador, trilha e céu vêm em qualquer plano. A coisa pra descobrir vem no Completo.</p>
+    <p class="abre" data-vem="dir">Fotos, carta e trilha vêm em qualquer plano. Contador e céu também, se você quiser. A brincadeira só vem no Completo.</p>
     <div class="mesa">
       <article class="peca p-fotos">
         <div class="varalzinho" data-cena aria-hidden="true"><svg class="fio-largo" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M-5 6C120 40 260 44 330 34S520 34 605 4" fill="none" stroke="#6d80a3" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>
@@ -202,14 +202,14 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
       <ol data-fila="1">
         <li data-vem="esq"><h3>Você chama no WhatsApp</h3><p>Conta pra quem é e pra quando.</p></li>
         <li data-vem="esq"><h3>Manda as fotos e a história</h3><p>Pode ser em áudio, do jeito que sair. Conta o detalhe bobo, que é o que a pessoa vai lembrar.</p></li>
-        <li data-vem="esq"><h3>Vê a prévia</h3><p>A gente monta e te manda o link. Não ficou bom, a gente ajusta, até duas vezes.</p></li>
-        <li data-vem="esq"><h3>Gostou, paga no Pix</h3><p>Um Pix só, com o resumo do pedido por escrito antes. Aí você recebe o link e o QR Code por mensagem. Nada chega pelo correio. Não gostou, não paga.</p></li>
+        <li data-vem="esq"><h3>Vê a prévia</h3><p>A gente monta e te manda um link de prévia. Não ficou bom, a gente ajusta, até duas vezes.</p></li>
+        <li data-vem="esq"><h3>Gostou, paga no Pix</h3><p>Um Pix só, com o resumo do pedido por escrito antes. Aí você recebe o link definitivo e o QR Code por mensagem. Nada chega pelo correio. Não gostou, não paga.</p></li>
       </ol>
     </div>
     <figure class="entrega">
       <img data-vem="dir" src="assets/img/toco.webp" width="1067" height="1068" loading="lazy" alt="Cafeteira e caneca em cima de um toco de madeira, com lâmpadas acesas no fundo.">
       <div class="cartao-qr" data-vem="cai" style="--d:3"><a class="qr" href="casal/" data-qr="casal/" aria-label="Abrir o exemplo do Caio"></a><p>Caio, aponta a câmera aqui.</p></div>
-      <figcaption data-vem="dir" style="--d:1">O QR Code vai no cartão, na caixa, na geladeira ou no WhatsApp. No Completo já vai um <a href="cartao/">cartão pronto pra imprimir</a>. Este aqui abre o do Caio: aponta a câmera ou toca nele.</figcaption>
+      <figcaption data-vem="dir" style="--d:1">O QR Code vai no cartão, na caixa ou na geladeira. Pelo WhatsApp, manda o link. No Completo já vai um <a href="cartao/">cartão pronto pra imprimir</a>. Este aqui abre o do Caio: aponta a câmera ou toca nele.</figcaption>
     </figure>
   </section>
 
@@ -225,7 +225,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
         <p class="rev">preço a confirmar</p>
         <ul><li>5 anos no ar</li><li>até 30 fotos, com legenda sua</li><li>carta, contador, trilha e o céu do dia que você escolher</li><li>uma brincadeira tirada da história de vocês</li><li>até 3 trocas por ano, de foto ou de texto</li><li>link, QR Code e cartão pronto pra imprimir</li></ul>
         <a class="botao ouro" href="#pedir" data-plano="Completo, R$ 29,90">Quero o Completo</a>
-        <p class="nota">É o que a gente indica. Todos os exemplos são deste.</p>
+        <p class="nota">É o que a gente indica. Os exemplos são deste, e cada um usa só o que combina com a história.</p>
       </article>
       <article data-vem="dir">
         <h3>Básico</h3>
@@ -267,7 +267,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(match
       <p>Preenche o que souber. Isso só monta a mensagem pro WhatsApp: nada do que você escrever aqui fica guardado.</p>
       <p class="aviso-demo so-demo">Os pedidos ainda não abriram. Dá pra escrever e ver a mensagem pronta, mas ela não vai pra ninguém.</p>
       <form id="pedido">
-        <label>É pra <select name="quem"><option>quem eu namoro</option><option>quem eu vou pedir em casamento</option><option>minha esposa</option><option>meu marido</option><option>minha mãe</option><option>meu pai</option><option>minha avó</option><option>meu avô</option><option>um amigo</option><option>uma amiga</option><option>meu bicho</option><option>outra pessoa</option></select></label>
+        <label>É pra <select name="quem"><option>quem eu namoro</option><option>quem eu vou pedir em casamento</option><option>minha esposa</option><option>meu marido</option><option>minha mãe</option><option>meu pai</option><option>minha avó</option><option>meu avô</option><option>meus avós</option><option>um amigo</option><option>uma amiga</option><option>meu bicho</option><option>outra pessoa</option></select></label>
         <label>Nome de quem vai ganhar <input name="nome" type="text" maxlength="40" autocomplete="off"></label>
         <label>Preciso até <input name="data" type="date"></label>
         <label>Plano <select name="plano"><option value="">ainda não sei</option><option>Básico, R$ 19,90</option><option>Completo, R$ 29,90</option></select></label>

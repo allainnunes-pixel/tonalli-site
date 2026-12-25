@@ -74,6 +74,7 @@ function dedo(e) { if (lan.classList.contains('acesa')) return; mexeu = true; va
 lan.addEventListener('pointerdown', dedo); lan.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) dedo(e); });
 lan.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-.07, 0], ArrowRight: [.07, 0], ArrowUp: [0, -.07], ArrowDown: [0, .07] }[e.key]; if (!k || lan.classList.contains('acesa')) return; e.preventDefault(); mexeu = true; ilumina(px + k[0], py + k[1]); confere(); });
 $('acende').onclick = acende;
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) ordem.textContent = 'Ilumina aqui, pai. Passa o mouse.';
 /* enquanto ninguem segura, a lanterna passeia sozinha pelos lugares errados */
 function passeia(t) { if (mexeu || !vendo || lan.classList.contains('acesa')) { some = 0; return; } ilumina(.5 + .42 * Math.sin(t / 1500), .95 + .05 * Math.cos(t / 1050)); some = requestAnimationFrame(passeia); }
 if (direto) lan.classList.add('acesa');

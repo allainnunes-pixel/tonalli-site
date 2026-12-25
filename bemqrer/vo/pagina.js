@@ -3,7 +3,7 @@
 var d = document, $ = BQ.$, todos = BQ.todos, calmo = BQ.calmo, sorte = BQ.sorte(1967);
 var LINHA = ['3', '22', '42', '60', '64'];
 var cartela = $('cartela'), fala = $('fala'), palco = d.querySelector('.palco'), aviso = $('aviso'), girar = $('girar'), todas = $('todas'), avulsa = $('avulsa');
-var pedras = todos('#pedras>li[data-n]'), casas = {}, vez = -1, espera = null, rodando = false, bateu = false;
+var pedras = todos('#pedras>li[data-n]'), casas = {}, vez = -1, espera = null, rodando = false, bateu = false, relogio = 0;
 
 /* ---------- a gaiola: uma bola de arame com as pedras dentro ---------- */
 var gaiola = (function () {
@@ -69,10 +69,10 @@ function feijao(casa) {
 }
 function faltam() { return LINHA.filter(function (n) { return !casas[n].classList.contains('marcada'); }).length; }
 
-function canta() {
-  var li = pedras[++vez]; rodando = true; entra(null); girar.setAttribute('aria-disabled', 'true');
-  diz(faltam() === 1 ? 'É agora, vó.' : 'Lá vai.'); BQ.mostra(palco, 'start'); if (!calmo) gaiola.roda(1250);
-  setTimeout(function () {
+function canta(sozinha) {
+  var li = pedras[++vez], ultima = faltam() === 1; rodando = true; entra(null); girar.setAttribute('aria-disabled', 'true');
+  if (sozinha !== true || ultima) diz(ultima ? 'Falta uma. É agora, vó.' : 'Lá vai.'); BQ.mostra(palco, 'start'); if (!calmo) gaiola.roda(1250);
+  relogio = setTimeout(function () {
     rodando = false; girar.removeAttribute('aria-disabled'); entra(li); var n = li.dataset.n, casa = casas[n]; fala.textContent = li.querySelector('h3').textContent + '. ' + li.querySelector('.conta').textContent; setTimeout(function () { BQ.toc(170, .12, .4, 'triangle', 90); }, calmo ? 0 : 560);
     if (!casa) { diz('Essa não tem na cartela.'); return; }
     espera = casa; casa.classList.add('chama'); casa.tabIndex = 0; diz('Tem na cartela.'); girar.textContent = 'Pôr o feijão no ' + n;
@@ -81,7 +81,9 @@ function canta() {
 function poe() {
   var casa = espera; espera = null; casa.classList.remove('chama'); casa.tabIndex = -1; feijao(casa); setTimeout(function () { BQ.toc(420, .06, .3, 'square', 190); }, calmo ? 0 : 340);
   girar.textContent = 'Girar a gaiola'; var f = faltam(); diz(f === 0 ? 'Fechou a linha.' : f === 1 ? 'Falta uma.' : 'Faltam ' + ['', '', 'duas', 'três', 'quatro'][f] + ' na primeira linha.');
-  if (vez === pedras.length - 1) { rodando = true; setTimeout(function () { rodando = false; bingo(); }, calmo ? 60 : 900); }
+  /* a pessoa ja leu a historia antes de por o feijao: a proxima pedra vem sozinha */
+  rodando = true; girar.setAttribute('aria-disabled', 'true');
+  relogio = setTimeout(function () { if (vez < pedras.length - 1) return canta(true); rodando = false; girar.removeAttribute('aria-disabled'); bingo(); }, vez < pedras.length - 1 ? 1200 : calmo ? 60 : 900);
 }
 function bingo(quieto) {
   bateu = true; cartela.classList.add('bateu'); todas.hidden = true; girar.textContent = 'Buscar a prenda'; diz('O resto da cartela também tem apelido. Toca num número.');
@@ -110,10 +112,11 @@ function toca(b) {
 }
 girar.onclick = function () {
   if (bateu) { $('prenda').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }); return; }
-  if (rodando) return; espera ? poe() : canta();
+  if (rodando) return; if (espera) poe(); else canta();
 };
 /* quem nao quer jogar ve tudo de uma vez */
 function tudo() {
+  clearTimeout(relogio); rodando = false; girar.removeAttribute('aria-disabled');
   if (espera) { espera.classList.remove('chama'); espera = null; }
   $('pedras').classList.add('lista'); palco.classList.add('tudo'); avulsa.hidden = true; vez = pedras.length - 1;
   pedras.forEach(function (p) { p.classList.remove('na', 'ja'); if (casas[p.dataset.n]) feijao(casas[p.dataset.n]); }); bingo(true);
