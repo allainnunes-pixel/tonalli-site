@@ -134,6 +134,10 @@ html:not(.tem-real) .do-real{display:none!important}
 .um h3{margin-top:30px;font-size:clamp(2.150rem,9.200vw,2.500rem);line-height:1.060}
 .um-diz p{margin-top:12px;font-size:1.200rem;line-height:1.440;color:#dbe5f5}
 .um .botao{margin-top:20px}
+.um-diz strong{color:var(--ouro2)}
+.abre-real{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:22px}.abre-real>div{flex:1 1 150px;min-width:0}
+.um-diz .abre-real p{margin:0;font-size:1.080rem;line-height:1.360}.um .abre-real .botao{margin-top:14px;padding-inline:20px;white-space:nowrap}
+.qr-real{flex:0 0 auto;width:140px;padding:5px;border-radius:14px;background:#fff6df;box-shadow:0 0 44px -6px rgba(255,190,96,.55)}.qr-real svg{display:block;width:100%;height:auto}
 .um-diz .nota{margin-top:18px;font-size:1.020rem;line-height:1.420;color:var(--nevoa)}
 .estes{margin-top:60px;padding:0 var(--lado);max-width:40em;font-size:1.180rem;line-height:1.420;color:#cbd8ee}
 .estes+.corda{margin-top:26px}
@@ -392,7 +396,7 @@ footer .falta,#falta{font-weight:600;color:#ffd76b}
   /* o de verdade, lado a lado */
   .um{display:block;margin-top:44px;padding:0 var(--lado) 12px}.um .pendurado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:5vw;padding-top:48px}
   .um .print{width:min(100%,356px)}.um .print::before{inset:-22% -62% -18%}
-  .um-diz{max-width:560px;margin:0}.um h3{margin-top:0;font-size:3.300rem}.um-diz p{margin-top:18px;font-size:1.320rem}.um .botao{margin-top:28px;padding:17px 30px 18px;font-size:1.220rem}.um-diz .nota{margin-top:26px;font-size:1.080rem}
+  .um-diz{max-width:560px;margin:0}.um h3{margin-top:0;font-size:3.300rem}.um-diz p{margin-top:18px;font-size:1.320rem}.um .botao{margin-top:28px;padding:17px 30px 18px;font-size:1.220rem}.abre-real{gap:28px;margin-top:32px}.um-diz .abre-real p{margin:0;font-size:1.200rem}.um .abre-real .botao{margin-top:18px;padding-inline:30px}.qr-real{width:190px;padding:7px;border-radius:18px}.um-diz .nota{margin-top:26px;font-size:1.080rem}
   .estes{margin-top:96px;padding:0 var(--lado);font-size:1.320rem;max-width:44em}.estes+.corda{margin-top:34px}
   .tambem{margin-top:64px;max-width:32em;font-size:1.700rem;line-height:1.300}
   .ano{--mar:130px;display:grid;grid-template-columns:1.100fr .9fr;column-gap:6vw;padding-block:170px calc(var(--mar) + 70px)}

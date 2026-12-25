@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="pt-BR" class="demo">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BemQRer: a história de vocês num QR Code</title>
 <meta name="description" content="Um site de presente feito pra uma pessoa só. Ela aponta a câmera e acendem as fotos, a carta e até o céu da noite que você escolher. Você só paga depois de ver pronto.">
 <meta name="theme-color" content="#081120">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://tonalli.com.br/bemqrer/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -132,7 +131,13 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
         <div class="um-diz">
           <h3>Este é de verdade</h3>
           <p>É da Duda. Ela puxa a cordinha do abajur, a luz acende e começa o primeiro encontro, hora por hora. Depois vem a estrada, a música dos dois, a carta, e até a cachorra pede a palavra.</p>
-          <a class="botao ouro" data-real target="_blank" rel="noopener">Abrir o da Duda</a>
+          <div class="abre-real">
+            <a class="qr-real so-js" data-real target="_blank" rel="noopener" aria-label="Abrir o presente da Duda pelo QR Code, em outra aba"></a>
+            <div>
+              <p>Este é o QR Code dela. Aponta a câmera do celular ou toca no botão.</p>
+              <a class="botao ouro" data-real target="_blank" rel="noopener">Abrir o da Duda</a>
+            </div>
+          </div>
           <p class="nota">Quem fez foi um de nós, do BemQRer, pro primeiro Natal dos dois. As fotos e a história são deles. O vídeo do encontro, dentro da página, não vem nos planos.</p>
         </div>
       </article>
@@ -201,7 +206,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
     <div class="ano-pede" data-vem="esq">
       <h3>Pra mandar o seu</h3>
       <p>Pede no nosso Instagram até 31 de dezembro. A gente responde com o link pra você montar no celular: pra quem é, o recado, quem assina e a música. Fica pronto na hora, e você manda pra quem quiser.</p>
-      <p id="ano-insta"><span class="aviso-demo">O nosso Instagram abre em breve.</span></p>
+      <p id="ano-insta"><a class="botao ouro" href="https://www.instagram.com/bemqrerbr/" rel="noopener">Pedir no Instagram</a></p>
       <p class="nota">Não precisa comprar nada, seguir nem marcar ninguém. O cartão fica no ar pelo menos até 31 de janeiro, e quem tiver o link consegue ler.</p>
     </div>
   </section>
@@ -312,7 +317,7 @@ document.documentElement.className='js'+(BEMQRER.demonstracao?' demo':'')+(BEMQR
     </div>
     <dl class="quem-vende">
       <div><dt>Quando fica pronto</dt><dd><span class="prazo">O mais rápido possível. A data é combinada na conversa, antes de começar.</span> Passou da data e a gente não entregou, você não paga. Se já pagou, o dinheiro volta.</dd></div>
-      <div class="aberta"><dt>Quem vende</dt><dd><span class="vende"></span> O pagamento vai pra esse nome.</dd></div>
+      <div class="aberta"><dt>Quem vende</dt><dd><span class="vende-nome"></span>. O pagamento vai pra esse nome. Os dados completos estão no <a href="#vende">fim da página</a>.</dd></div>
       <div class="so-demo"><dt>Quem vende</dt><dd>Nome, CNPJ e contato entram aqui antes do primeiro pedido.</dd></div>
     </dl>
   </section>

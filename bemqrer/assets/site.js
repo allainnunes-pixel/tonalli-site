@@ -260,9 +260,13 @@ todos('.vitrine:not(.abajur)').forEach(function (v) {
   aoVer(v, function (s) { if (s && !viu) { viu = true; roda(); } }, .55); v.parentNode.addEventListener('mouseenter', roda); v.parentNode.addEventListener('focus', roda);
 });
 
+/* nos precos vai so o nome de quem vende; o documento, o endereco e o e-mail ficam no fim da pagina (comum.js) */
+if (!F.demonstracao && F.vendedor) todos('.vende-nome').forEach(function (s) { s.textContent = F.vendedor.nome; });
+
 /* ---------- o presente de verdade: o endereco mora no config.js, e desligado la nao sobra nem o link ---------- */
 if (F.exemploReal.ligado) {
   todos('[data-real]').forEach(function (a) { a.href = F.exemploReal.link; });
+  todos('.qr-real').forEach(function (q) { q.innerHTML = BemQR.svg(F.exemploReal.link, { nivel: 'Q', margem: 4, fundo: 'nenhum', cor: '#1b0f0a', rotulo: 'QR Code que abre o presente da Duda' }); });   // parado: este nao se monta voando
   (function (s) { s.add(new Option('da Duda, com o abajur'), s.options[1]); })(d.querySelector('[name=jeito]'));
 }
 
@@ -272,6 +276,7 @@ if (F.exemploReal.ligado) {
   function estende() { var W = s.clientWidth, g = innerWidth >= 960; s.setAttribute('viewBox', '0 0 ' + W + ' 110'); s.innerHTML = fio([[-12, 16], [W * .3, g ? 92 : 56], [W * .7, g ? 92 : 56], [W + 12, 10]], DOZE, g ? 7.5 : 4.4, g ? 7.5 : 4.4, 0, g ? 2.6 : 2); }
   estende(); addEventListener('resize', estende); aoVer(s, function (v) { if (v) s.classList.add('aceso'); }, .6);
   if (F.instagram) { var a = d.createElement('a'); a.className = 'botao ouro'; a.href = 'https://www.instagram.com/' + F.instagram + '/'; a.rel = 'noopener'; a.textContent = 'Pedir no Instagram'; $('ano-insta').replaceChildren(a); }
+  else $('ano-insta').innerHTML = '<span class="aviso-demo">O nosso Instagram abre em breve.</span>';
 })();
 
 /* ---------- o que vai dentro ---------- */
@@ -340,7 +345,7 @@ $('quero').addEventListener('click', function () {
 });
 form.elements.data.min = new Date(Date.now() - 108e5).toISOString().slice(0, 10);
 /* quem veio de um exemplo ja chega com o jeito dele e com a pessoa certa */
-(function () { var j = { casal: [1, 'quem eu namoro'], mae: [2, 'minha mãe'], pet: [3, 'meu bicho'], pedido: [4, 'quem eu vou pedir em casamento'], amigos: [5, 'um amigo'], pai: [6, 'meu pai'], vo: [7, 'meus avós'] }[(location.search.match(/[?&]jeito=(\w+)/) || [])[1]]; if (j) { form.elements.jeito.selectedIndex = j[0]; form.elements.quem.value = j[1]; } })();
+(function () { var j = { casal: ['do Caio', 'quem eu namoro'], mae: ['da mãe', 'minha mãe'], pet: ['do Téo', 'meu bicho'], pedido: ['da Carol', 'quem eu vou pedir em casamento'], amigos: ['do Rafa', 'um amigo'], pai: ['do Seu Osvaldo', 'meu pai'], vo: ['dos avós', 'meus avós'] }[(location.search.match(/[?&]jeito=(\w+)/) || [])[1]]; if (j) { [].forEach.call(form.elements.jeito.options, function (o) { if (!o.text.indexOf(j[0] + ',')) o.selected = true; }); form.elements.quem.value = j[1]; } })();
 mostra();
 mostraPasso(0);
 })();
