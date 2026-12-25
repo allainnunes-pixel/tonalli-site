@@ -6,7 +6,20 @@ var F = window.BEMQRER || {}, calmo = Presente.calmo, G = Presente.gente;
 function aoVer(el, fn, limite) { if (!('IntersectionObserver' in window)) { fn(true); return; } new IntersectionObserver(function (e) { fn(e[e.length - 1].isIntersecting); }, { threshold: limite || .2 }).observe(el); }
 
 /* ---------- QR Codes: endereco certo onde quer que a pasta esteja ---------- */
-todos('[data-qr]').forEach(function (q) { q.innerHTML = BemQR.svg(BemQR.endereco(q.dataset.qr), { nivel: 'M', margem: 4, fundo: 'nenhum', cor: '#0b1a33', rotulo: 'QR Code que abre o exemplo do Caio' }); });
+/* o da margarida tem os quadradinhos de canto redondo. Os tres olhos ficam retos: com eles redondos o leitor falha */
+function redondo(texto, nivel, rotulo) {
+  var m = BemQR.matriz(texto, nivel), n = m.length, d = '', x, y;
+  function c(x, y) { return x >= 0 && y >= 0 && x < n && y < n && m[y][x]; }
+  for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+    if (!c(x, y)) continue;
+    var olho = (x < 7 || x > n - 8) && y < 7 || x < 7 && y > n - 8, e = c(x - 1, y), r = c(x + 1, y), t = c(x, y - 1), b = c(x, y + 1), k = olho ? 0 : 0.5;
+    var A = e || t ? 0 : k, B = r || t ? 0 : k, C = r || b ? 0 : k, D = e || b ? 0 : k, f = function (q, dx, dy) { return q ? 'a' + q + ' ' + q + ' 0 0 1 ' + dx * q + ' ' + dy * q : ''; };
+    d += 'M' + (x + A) + ' ' + y + 'H' + (x + 1 - B) + f(B, 1, 1) + 'V' + (y + 1 - C) + f(C, -1, 1) + 'H' + (x + D) + f(D, -1, -1) + 'V' + (y + A) + f(A, 1, -1) + 'z';
+  }
+  return '<svg viewBox="0 0 ' + n + ' ' + n + '" role="img" aria-label="' + rotulo + '"><path fill="#0b1a33" stroke="#0b1a33" stroke-width=".03" d="' + d + '"/></svg>';
+}
+todos('[data-qr]').forEach(function (q) { q.innerHTML = 'redondo' in q.dataset ? redondo(BemQR.endereco(q.dataset.qr), q.dataset.nivel, q.dataset.rotulo) : BemQR.svg(BemQR.endereco(q.dataset.qr), { nivel: q.dataset.nivel || 'M', margem: +(q.dataset.margem || 4), fundo: 'nenhum', cor: '#0b1a33', rotulo: q.dataset.rotulo || 'QR Code que abre o exemplo do Caio' }); });
+if ($('onde') && F.endereco) $('onde').textContent = F.endereco.replace(/^https?:\/\//, '').replace(/\/$/, '');
 /* o QR Code do cartao se monta sozinho: os quadradinhos chegam voando, cada um pro seu lugar */
 (function () {
   var q = d.querySelector('.cartao-qr .qr'), foi = false; if (!q || !d.documentElement.classList.contains('move')) return;
