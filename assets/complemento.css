@@ -43,4 +43,4 @@
 .tres2{max-width:860px;margin-top:22px}.tres2 .saida{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:26px;margin:0}@media(max-width:560px){.trv{grid-template-columns:minmax(0,1fr)}}
 .painel{margin-top:44px}.painel .quadro{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--linha)}.painel .quadro img{width:100%}.painel figcaption{color:var(--suave)}
 .ptopo.per h1{font-size:clamp(1.6rem,2.9vw,2.35rem);line-height:1.25;max-width:880px}.ptopo.per{padding-bottom:clamp(36px,5vw,60px)}
-.vazio{aspect-ratio:1;max-width:340px;width:100%;border-radius:18px;background:#fff;border:1px solid var(--linha)}@media(max-width:860px){.vazio{display:none}}
+.ft2{margin:0;max-width:340px}.ft2 img{border-radius:18px;width:100%;height:auto}
