@@ -9,11 +9,11 @@ window.TX = {
  ['Taxa do Mercado Livre, 14%','Estimativa: é o teto do anúncio Clássico, que vai de 10% a 14%. No Premium vai até 19% e sobra menos. Veio de guia, não da página oficial.','https://hunterhub.com.br/blog/taxas-mercado-livre-2026-quanto-paga-por-venda/'],
  ['Frete do Mercado Livre','Estimativa: tabela de produto novo para vendedor com boa reputação, com peso que eu calculei. Usado segue outra regra.','https://milewa.com.br/blog/custo-de-envio-mercado-livre-tabela']]
 };
-window.ATUALIZADO = '25/12/2026, às 13:15';
+window.ATUALIZADO = '25/12/2026, às 23:14';
 const COMUM={cidade:'Juatuba, MG',bh:1,inc:50,com:5,taxas:[[1e9,280]],retirar:'Em Juatuba, pessoalmente, até 10 dias úteis depois da nota. Passou disso, R$ 20 por dia.',nota:'Não confirmei se sai com nota. Pergunte na visita.',hora:'O site fecha o lote sozinho, na hora marcada. Não confirmei se o horário estica quando alguém dá lance no fim.',aviso:'O leilão avisa que o lote pode estar em bom estado, com avaria ou virar sucata. Ninguém escreveu que liga.'};
 window.LOTES = [
-{id:'9032_1211',nome:'Talha elétrica de 3 toneladas',cat:'Ferramentas',fim:'2026-12-29T13:42',lance:200,lances:3,pessoas:2,visitas:106,antes:[50,'2026-12-24T20:25'],frete:120,envio:200,rev:2000,
- vem:'Guincho elétrico de corrente, com gancho, controle e cabo, na caixa de madeira.',
+{id:'9032_1211',nome:'Talha elétrica de 3 toneladas',cat:'Ferramentas',fim:'2026-12-29T13:42',lance:200,lances:3,pessoas:2,visitas:128,antes:[200,'2026-12-25T13:15'],frete:120,envio:200,rev:2000,
+ vem:'Guincho elétrico de corrente, com gancho, controle e cabo, na caixa de madeira.',card:'Guincho de corrente, com controle e cabo.',
  se:'se ela subir e descer na visita',
  comoRev:'Fica abaixo da usada mais barata que achei, de 2 toneladas, por R$ 2.700.',
  favor:['Uma nova de 3 toneladas custa R$ 5.699,90 na loja.','Pintura brilhando, controle no plástico e cabo enrolado: tem cara de nunca usada.','É ferramenta de trabalho. Oficina, serralheria e galpão usam.'],
@@ -39,8 +39,8 @@ window.LOTES = [
  outros:'Há outra talha no mesmo leilão, de 2 toneladas e com a caixa quebrada: lote 1232, fecha às 13h48.',
  msg:'Bom dia! Sobre o leilão 9032, lote 1211, da talha elétrica: dá pra ligar aí em Juatuba antes do dia 29? Ela é monofásica ou trifásica? Quanto tempo eu tenho pra pagar depois do leilão? E o horário estica se alguém der lance no fim? Sai com nota?'},
 
-{id:'9032_922',nome:'Soundbar Samsung Q800D',cat:'Eletrônicos',par:'9032_913',fim:'2026-12-29T11:33',lance:350,lances:7,pessoas:3,visitas:134,antes:[300,'2026-12-24T20:25'],frete:80,envio:110,rev:1600,
- vem:'Barra de som, caixa de grave sem fio, cabos, suporte de parede e manual.',
+{id:'9032_922',nome:'Soundbar Samsung Q800D',cat:'Eletrônicos',par:'9032_913',fim:'2026-12-29T11:33',lance:350,lances:7,pessoas:3,visitas:159,antes:[350,'2026-12-25T13:15'],frete:80,envio:110,rev:1600,
+ vem:'Barra de som, caixa de grave sem fio, cabos, suporte de parede e manual.',card:'Barra, caixa de grave sem fio, suporte e manual.',
  se:'se ligar e as duas caixas tocarem',
  comoRev:'É o preço de um modelo mais simples, usado, em São Paulo. Em Esmeraldas, uma usada um ano mais nova pede R$ 2.500.',
  favor:['Está limpa, sem amassado à vista nas 11 fotos.','Uma usada parecida pede R$ 2.500 em Esmeraldas, aqui do lado.','Funciona em 110 e em 220 volts: serve em qualquer casa.'],
@@ -64,11 +64,11 @@ window.LOTES = [
  {site:'OLX, Goiânia',item:'Samsung Q800A, mais antiga, usada',valor:'R$ 2.800,00',data:'18/12/2026',tipo:'anúncio',visto:'aberto',link:'https://go.olx.com.br/grande-goiania-e-anapolis/audio/aparelhos-de-som/soundbar-samsung-hw-q800a-1536098546'},
  {site:'OLX, São Paulo',item:'Samsung Q600C, mais simples, usada e completa',valor:'R$ 1.600,00',data:'11/12/2026',tipo:'anúncio',visto:'aberto',link:'https://sp.olx.com.br/sao-paulo-e-regiao/audio/aparelhos-de-som/soundbar-samsung-hw-q600c-3-1-2-canais-dolby-atmos-impecavel-e-completo-1560288065'}],
  notas:[[21,'Som de TV da Samsung vende bem em BH.'],[21,'Quatro anúncios, dois em BH e região. Do modelo igual, não achei.'],[13,'Completa e limpa nas fotos, mas sem teste.'],0,[7,'Leve, mas comprida.'],[8,'De 1 a 3 semanas.']],
- outros:'O lote 913 é igual e fecha antes, às 11h24. Tente os dois, mas fique com um só.',
+ outros:'O lote 913 é igual e fecha antes, às 11h24. Na última leitura ele estava mais caro do que este.',
  msg:'Bom dia! Sobre o leilão 9032, lotes 913 e 922, das soundbars Samsung: dá pra ligar aí em Juatuba antes do dia 29? O controle vem junto? A caixa com pacotes que aparece na foto do 922 faz parte do lote? Quanto tempo eu tenho pra pagar depois do leilão? E o horário estica se alguém der lance no fim?'},
 
-{id:'9032_913',nome:'Segunda soundbar Q800D',cat:'Eletrônicos',par:'9032_922',fim:'2026-12-29T11:24',lance:400,lances:8,pessoas:4,visitas:223,frete:80,envio:110,rev:1600,
- vem:'A mesma barra e a mesma caixa de grave do lote 922, com um pouco mais de poeira.',
+{id:'9032_913',nome:'Segunda soundbar Q800D',cat:'Eletrônicos',par:'9032_922',fim:'2026-12-29T11:24',lance:450,lances:9,pessoas:4,visitas:250,antes:[400,'2026-12-25T13:15'],frete:80,envio:110,rev:1600,
+ vem:'A mesma barra e a mesma caixa de grave do lote 922, com um pouco mais de poeira.',card:'Igual à do lote 922, com um pouco mais de poeira.',
  se:'se ligar e as duas caixas tocarem',
  comoRev:'É o preço de um modelo mais simples, usado, em São Paulo. Em Esmeraldas, uma usada um ano mais nova pede R$ 2.500.',
  favor:['É o mesmo aparelho do lote 922: se perder uma, ainda tem a outra.','O saquinho aparece bem na foto, com cabos, manual e peças de parede.','Funciona em 110 e em 220 volts.'],
@@ -87,11 +87,11 @@ window.LOTES = [
  busca:[['Preço da barra','Samsung HW-Q800D usada preço'],['Defeitos comuns','Samsung HW-Q800D problema subwoofer não conecta']],
  refs:'9032_922',
  notas:[[21,'Som de TV da Samsung vende bem em BH.'],[21,'Quatro anúncios, dois em BH e região. Do modelo igual, não achei.'],[12,'Completa, mas com poeira e risco, e sem teste.'],0,[7,'Leve, mas comprida.'],[8,'De 1 a 3 semanas.']],
- outros:'O lote 922 é igual e fecha depois, às 11h33. Se perder este, ainda dá tempo do outro.',
+ outros:'O lote 922 é igual e fecha depois, às 11h33. Na última leitura ele estava mais barato do que este.',
  msg:'Bom dia! Sobre o leilão 9032, lotes 913 e 922, das soundbars Samsung: dá pra ligar aí em Juatuba antes do dia 29? O controle vem junto? A caixa com pacotes que aparece na foto do 922 faz parte do lote? Quanto tempo eu tenho pra pagar depois do leilão? E o horário estica se alguém der lance no fim?'},
 
-{id:'9032_1212',nome:'Cafeteira automática Gaggia Besana',cat:'Eletrodomésticos',fim:'2026-12-29T13:43',lance:50,lances:1,pessoas:1,visitas:99,antes:[0,'2026-12-24T20:25'],frete:80,envio:80,rev:1300,
- vem:'Máquina italiana que mói o grão e faz o café, com bico de vapor, cabo e manual.',
+{id:'9032_1212',nome:'Cafeteira Gaggia Besana',cat:'Eletrodomésticos',fim:'2026-12-29T13:43',lance:50,lances:1,pessoas:1,visitas:120,antes:[50,'2026-12-25T13:15'],frete:80,envio:80,rev:1300,
+ vem:'Máquina italiana que mói o grão e faz o café, com bico de vapor, cabo e manual.',card:'Automática: mói o grão, faz o café e tem vapor.',
  se:'se ela moer e fizer café na visita',
  comoRev:'Fica abaixo da usada mais barata que achei, de R$ 1.499.',
  favor:['Nova custa R$ 3.499 na Fast Shop. Usada, pedem de R$ 1.499 a R$ 2.500.','Está inteira: bandeja, gaveta de borra, tampa, cabo e manual em português.','Quase ninguém disputando até agora.'],
@@ -117,7 +117,7 @@ window.LOTES = [
  notas:[[17,'Quem gosta de café em grão procura, mas é menos gente.'],[21,'Três anúncios da mesma máquina, nenhum em BH.'],[11,'Usada, com resto de café e sem teste.'],0,[9,'Cabe no carro.'],[6,'De 2 a 6 semanas.']],
  msg:'Bom dia! Sobre o leilão 9032, lote 1212, da cafeteira Gaggia: dá pra ligar aí em Juatuba antes do dia 29? Ela é 127 ou 220 volts? Quanto tempo eu tenho pra pagar depois do leilão? E o horário estica se alguém der lance no fim? Sai com nota?'},
 
-{id:'9032_1280',nome:'Computador com placa RTX e monitor',cat:'Informática',fim:'2026-12-29T13:55',lance:750,lances:14,pessoas:8,visitas:156,antes:[550,'2026-12-24T20:25'],frete:80,envio:130,rev:2200,
+{id:'9032_1280',nome:'Computador com placa RTX e monitor',cat:'Informática',fim:'2026-12-29T13:55',lance:950,lances:18,pessoas:10,visitas:195,antes:[750,'2026-12-25T13:15'],frete:80,envio:130,rev:2200,
  vem:'Uma placa de vídeo que parece a RTX 3050 de 8 GB, SSD de 1 TB, placa-mãe que parece ser para AMD Ryzen e um monitor de 20 polegadas.',
  se:'se ligar e o Windows mostrar as peças certas',
  comoRev:'Fica abaixo do parecido mais barato da região, que pede R$ 2.400 sem monitor.',
@@ -150,9 +150,9 @@ window.LOTES = [
  notas:[[23,'Muita gente compra computador para jogo em BH.'],[23,'Quatro computadores parecidos na região, e o preço da placa de vídeo sozinha.'],[13,'Bonito nas fotos. A placa-mãe e a de vídeo parecem as da loja, mas falta o processador e o teste.'],0,[8,'Cabe no carro, mas é frágil.'],[8,'De 1 a 3 semanas.']],
  msg:'Bom dia! Sobre o leilão 9032, lote 1280, do computador com placa RTX: dá pra ligar aí em Juatuba antes do dia 29? Qual é o processador, quanto tem de memória e qual é a fonte? Consegue uma foto de perto da etiqueta branca nas costas da placa de vídeo? Quanto tempo eu tenho pra pagar depois do leilão?'},
 
-{id:'9032_507',nome:'Apple Watch SE 3 lacrado',cat:'Eletrônicos',fim:'2026-12-29T10:20',lance:550,lances:10,pessoas:7,visitas:162,antes:[500,'2026-12-24T20:25'],frete:80,envio:25,rev:1700,
+{id:'9032_507',nome:'Apple Watch SE 3 lacrado',cat:'Eletrônicos',fim:'2026-12-29T10:20',lance:600,lances:11,pessoas:8,visitas:193,antes:[550,'2026-12-25T13:15'],frete:80,envio:25,rev:1700,
  aviso:'O leilão escreve “lacrado”, e este lote não traz o aviso de avaria.',
- vem:'Relógio de 40 mm com GPS, caixa e pulseira na cor estelar, um bege claro.',
+ vem:'Relógio de 40 mm com GPS, caixa e pulseira na cor estelar, um bege claro.',card:'Relógio de 40 mm com GPS, bege claro.',
  se:'se o lacre e a série estiverem limpos',
  comoRev:'Fica abaixo dos três anúncios iguais de BH, porque você não é loja.',
  favor:['É o mais fácil de vender da lista: o mesmo modelo lacrado sai de R$ 1.897 a R$ 2.099 em BH.','A lingueta de abrir a caixa está inteira na foto.','Pequeno e leve: vende em até 2 semanas.'],
@@ -176,9 +176,9 @@ window.LOTES = [
  notas:[[24,'Muita gente vende e compra em BH.'],[25,'Três anúncios do mesmo tamanho em BH.'],[17,'Lacrado, segundo o leilão. Falta checar a série.'],0,[10,'Cabe na mão.'],[9,'De alguns dias a 2 semanas.']],
  msg:'Bom dia! Sobre o leilão 9032, lote 507, do Apple Watch: dá pra ver a caixa e o número de série aí em Juatuba antes do dia 29? E sai com nota?'},
 
-{id:'9032_543',nome:'8 perfumes Pink Eclipse fechados',cat:'Perfumes',fim:'2026-12-29T10:23',lance:250,lances:5,pessoas:5,visitas:123,antes:[250,'2026-12-24T20:25'],frete:80,envio:176,rev:1360,
- vem:'Oito caixas de 100 ml, ainda no plástico. É perfume feminino árabe.',
- se:'se forem originais e com rótulo em português',
+{id:'9032_543',nome:'8 perfumes Pink Eclipse fechados',cat:'Perfumes',fim:'2026-12-29T10:23',lance:250,lances:5,pessoas:5,visitas:144,antes:[250,'2026-12-25T13:15'],frete:80,envio:176,rev:1360,
+ vem:'Oito caixas de 100 ml, ainda no plástico. É perfume feminino árabe.',card:'Perfume feminino árabe, de 100 ml, no plástico.',
+ se:'se forem originais e com rótulo em português',sec:'se o rótulo tiver a parte em português',
  comoRev:'8 a R$ 170 cada, abaixo do anúncio mais barato que achei, de R$ 229.',
  favor:['Cada um custa de R$ 229 a R$ 399 nos anúncios e nas lojas.','As oito caixas estão fechadas no plástico.','Leve, pequeno e bom de presente.'],
  contra:['Perfume árabe tem muita cópia, e a foto não prova que é original.','Para vender no varejo, o importado precisa estar regular no Brasil.','Não achei este perfume à venda em BH.'],
@@ -201,7 +201,7 @@ window.LOTES = [
  notas:[[20,'Perfume árabe está em alta, mas não achei este em BH.'],[22,'Duas lojas e dois anúncios.'],[13,'Fechados, mas com risco de cópia.'],0,[10,'Leve e pequeno.'],[7,'Oito unidades, de 2 a 4 semanas.']],
  msg:'Bom dia! Sobre o leilão 9032, lote 543, dos perfumes: são originais, com nota de origem e rótulo em português? Quanto tempo eu tenho pra pagar depois do leilão? Dá pra ver aí em Juatuba antes do dia 29?'},
 
-{id:'9032_941',nome:'6 malas de viagem IKA novas',cat:'Malas',fim:'2026-12-29T11:52',lance:350,lances:6,pessoas:5,visitas:99,antes:[250,'2026-12-24T20:25'],frete:80,envio:220,rev:1100,
+{id:'9032_941',nome:'6 malas de viagem IKA novas',cat:'Malas',fim:'2026-12-29T11:52',lance:350,lances:6,pessoas:5,visitas:119,antes:[350,'2026-12-25T13:15'],frete:80,envio:220,rev:1100,
  vem:'Dois jogos com mala pequena, média e grande, um laranja e um verde.',
  se:'se roda, zíper e cadeado estiverem bons',
  comoRev:'2 jogos a R$ 550 cada. Um jogo de vitrine, de marca mais simples, está por R$ 599 em BH.',
@@ -231,7 +231,7 @@ window.LOTES = [
  outros:'Há dois lotes com os mesmos dois jogos: o 912 fecha às 11h23, e o 916, às 11h27.',
  msg:'Bom dia! Sobre o leilão 9032, lote 941, das malas IKA: dá pra ver e abrir as malas aí em Juatuba antes do dia 29? E sai com nota?'},
 
-{id:'9040_26',nome:'8 calçados na caixa, 4 são All Star',cat:'Calçados',fim:'2026-12-28T10:37',lance:100,lances:2,pessoas:2,visitas:181,antes:[100,'2026-12-24T20:25'],frete:80,envio:150,rev:780,
+{id:'9040_26',nome:'8 calçados na caixa, 4 são All Star',cat:'Calçados',fim:'2026-12-28T10:37',lance:150,lances:3,pessoas:3,visitas:229,antes:[100,'2026-12-25T13:15'],frete:80,envio:150,rev:780,
  vem:'Quatro All Star de plataforma, um Adidas de corrida, um Ramarim, um Anacapri e uma bota.',
  se:'se os oito pares estiverem completos',
  comoRev:'4 All Star a R$ 150 e o Adidas a R$ 180. Os outros três pares são extra.',
@@ -259,7 +259,7 @@ window.LOTES = [
  notas:[[18,'All Star tem procura, mas aqui é tudo 34 e 35, e um usado está à venda desde outubro.'],[22,'O mesmo modelo, novo na caixa, está anunciado em Contagem.'],[15,'Parecem novos, mas faltou foto de dois All Star.'],0,[9,'Leve e cabe no carro.'],[6,'Um tamanho só pode levar até um mês.']],
  msg:'Bom dia! Sobre o leilão 9040, lote 26, dos calçados: dá pra ver os pares aí em Juatuba antes do dia 28? E sai com nota?'},
 
-{id:'9032_555',nome:'Cricut Joy 2 e guilhotina de papel',cat:'Papelaria',fim:'2026-12-29T10:35',lance:400,lances:6,pessoas:2,visitas:128,antes:[400,'2026-12-24T20:25'],frete:80,envio:60,rev:800,
+{id:'9032_555',nome:'Cricut Joy 2 e guilhotina de papel',cat:'Papelaria',fim:'2026-12-29T10:35',lance:400,lances:6,pessoas:2,visitas:152,antes:[400,'2026-12-25T13:15'],frete:80,envio:60,rev:800,
  vem:'Máquina que corta papel e adesivo pelo celular, com kit de acessórios, e uma guilhotina manual A3.',
  se:'se a caixa estiver completa',
  comoRev:'Só a Cricut entrou na conta. Se a guilhotina vender, é extra.',
@@ -284,7 +284,7 @@ window.LOTES = [
  notas:[[19,'Muita gente faz papelaria e lembrancinha em casa.'],[20,'Quatro anúncios da geração antiga. Da Joy 2 usada, não achei.'],[13,'Caixa fechada, mas sem teste.'],0,[10,'Leve e pequena.'],[7,'De 2 a 4 semanas.']],
  msg:'Bom dia! Sobre o leilão 9032, lote 555, da Cricut com a guilhotina: dá pra abrir a caixa e ligar aí em Juatuba antes do dia 29? Quanto tempo eu tenho pra pagar depois do leilão? E sai com nota?'},
 
-{id:'9032_544',nome:'TV Philips de 32 e monitor de 20',cat:'Eletrônicos',fim:'2026-12-29T10:24',lance:350,lances:6,pessoas:4,visitas:146,antes:[100,'2026-12-24T20:25'],frete:80,envio:95,rev:680,
+{id:'9032_544',nome:'TV Philips de 32 e monitor de 20',cat:'Eletrônicos',fim:'2026-12-29T10:24',lance:350,lances:6,pessoas:4,visitas:172,antes:[350,'2026-12-25T13:15'],frete:80,envio:95,rev:680,
  aviso:'O leilão escreve: “Ligam, demais funcionalidades não foram testadas”.',
  vem:'TV com sistema do Google, que aparece ligada na foto, e um monitor ainda no isopor.',
  se:'se a imagem, o som e o controle estiverem bons',
