@@ -57,3 +57,4 @@ body:has(>.priv:not([hidden])){padding-bottom:60px}
 .datas .lead{color:var(--tinta);font-weight:700}
 .linhas.forte p{color:#3d4a61}.linhas.forte+.bs{margin-top:30px}
 @media(min-width:861px){.dois.fp{grid-template-columns:7fr 5fr}}
+.datas .ev+.ev{margin-top:26px;padding-top:24px;border-top:1px dashed var(--linha)}
