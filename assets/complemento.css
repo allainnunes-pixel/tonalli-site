@@ -53,3 +53,7 @@ body:has(>.priv:not([hidden])){padding-bottom:60px}
 #r-porque{margin-top:8px;font-size:.97rem}
 @media(min-width:901px){.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.cards:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.cards:has(>:nth-child(5):last-child)>*{grid-column:span 2}.cards:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}}
 @media(max-width:560px){.priv{right:0;padding-inline:14px;font-size:.9rem;line-height:1.35;gap:12px;justify-content:space-between}.sol-wa .sol-btn{width:48px;height:48px}.sol-wa .sol-btn img{width:28px;height:28px}.sol-wa .sol-btn:before{width:28px;height:28px;margin:-14px 0 0 -14px}.sol-wa .wa-badge{width:22px;height:22px}.hero2{padding-top:24px}.hero2 .w{gap:22px}.hero2 .tx p{margin-top:12px}.hero2 .nao{margin-bottom:0}.hero2 .bs{margin-top:18px;gap:10px}.hero2 .so{margin-top:16px!important}}
+/* 25/12/2026: segunda rodada do Muse */
+.datas .lead{color:var(--tinta);font-weight:700}
+.linhas.forte p{color:#3d4a61}.linhas.forte+.bs{margin-top:30px}
+@media(min-width:861px){.dois.fp{grid-template-columns:7fr 5fr}}
