@@ -47,7 +47,7 @@ if(q){var it=[].slice.call(d.querySelectorAll('.le a')),gs=[].slice.call(d.query
   it.forEach(function(a){a.__t=sem(a.textContent)});
   q.addEventListener('input',function(){var p=sem(q.value).split(/\s+/).filter(Boolean),n=0;
     it.forEach(function(a){var ok=p.every(function(x){return a.__t.indexOf(x)>=0});a.parentNode.hidden=!ok;if(ok)n++});
-    gs.forEach(function(g){g.hidden=![].some.call(g.querySelectorAll('li'),function(x){return !x.hidden})});
+    gs.forEach(function(g){g.hidden=![].some.call(g.querySelectorAll('li'),function(x){return !x.hidden})});var na=d.querySelector('nav[aria-label="Erros por assunto"]');if(na)na.hidden=!!p.length;
     st.textContent=n===0?'Nenhum erro com esse texto.':n===1?'1 erro':n+' erros'})}
 [].forEach.call(d.querySelectorAll('[data-copia]'),function(b){b.onclick=function(){copia(b,d.getElementById(b.dataset.copia).textContent)}});
 window.VG_ACHA=acha;window.VG_LIMPA=limpa;window.VG_UI={mostra:mostra,copia:copia};
