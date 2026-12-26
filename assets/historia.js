@@ -24,5 +24,6 @@ function(){var s=Math.max(1,Math.round((Date.now()-S.t0)/1000)),t=s<60?s+(s===1?
   return [h('h2',{t:'As três foram autorizadas'}),notas('Autorizada','rv'),h('p',{},[d.createTextNode('Nesta história, você levou '),h('b',{t:t}),d.createTextNode('. Na vida real, o tempo depende do erro, da prefeitura e de quem corrige.')]),
   h('p',{t:'O que mudou foi a ordem: primeiro a causa, depois o reenvio, e com dono.'}),
   h('div',{c:'bs'},[h('a',{c:'b b1',href:'/demo/',t:'Abrir o painel completo'}),h('a',{c:'b b3',href:'/contato/',t:'Agendar primeira conversa'})]),h('p',{c:'lk'},[h('button',{type:'button',c:'btx',t:'Recomeçar com outra empresa',on:function(){vai(0)}})])]}];
-function ver(){c.replaceChildren();if(S.p)c.appendChild(h('p',{c:'hpr',t:'Passo '+S.p+' de 4'}));P[S.p]().forEach(function(x){if(x)c.appendChild(x)})}
+function volta(){if(S.p===3&&S.nbs)S.nbs=false,vai(3);else if(S.p===1&&S.err)S.err=0,vai(1);else vai(S.p-1)}
+function ver(){c.replaceChildren();if(S.p){c.appendChild(h('div',{c:'hto'},[h('p',{c:'hpr',t:'Passo '+S.p+' de 4'}),S.p<4?h('button',{type:'button',c:'btx',t:'Voltar',on:volta}):null]));c.appendChild(h('div',{c:'hba','aria-hidden':'true'},[h('i',{style:'width:'+S.p*25+'%'})]))}P[S.p]().forEach(function(x){if(x)c.appendChild(x)})}
 ver()})();
