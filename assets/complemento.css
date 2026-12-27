@@ -95,3 +95,5 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 @media(max-width:700px){.dg:not(.tit){column-gap:8px;grid-template-columns:1.15fr 1.15fr .85fr .85fr .95fr .95fr}.dg:not(.tit) h3{grid-column:1/4}.dg:not(.tit) .pr{grid-column:4/7}.dg:not(.tit)>span:not(.pr){grid-column:span 2}}
 .datas ul.lev{list-style:disc;margin:10px 0 14px;padding-left:20px;border:0;color:var(--suave)}.datas ul.lev li{display:list-item;border:0;padding:0;margin:5px 0;line-height:1.5}.datas ul.lev li::marker{color:var(--ouroesc)}
 @media(min-width:621px){.plh .pp small{display:block;margin-top:2px}.plh .pp{min-height:3.1rem}}
+.cno{display:none}@media(max-width:560px){.cno{display:block;font-size:.95rem;color:var(--suave)}.cnav:not([hidden]){justify-content:space-between}}
+.b3{border-width:1.5px}
