@@ -99,7 +99,7 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 .b3{border-width:1.5px}
 /* fotos no topo das paginas (Muse) */
 .ptopo.foto{position:relative;overflow:hidden}.ptopo.foto .w{position:relative;z-index:1}
-@media(min-width:901px){.ptopo.foto{display:flex;align-items:center;min-height:clamp(390px,31vw,540px)}.ptopo.foto h1,.ptopo.foto p,.ptopo.foto .bs{max-width:min(560px,46vw)}.ptopo.foto:before{content:"";position:absolute;inset:0 0 0 auto;width:60%;background:var(--f) right var(--fy)/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}}
+@media(min-width:901px){.ptopo.foto{display:flex;align-items:center;min-height:clamp(390px,31vw,540px)}.ptopo.foto h1,.ptopo.foto p,.ptopo.foto .bs{max-width:min(560px,46vw)}.ptopo.foto:before{content:"";position:absolute;inset:0 0 0 auto;width:min(60%,1160px);background:var(--f) right var(--fy)/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}}
 @media(max-width:900px){.ptopo.foto{padding-bottom:0}.ptopo.foto:after{content:"";display:block;margin-top:14px;aspect-ratio:16/10;max-height:340px;width:100%;background:var(--fc) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}}
 @media(max-width:560px){.ptopo.ft-contato:after{aspect-ratio:2/1}}
 @media print{.ptopo.foto:before,.ptopo.foto:after{display:none}}
