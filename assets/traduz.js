@@ -19,14 +19,14 @@ function copia(b,t){function ok(){var a=b.textContent;b.textContent='Copiado';se
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,reserva);else reserva()}
 function mostra(r,e,exemplo){r.replaceChildren();
   if(exemplo)r.appendChild(el('p','ex','Exemplo'));
-  r.appendChild(el('h3','',(e.c?e.c+': ':'')+e.m));
+  r.appendChild(el('h2','',(e.c?e.c+': ':'')+e.m));
   var dl=el('dl');dl.appendChild(el('dt','','Quem resolve'));dl.appendChild(el('dd','',e.q));dl.appendChild(el('dt','','O que fazer no RM'));
   var dd=el('dd'),ol=el(e.p.length>1?'ol':'div');e.p.forEach(function(x){ol.appendChild(el(e.p.length>1?'li':'span','',x))});dd.appendChild(ol);dl.appendChild(dd);r.appendChild(dl);
   var a=el('div','ac2'),b=el('button','b bcop','Copiar para quem corrige');b.type='button';b.onclick=function(){copia(b,recado(e))};a.appendChild(b);
   var w=el('a','','Mandar no WhatsApp');w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent(recado(e));a.appendChild(w);
   var c=el('a','','Mandar por e-mail');c.href='mailto:?subject='+encodeURIComponent('Nota de serviço rejeitada'+(e.c?' ('+e.c+')':''))+'&body='+encodeURIComponent(recado(e));a.appendChild(c);
   if(e.s){var v=el('a','','Ver a página deste erro');v.href='/erros/'+e.s+'/';a.appendChild(v)}r.appendChild(a)}
-function vazio(r,t){r.replaceChildren();r.appendChild(el('h3','','Ainda não temos esse erro'));
+function vazio(r,t){r.replaceChildren();r.appendChild(el('h2','','Ainda não temos esse erro'));
   r.appendChild(el('p','','Preferimos dizer isso a chutar. Mande o texto para a gente: ele entra na lista quando a causa for conferida.'));
   var m=t.toUpperCase().match(/\b(?:E|RNG)\d{2,4}\b/),k=m&&L.filter(function(e){return (' '+e.c+' ').indexOf(' '+m[0]+' ')>=0})[0];
   if(k){var pk=el('p','','O código '+m[0]+' está na lista, mas com outra mensagem: '),lk=el('a','',k.m);lk.href='/erros/'+k.s+'/';pk.appendChild(lk);r.appendChild(pk)}
