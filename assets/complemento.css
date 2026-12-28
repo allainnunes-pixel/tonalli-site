@@ -124,3 +124,6 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 @font-face{font-family:'Manrope reserva';font-weight:600 800;src:local('Arial Bold'),local('Roboto Bold');size-adjust:100.3%;ascent-override:107.2%;descent-override:29.9%;line-gap-override:0%}
 .ptopo .atalhos{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}.atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(243,223,174,.45);border-radius:999px;color:#f3dfae;text-decoration:none;font-size:1rem}.atalhos a:hover{background:rgba(243,223,174,.12)}h2[id]{scroll-margin-top:96px}
 .b.tr{background:var(--noite);color:#fff}.b.tr:hover{background:#1b2d4d}
+/* envio do teste (pagina fora do menu) */
+.env .exfaixa{background:#fff3cd;color:#4a3500;font-weight:700;padding:12px 0}.env [hidden]{display:none!important}.env .h3{font-size:1.15rem;margin:0}
+.env .termo{max-height:320px;overflow:auto;background:#f5f7fb;border:1px solid var(--linha);border-radius:12px;padding:20px 24px;margin-bottom:24px}.env .form{max-width:640px}.env .feito{font-weight:700;margin:0}.env .b[disabled]{opacity:.5;cursor:not-allowed}
