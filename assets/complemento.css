@@ -104,3 +104,14 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 @media(max-width:560px){.ptopo.ft-contato:after{aspect-ratio:2/1}}
 @media print{.ptopo.foto:before,.ptopo.foto:after{display:none}}
 .ft-vigia{--f:url(/img/topo-vigia.webp);--fc:url(/img/topo-vigia-celular.webp);--fy:70%}.ft-comeco{--f:url(/img/topo-comeco.webp);--fc:url(/img/topo-comeco-celular.webp);--fy:78%}.ft-seguranca{--f:url(/img/topo-seguranca.webp);--fc:url(/img/topo-seguranca-celular.webp);--fy:50%}.ft-conteudo{--f:url(/img/topo-conteudo.webp);--fc:url(/img/topo-conteudo-celular.webp);--fy:62%}.ft-reforma{--f:url(/img/topo-reforma.webp);--fc:url(/img/topo-reforma-celular.webp);--fy:82%}.ft-parceiro{--f:url(/img/topo-parceiro.webp);--fc:url(/img/topo-parceiro-celular.webp);--fy:18%}.ft-contato{--f:url(/img/topo-contato.webp);--fc:url(/img/topo-contato-celular.webp);--fy:80%}.ft-convite{--f:url(/img/topo-convite.webp);--fc:url(/img/topo-convite-celular.webp);--fy:90%}
+/* TONALLI Sites */
+.lojas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0}
+.lojas.l3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lojas img,.lojas div img{display:block;width:100%;height:auto;border-radius:18px;border:5px solid #081120}
+.lojas figcaption{grid-column:1/-1}
+.lojas div p{margin:10px 0 0;font-weight:600}
+.plj .card h3{margin:0}
+.plj .pp{display:block;font:700 2rem/1.1 Sora,sans-serif;margin:10px 0 4px}
+.plj ul{margin:14px 0 20px;padding-left:18px}
+.plj .card{display:flex;flex-direction:column}.plj .card .b{margin-top:auto;align-self:start}
+@media(max-width:640px){.lojas:not(.l3){grid-template-columns:repeat(2,minmax(0,1fr))}.lojas img{border-width:3px;border-radius:12px}}
