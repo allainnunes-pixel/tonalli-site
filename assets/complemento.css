@@ -122,4 +122,4 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 @font-face{font-family:'Sora reserva';font-weight:600 800;src:local('Arial Bold'),local('Roboto Bold');size-adjust:107.5%;ascent-override:90.7%;descent-override:27.9%;line-gap-override:0%}
 @font-face{font-family:'Manrope reserva';font-weight:400 599;src:local('Arial'),local('Roboto');size-adjust:102%;ascent-override:105.4%;descent-override:29.4%;line-gap-override:0%}
 @font-face{font-family:'Manrope reserva';font-weight:600 800;src:local('Arial Bold'),local('Roboto Bold');size-adjust:100.3%;ascent-override:107.2%;descent-override:29.9%;line-gap-override:0%}
-.ptopo .atalhos{font-size:1rem;margin-top:12px}.ptopo .atalhos a{color:#f3dfae;padding:6px 0}h2[id]{scroll-margin-top:96px}
+.ptopo .atalhos{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}.atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(243,223,174,.45);border-radius:999px;color:#f3dfae;text-decoration:none;font-size:1rem}.atalhos a:hover{background:rgba(243,223,174,.12)}h2[id]{scroll-margin-top:96px}
