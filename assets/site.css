@@ -1,4 +1,4 @@
-:root{--noite:#081120;--noite2:#0e1c34;--linhan:#22344f;--papel:#f5f7fb;--branco:#fff;--tinta:#0d1a30;--suave:#4a5a73;--linha:#d8dfea;--ouro:#e9bc4f;--ouroesc:#835c00;--coral:#ff4a1c;--azulclaro:#b9c8df;--verde:#176b45;--t:"Sora","Segoe UI",sans-serif;--c:"Manrope","Segoe UI",sans-serif;color-scheme:light}
+:root{--noite:#081120;--noite2:#0e1c34;--linhan:#22344f;--papel:#f5f7fb;--branco:#fff;--tinta:#0d1a30;--suave:#4a5a73;--linha:#d8dfea;--ouro:#e9bc4f;--ouroesc:#835c00;--coral:#ff4a1c;--azulclaro:#b9c8df;--verde:#176b45;--t:"Sora",'Sora reserva',"Segoe UI",sans-serif;--c:"Manrope",'Manrope reserva',"Segoe UI",sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.65 var(--c)}
 [id]{scroll-margin-top:96px}

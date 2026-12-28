@@ -111,7 +111,7 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 .lojas figcaption{grid-column:1/-1}
 .lojas div p{margin:10px 0 0;font-weight:600}
 .plj .card h3{margin:0}
-.plj .pp{display:block;font:700 2rem/1.1 Sora,sans-serif;margin:10px 0 4px}
+.plj .pp{display:block;font:700 2rem/1.1 Sora,'Sora reserva',sans-serif;margin:10px 0 4px}
 .plj ul{margin:14px 0 20px;padding-left:18px}
 .plj .card{display:flex;flex-direction:column}.plj .card .b{margin-top:auto;align-self:start}
 @media(max-width:640px){.lojas:not(.l3){grid-template-columns:repeat(2,minmax(0,1fr))}.lojas img{border-width:3px;border-radius:12px}}
@@ -119,3 +119,6 @@ button.b3{background:transparent}button.b3:hover{background:var(--tinta);color:#
 @media(max-width:900px){.plj{row-gap:16px}.plj .card+.card{margin-top:0}}
 .saida h2{letter-spacing:0;line-height:1.3;max-width:none}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@font-face{font-family:'Sora reserva';font-weight:600 800;src:local('Arial Bold'),local('Roboto Bold');size-adjust:107.5%;ascent-override:90.7%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope reserva';font-weight:400 599;src:local('Arial'),local('Roboto');size-adjust:102%;ascent-override:105.4%;descent-override:29.4%;line-gap-override:0%}
+@font-face{font-family:'Manrope reserva';font-weight:600 800;src:local('Arial Bold'),local('Roboto Bold');size-adjust:100.3%;ascent-override:107.2%;descent-override:29.9%;line-gap-override:0%}
